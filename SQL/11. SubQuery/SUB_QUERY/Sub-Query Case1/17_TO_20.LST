@@ -1,0 +1,99 @@
+SQL> 
+SQL> SET PAGES 200 LINES 200;
+SQL> 
+SQL> --17--
+SQL> SELECT ENAME
+  2  FROM EMP
+  3  WHERE ENAME LIKE 'A%' AND DEPTNO IN (SELECT DEPTNO
+  4                                       FROM MEP
+  5  
+SQL> 
+SQL> SELECT ENAME
+  2  FROM EMP
+  3  WHERE ENAME LIKE 'A%' AND DEPTNO IN (SELECT DEPTNO
+  4                                       FROM EMP
+  5                                       WHERE ENAME IN 'BLAKE');
+
+ENAME                                                                                                                                                                                                   
+----------                                                                                                                                                                                              
+ALLEN                                                                                                                                                                                                   
+
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> --18--
+SQL> ED
+Wrote file afiedt.buf
+
+  1  SELECT ENAME,COMM
+  2  FROM EMP
+  3  WHERE COMM IS NOT NULL AND JOB IN (SELECT JOB
+  4                                     FROM EMP
+  5*                                    WHERE ENAME IN 'SMITH')
+SQL> /
+
+no rows selected
+
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> --19--
+SQL> ED
+Wrote file afiedt.buf
+
+  1  SELECT *
+  2  FROM EMP
+  3  WHERE JOB IN 'CLERK' AND DEPTNO IN (SELECT DEPTNO
+  4                                      FROM EMP
+  5*                                     WHERE ENAME IN 'TURNER')
+SQL> /
+
+     EMPNO ENAME      JOB              MGR HIREDATE         SAL       COMM     DEPTNO                                                                                                                   
+---------- ---------- --------- ---------- --------- ---------- ---------- ----------                                                                                                                   
+      7900 JAMES      CLERK           7698 03-DEC-81        950                    30                                                                                                                   
+
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> ED
+Wrote file afiedt.buf
+
+  1  SELECT ENAME, SAL, JOB
+  2  FROM EMP
+  3  WHERE SAL*12 > (SELECT SAL*12
+  4                  FROM EMP
+  5                  WHERE ENAME IN 'SMITH') AND SAL*12 < (SELECT SAL*12 
+  6  					              FROM EMP
+  7*                                                       WHERE ENAME IN 'KING')
+SQL> /
+
+ENAME             SAL JOB                                                                                                                                                                               
+---------- ---------- ---------                                                                                                                                                                         
+ALLEN            1600 SALESMAN                                                                                                                                                                          
+WARD             1250 SALESMAN                                                                                                                                                                          
+JONES            2975 MANAGER                                                                                                                                                                           
+MARTIN           1250 SALESMAN                                                                                                                                                                          
+BLAKE            2850 MANAGER                                                                                                                                                                           
+CLARK            2450 MANAGER                                                                                                                                                                           
+SCOTT            3000 ANALYST                                                                                                                                                                           
+TURNER           1500 SALESMAN                                                                                                                                                                          
+ADAMS            1100 CLERK                                                                                                                                                                             
+JAMES             950 CLERK                                                                                                                                                                             
+FORD             3000 ANALYST                                                                                                                                                                           
+MILLER           1300 CLERK                                                                                                                                                                             
+
+12 rows selected.
+
+SQL> 
+SQL> 
+SQL> SPOOL OFF;

@@ -1,0 +1,247 @@
+SQL> SET PAGES 200 LINES 200
+SQL> CREATE TABLE EMPLOYEES(
+  2  ENAME VARCHAR(20) NOT NULL,
+  3  EID NUMBER(3) UNIQUE,
+  4  DESIGNATION VARCHAR(15) NOT NULL,
+  5  SAL NUMBER(6) ,
+  6  DEPTNO NUMBER(4) PRIMARY KEY
+  7  );
+
+Table created.
+
+SQL> DESC EMPLOYEES;
+ Name                                                                                                              Null?    Type
+ ----------------------------------------------------------------------------------------------------------------- -------- ----------------------------------------------------------------------------
+ ENAME                                                                                                             NOT NULL VARCHAR2(20)
+ EID                                                                                                                        NUMBER(3)
+ DESIGNATION                                                                                                       NOT NULL VARCHAR2(15)
+ SAL                                                                                                                        NUMBER(6)
+ DEPTNO                                                                                                            NOT NULL NUMBER(4)
+
+SQL> --ALTER
+SQL> --TO ADD A NEW COLUMN TO  A TABLE
+SQL> ALTER TABLE EMPLOYEES
+  2  ADD LOC VARCHAR(20);
+
+Table altered.
+
+SQL> DESC EMPLOYEES;
+ Name                                                                                                              Null?    Type
+ ----------------------------------------------------------------------------------------------------------------- -------- ----------------------------------------------------------------------------
+ ENAME                                                                                                             NOT NULL VARCHAR2(20)
+ EID                                                                                                                        NUMBER(3)
+ DESIGNATION                                                                                                       NOT NULL VARCHAR2(15)
+ SAL                                                                                                                        NUMBER(6)
+ DEPTNO                                                                                                            NOT NULL NUMBER(4)
+ LOC                                                                                                                        VARCHAR2(20)
+
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> --TO RENAME A EXISTING COLUMN--
+SQL> ALTER TABLE EMPLOYEES
+  2  RENAME LOC TO LOCATION;
+RENAME LOC TO LOCATION
+       *
+ERROR at line 2:
+ORA-14155: missing PARTITION or SUBPARTITION keyword 
+
+
+SQL> ED
+Wrote file afiedt.buf
+
+  1  ALTER TABLE EMPLOYEES
+  2* RENAME COLUMN LOC TO LOCATION
+SQL> /
+
+Table altered.
+
+SQL> 
+SQL> DESC EMPLOYEES;
+ Name                                                                                                              Null?    Type
+ ----------------------------------------------------------------------------------------------------------------- -------- ----------------------------------------------------------------------------
+ ENAME                                                                                                             NOT NULL VARCHAR2(20)
+ EID                                                                                                                        NUMBER(3)
+ DESIGNATION                                                                                                       NOT NULL VARCHAR2(15)
+ SAL                                                                                                                        NUMBER(6)
+ DEPTNO                                                                                                            NOT NULL NUMBER(4)
+ LOCATION                                                                                                                   VARCHAR2(20)
+
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> --TO DROP A COLUMN
+SQL> ALTER TABLE EMPLOYEES
+  2  DROP COLUMN DESIGNATION;
+
+Table altered.
+
+SQL> DESC EMPLOYEES;
+ Name                                                                                                              Null?    Type
+ ----------------------------------------------------------------------------------------------------------------- -------- ----------------------------------------------------------------------------
+ ENAME                                                                                                             NOT NULL VARCHAR2(20)
+ EID                                                                                                                        NUMBER(3)
+ SAL                                                                                                                        NUMBER(6)
+ DEPTNO                                                                                                            NOT NULL NUMBER(4)
+ LOCATION                                                                                                                   VARCHAR2(20)
+
+SQL> ALTER TABLE EMPLOYEES
+  2  ADD DESIGNATION VARCHAR(20);
+
+Table altered.
+
+SQL> 
+SQL> 
+SQL> 
+SQL> --TO MODIFY DATATYPE
+SQL> ALTER TABLE EMPLOYEES
+  2  MODIFY ENAME VARCHAR(10);
+
+Table altered.
+
+SQL> DESC EMPLOYEES;
+ Name                                                                                                              Null?    Type
+ ----------------------------------------------------------------------------------------------------------------- -------- ----------------------------------------------------------------------------
+ ENAME                                                                                                             NOT NULL VARCHAR2(10)
+ EID                                                                                                                        NUMBER(3)
+ SAL                                                                                                                        NUMBER(6)
+ DEPTNO                                                                                                            NOT NULL NUMBER(4)
+ LOCATION                                                                                                                   VARCHAR2(20)
+ DESIGNATION                                                                                                                VARCHAR2(20)
+
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> --TO MODIFY CONSTRAINT
+SQL> ALTER TABLE EMPLOYEES
+  2  MODIFY ENAME VARCHAR(10) UNIQUE;
+
+Table altered.
+
+SQL> DESC EMPLOYEES;
+ Name                                                                                                              Null?    Type
+ ----------------------------------------------------------------------------------------------------------------- -------- ----------------------------------------------------------------------------
+ ENAME                                                                                                             NOT NULL VARCHAR2(10)
+ EID                                                                                                                        NUMBER(3)
+ SAL                                                                                                                        NUMBER(6)
+ DEPTNO                                                                                                            NOT NULL NUMBER(4)
+ LOCATION                                                                                                                   VARCHAR2(20)
+ DESIGNATION                                                                                                                VARCHAR2(20)
+
+SQL> 
+SQL> 
+SQL> 
+SQL> --to add a CONSTRAINT
+SQL> ALTER TABLE EMPLOYEES
+  2  ADD CONSTRAINT EMP_CK CHECK(SAL);
+ADD CONSTRAINT EMP_CK CHECK(SAL)
+                               *
+ERROR at line 2:
+ORA-00920: invalid relational operator 
+
+
+SQL> ED
+Wrote file afiedt.buf
+
+  1  ALTER TABLE EMPLOYEES
+  2* ADD CONSTRAINT EMP_CK CHECK(SAL>5000)(SAL)
+SQL> /
+ADD CONSTRAINT EMP_CK CHECK(SAL>5000)(SAL)
+                                      *
+ERROR at line 2:
+ORA-01735: invalid ALTER TABLE option 
+
+
+SQL> ED
+Wrote file afiedt.buf
+
+  1  ALTER TABLE EMPLOYEES
+  2* ADD CONSTRAINT EMP_CK CHECK(SAL>5000)
+SQL> /
+
+Table altered.
+
+SQL> DESC EMPLOYEES;
+ Name                                                                                                              Null?    Type
+ ----------------------------------------------------------------------------------------------------------------- -------- ----------------------------------------------------------------------------
+ ENAME                                                                                                             NOT NULL VARCHAR2(10)
+ EID                                                                                                                        NUMBER(3)
+ SAL                                                                                                                        NUMBER(6)
+ DEPTNO                                                                                                            NOT NULL NUMBER(4)
+ LOCATION                                                                                                                   VARCHAR2(20)
+ DESIGNATION                                                                                                                VARCHAR2(20)
+
+SQL> ED
+Wrote file afiedt.buf
+
+  1  ALTER TABLE EMPLOYEES
+  2* ADD CONSTRAINT EMP_CK CHECK(SAL>5000)
+SQL> /
+ADD CONSTRAINT EMP_CK CHECK(SAL>5000)
+               *
+ERROR at line 2:
+ORA-02264: name already used by an existing constraint 
+
+
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> --TO DROP A CONSTRAINT
+SQL> ALTER TABLE EMPLOYEES
+  2  DROP CONSTRAINT EMP_CK;
+
+Table altered.
+
+SQL> 
+SQL> 
+SQL> --FOR SHOWING ALL DETAILS OF CONSTRAINTS
+SQL> SELECT CONSTRAINT_TYPE,CONSTRAINT_NAME
+  2  FROM ALL _CONSTRAINTS
+  3  WHERE TABLE_NAME='EMPLOYEES';
+FROM ALL _CONSTRAINTS
+     *
+ERROR at line 2:
+ORA-00903: invalid table name 
+
+
+SQL> ED
+Wrote file afiedt.buf
+
+  1  SELECT CONSTRAINT_TYPE,CONSTRAINT_NAME
+  2  FROM ALL _CONSTRAINTS
+  3* WHERE TABLE_NAME='EMPLOYEES'
+SQL> /
+FROM ALL _CONSTRAINTS
+     *
+ERROR at line 2:
+ORA-00903: invalid table name 
+
+
+SQL> ED
+Wrote file afiedt.buf
+
+  1  SELECT CONSTRAINT_TYPE,CONSTRAINT_NAME
+  2  FROM ALL_CONSTRAINTS
+  3* WHERE TABLE_NAME='EMPLOYEES'
+SQL> /
+
+C CONSTRAINT_NAME                                                                                                                                                                                       
+- ------------------------------                                                                                                                                                                        
+C SYS_C006142                                                                                                                                                                                           
+U SYS_C006146                                                                                                                                                                                           
+P SYS_C006144                                                                                                                                                                                           
+U SYS_C006145                                                                                                                                                                                           
+
+SQL> SPOOL OFF;

@@ -1,0 +1,130 @@
+SQL> SET PAGES 200 LINES 200
+SQL> 
+SQL> --WAQTD 2ND MINIMUM SALARY
+SQL> SELECT MIN(SAL)
+  2  FROM EMP
+  3  WHERE SAL<(SELECT MIN(SAL)
+  4             FROM EMP
+  5             );
+
+  MIN(SAL)                                                                                                                                                                                              
+----------                                                                                                                                                                                              
+                                                                                                                                                                                                        
+
+SQL> ED
+Wrote file afiedt.buf
+
+  1  SELECT MIN(SAL)
+  2  FROM EMP
+  3  WHERE SAL>(SELECT MIN(SAL)
+  4             FROM EMP
+  5*            )
+SQL> /
+
+  MIN(SAL)                                                                                                                                                                                              
+----------                                                                                                                                                                                              
+       950                                                                                                                                                                                              
+
+SQL> 
+SQL> --WAQTD 5TH MAXIMUM SALARY
+SQL> SELECT MAX(SAL)
+  2  FROM EMP
+  3  WHERE SAL<(SELECT MAX(SAL)
+  4             FROM EMP
+  5             WHERE SAL<(SELECT MAX(SAL)
+  6                        FROM EMP
+  7                        WHERE SAL<(SELECT MAX(SAL)
+  8                                   FROM EMP
+  9                                    WHERE SAL<(SELECT MAX(SAL)
+ 10                                                FROM EMP))));
+
+  MAX(SAL)                                                                                                                                                                                              
+----------                                                                                                                                                                                              
+      2450                                                                                                                                                                                              
+
+SQL> 
+SQL> --WAQTD NAME OF THE EMPLOYEE EARNING 3RD MAXIMUM SALARY
+SQL> SELECT ENAME
+  2  FROM EMP
+  3  WHERE SAL<(SELECT MAX(SAL)
+  4             FROM EMP
+  5             WHERE SAL<(SELECT MAX(SAL)
+  6                        FROM EMP
+  7                        WHERE SAL<(SELECT MAX(SAL)
+  8                                   FROM EMP)));
+
+ENAME                                                                                                                                                                                                   
+----------                                                                                                                                                                                              
+SMITH                                                                                                                                                                                                   
+ALLEN                                                                                                                                                                                                   
+WARD                                                                                                                                                                                                    
+MARTIN                                                                                                                                                                                                  
+BLAKE                                                                                                                                                                                                   
+CLARK                                                                                                                                                                                                   
+TURNER                                                                                                                                                                                                  
+ADAMS                                                                                                                                                                                                   
+JAMES                                                                                                                                                                                                   
+MILLER                                                                                                                                                                                                  
+
+10 rows selected.
+
+SQL> ED
+Wrote file afiedt.buf
+
+  1  SELECT ENAME
+  2  FROM EMP
+  3  WHERE COUNT(ENAME)=1 AND SAL<(SELECT MAX(SAL)
+  4            FROM EMP
+  5            WHERE SAL<(SELECT MAX(SAL)
+  6*                      FROM EMP)))
+SQL> /
+WHERE COUNT(ENAME)=1 AND SAL<(SELECT MAX(SAL)
+      *
+ERROR at line 3:
+ORA-00934: group function is not allowed here 
+
+
+SQL> ED
+Wrote file afiedt.buf
+
+  1  SELECT ENAME
+  2  FROM EMP
+  3  WHERE SAL=SAL AND SAL<(SELECT MAX(SAL)
+  4            FROM EMP
+  5            WHERE SAL<(SELECT MAX(SAL)
+  6*                      FROM EMP)))
+SQL> /
+                     FROM EMP)))
+                               *
+ERROR at line 6:
+ORA-00933: SQL command not properly ended 
+
+
+SQL> ED
+Wrote file afiedt.buf
+
+  1  SELECT ENAME
+  2  FROM EMP
+  3  WHERE SAL=SAL AND SAL<(SELECT MAX(SAL)
+  4            FROM EMP
+  5            WHERE SAL<(SELECT MAX(SAL)
+  6*                      FROM EMP))
+SQL> /
+
+ENAME                                                                                                                                                                                                   
+----------                                                                                                                                                                                              
+SMITH                                                                                                                                                                                                   
+ALLEN                                                                                                                                                                                                   
+WARD                                                                                                                                                                                                    
+JONES                                                                                                                                                                                                   
+MARTIN                                                                                                                                                                                                  
+BLAKE                                                                                                                                                                                                   
+CLARK                                                                                                                                                                                                   
+TURNER                                                                                                                                                                                                  
+ADAMS                                                                                                                                                                                                   
+JAMES                                                                                                                                                                                                   
+MILLER                                                                                                                                                                                                  
+
+11 rows selected.
+
+SQL> SPOOL OFF;

@@ -1,0 +1,438 @@
+SQL> select LENGTH(ENAME)
+  2  FROM EMP;
+
+LENGTH(ENAME)                                                                   
+-------------                                                                   
+            5                                                                   
+            5                                                                   
+            4                                                                   
+            5                                                                   
+            6                                                                   
+            5                                                                   
+            5                                                                   
+            5                                                                   
+            4                                                                   
+            6                                                                   
+            5                                                                   
+
+LENGTH(ENAME)                                                                   
+-------------                                                                   
+            5                                                                   
+            4                                                                   
+            6                                                                   
+
+14 rows selected.
+
+SQL> --WAQTD NO. OF CHARACTER IN STRING KAJAL
+SQL> SELECT LENGTH('KAJAL')
+  2  FROM DUAL;
+
+LENGTH('KAJAL')                                                                 
+---------------                                                                 
+              5                                                                 
+
+SQL> SET PAGES 200 LINES 200
+SQL> --WAQTD NAME OF EMP WHO ARE EARNING 4TH DIGIR OF SALARY
+SQL> SELECT ENAME
+  2  FROM EMP
+  3  WHERE LENGTH(SAL)=4;
+
+ENAME                                                                                                                                                                                                   
+----------                                                                                                                                                                                              
+ALLEN                                                                                                                                                                                                   
+WARD                                                                                                                                                                                                    
+JONES                                                                                                                                                                                                   
+MARTIN                                                                                                                                                                                                  
+BLAKE                                                                                                                                                                                                   
+CLARK                                                                                                                                                                                                   
+SCOTT                                                                                                                                                                                                   
+KING                                                                                                                                                                                                    
+TURNER                                                                                                                                                                                                  
+ADAMS                                                                                                                                                                                                   
+FORD                                                                                                                                                                                                    
+MILLER                                                                                                                                                                                                  
+
+12 rows selected.
+
+SQL> 
+SQL> 
+SQL> 
+SQL> --CONCAT FUNCTION
+SQL> 
+SQL> --WAQTD STRING IN A FORMAT OF HI I AM SMITH
+SQL> SELECT CONCAT('HI I AM',ENAME)
+  2  FROM EMP;
+
+CONCAT('HIIAM',EN                                                                                                                                                                                       
+-----------------                                                                                                                                                                                       
+HI I AMSMITH                                                                                                                                                                                            
+HI I AMALLEN                                                                                                                                                                                            
+HI I AMWARD                                                                                                                                                                                             
+HI I AMJONES                                                                                                                                                                                            
+HI I AMMARTIN                                                                                                                                                                                           
+HI I AMBLAKE                                                                                                                                                                                            
+HI I AMCLARK                                                                                                                                                                                            
+HI I AMSCOTT                                                                                                                                                                                            
+HI I AMKING                                                                                                                                                                                             
+HI I AMTURNER                                                                                                                                                                                           
+HI I AMADAMS                                                                                                                                                                                            
+HI I AMJAMES                                                                                                                                                                                            
+HI I AMFORD                                                                                                                                                                                             
+HI I AMMILLER                                                                                                                                                                                           
+
+14 rows selected.
+
+SQL> ED
+Wrote file afiedt.buf
+
+  1  SELECT CONCAT('HI I AM ',ENAME)
+  2* FROM EMP
+SQL> /
+
+CONCAT('HIIAM',ENA                                                                                                                                                                                      
+------------------                                                                                                                                                                                      
+HI I AM SMITH                                                                                                                                                                                           
+HI I AM ALLEN                                                                                                                                                                                           
+HI I AM WARD                                                                                                                                                                                            
+HI I AM JONES                                                                                                                                                                                           
+HI I AM MARTIN                                                                                                                                                                                          
+HI I AM BLAKE                                                                                                                                                                                           
+HI I AM CLARK                                                                                                                                                                                           
+HI I AM SCOTT                                                                                                                                                                                           
+HI I AM KING                                                                                                                                                                                            
+HI I AM TURNER                                                                                                                                                                                          
+HI I AM ADAMS                                                                                                                                                                                           
+HI I AM JAMES                                                                                                                                                                                           
+HI I AM FORD                                                                                                                                                                                            
+HI I AM MILLER                                                                                                                                                                                          
+
+14 rows selected.
+
+SQL> 
+SQL> 
+SQL> --LOWER()--MAINLY USE TO CONVERT A STRING IN LOWER CASE
+SQL> --WAQTD NAME OF THE EMPLOYEE IN LOWER CASE
+SQL> SELECT LOWER(ENAME)
+  2  FROM EMP;
+
+LOWER(ENAM                                                                                                                                                                                              
+----------                                                                                                                                                                                              
+smith                                                                                                                                                                                                   
+allen                                                                                                                                                                                                   
+ward                                                                                                                                                                                                    
+jones                                                                                                                                                                                                   
+martin                                                                                                                                                                                                  
+blake                                                                                                                                                                                                   
+clark                                                                                                                                                                                                   
+scott                                                                                                                                                                                                   
+king                                                                                                                                                                                                    
+turner                                                                                                                                                                                                  
+adams                                                                                                                                                                                                   
+james                                                                                                                                                                                                   
+ford                                                                                                                                                                                                    
+miller                                                                                                                                                                                                  
+
+14 rows selected.
+
+SQL> 
+SQL> 
+SQL> 
+SQL> --UPPER()--mainly used to convert a string into upper case
+SQL> --WAQTD NAME OF THE EMPLOYEE IN UPPER CASE
+SQL> SELECT UPPER(ENAME)
+  2  FROM EMP;
+
+UPPER(ENAM                                                                                                                                                                                              
+----------                                                                                                                                                                                              
+SMITH                                                                                                                                                                                                   
+ALLEN                                                                                                                                                                                                   
+WARD                                                                                                                                                                                                    
+JONES                                                                                                                                                                                                   
+MARTIN                                                                                                                                                                                                  
+BLAKE                                                                                                                                                                                                   
+CLARK                                                                                                                                                                                                   
+SCOTT                                                                                                                                                                                                   
+KING                                                                                                                                                                                                    
+TURNER                                                                                                                                                                                                  
+ADAMS                                                                                                                                                                                                   
+JAMES                                                                                                                                                                                                   
+FORD                                                                                                                                                                                                    
+MILLER                                                                                                                                                                                                  
+
+14 rows selected.
+
+SQL> SELECT UPPER(ENAME,JOB)
+  2  FROM EMP;
+SELECT UPPER(ENAME,JOB)
+       *
+ERROR at line 1:
+ORA-00909: invalid number of arguments 
+
+
+SQL> --NOTE CAN'T PASS MORE THAN ONE COLUMN
+SQL> 
+SQL> --INIT CAP()--MAINLY USED TO CONVERT A STRING IN WHICH FIRST LETTER ARE SMALL AND REMAINING ARE SMALL
+SQL> --WAQTD
+SQL> --WAQTD NAME OF THE EMPLOYEE IN WHICH FIRST LETTER IS IN CAPS AND OTHER IN SMALL
+SQL> SELECT INITCAP(ENAME)
+  2  FROM EMP;
+
+INITCAP(EN                                                                                                                                                                                              
+----------                                                                                                                                                                                              
+Smith                                                                                                                                                                                                   
+Allen                                                                                                                                                                                                   
+Ward                                                                                                                                                                                                    
+Jones                                                                                                                                                                                                   
+Martin                                                                                                                                                                                                  
+Blake                                                                                                                                                                                                   
+Clark                                                                                                                                                                                                   
+Scott                                                                                                                                                                                                   
+King                                                                                                                                                                                                    
+Turner                                                                                                                                                                                                  
+Adams                                                                                                                                                                                                   
+James                                                                                                                                                                                                   
+Ford                                                                                                                                                                                                    
+Miller                                                                                                                                                                                                  
+
+14 rows selected.
+
+SQL> --WAQTD REVERSE OF THE STRING
+SQL> SELECT REVERSE(ENAME)
+  2  FROM EMP;
+
+REVERSE(EN                                                                                                                                                                                              
+----------                                                                                                                                                                                              
+HTIMS                                                                                                                                                                                                   
+NELLA                                                                                                                                                                                                   
+DRAW                                                                                                                                                                                                    
+SENOJ                                                                                                                                                                                                   
+NITRAM                                                                                                                                                                                                  
+EKALB                                                                                                                                                                                                   
+KRALC                                                                                                                                                                                                   
+TTOCS                                                                                                                                                                                                   
+GNIK                                                                                                                                                                                                    
+RENRUT                                                                                                                                                                                                  
+SMADA                                                                                                                                                                                                   
+SEMAJ                                                                                                                                                                                                   
+DROF                                                                                                                                                                                                    
+RELLIM                                                                                                                                                                                                  
+
+14 rows selected.
+
+SQL> 
+SQL> 
+SQL> 
+SQL> --SELECT INITCAP(REVERSE(ENAME))
+SQL> FROM EMP;
+SP2-0042: unknown command "FROM EMP" - rest of line ignored.
+SQL> 
+SQL> 
+SQL> ED
+Wrote file afiedt.buf
+
+  1  SELECT REVERSE(ENAME)
+  2* FROM EMP
+SQL> /
+
+REVERSE(EN                                                                                                                                                                                              
+----------                                                                                                                                                                                              
+HTIMS                                                                                                                                                                                                   
+NELLA                                                                                                                                                                                                   
+DRAW                                                                                                                                                                                                    
+SENOJ                                                                                                                                                                                                   
+NITRAM                                                                                                                                                                                                  
+EKALB                                                                                                                                                                                                   
+KRALC                                                                                                                                                                                                   
+TTOCS                                                                                                                                                                                                   
+GNIK                                                                                                                                                                                                    
+RENRUT                                                                                                                                                                                                  
+SMADA                                                                                                                                                                                                   
+SEMAJ                                                                                                                                                                                                   
+DROF                                                                                                                                                                                                    
+RELLIM                                                                                                                                                                                                  
+
+14 rows selected.
+
+SQL> 
+SQL> 
+SQL> SELECT INITCAP(REVERSE(ENAME))
+  2  FROM EMP;
+
+INITCAP(RE                                                                                                                                                                                              
+----------                                                                                                                                                                                              
+Htims                                                                                                                                                                                                   
+Nella                                                                                                                                                                                                   
+Draw                                                                                                                                                                                                    
+Senoj                                                                                                                                                                                                   
+Nitram                                                                                                                                                                                                  
+Ekalb                                                                                                                                                                                                   
+Kralc                                                                                                                                                                                                   
+Ttocs                                                                                                                                                                                                   
+Gnik                                                                                                                                                                                                    
+Renrut                                                                                                                                                                                                  
+Smada                                                                                                                                                                                                   
+Semaj                                                                                                                                                                                                   
+Drof                                                                                                                                                                                                    
+Rellim                                                                                                                                                                                                  
+
+14 rows selected.
+
+SQL> 
+SQL> 
+SQL> --SUBSTR()--SUBSTR() FUNCTION IS MAINLY USED TO EXTRACT A PARTICUALR STRING FROM ORIGINAL STRING
+SQL> --WAQTD SPIDER FROM THE STRING QSPIDER
+SQL> SELECT SUBSTR('QSPIDER',2,6)
+  2  FROM DUAL;
+
+SUBSTR                                                                                                                                                                                                  
+------                                                                                                                                                                                                  
+SPIDER                                                                                                                                                                                                  
+
+SQL> --WAQTD FIRST THREE CHARACTER OF EMPLOYEES NAME
+SQL> SELECT SUBSTR(ENAME,1,3)
+  2  FROM EMP;
+
+SUB                                                                                                                                                                                                     
+---                                                                                                                                                                                                     
+SMI                                                                                                                                                                                                     
+ALL                                                                                                                                                                                                     
+WAR                                                                                                                                                                                                     
+JON                                                                                                                                                                                                     
+MAR                                                                                                                                                                                                     
+BLA                                                                                                                                                                                                     
+CLA                                                                                                                                                                                                     
+SCO                                                                                                                                                                                                     
+KIN                                                                                                                                                                                                     
+TUR                                                                                                                                                                                                     
+ADA                                                                                                                                                                                                     
+JAM                                                                                                                                                                                                     
+FOR                                                                                                                                                                                                     
+MIL                                                                                                                                                                                                     
+
+14 rows selected.
+
+SQL> ED
+Wrote file afiedt.buf
+
+  1  SELECT SUBSTR(ENAME,-1,3)
+  2* FROM EMP
+SQL> /
+
+S                                                                                                                                                                                                       
+-                                                                                                                                                                                                       
+H                                                                                                                                                                                                       
+N                                                                                                                                                                                                       
+D                                                                                                                                                                                                       
+S                                                                                                                                                                                                       
+N                                                                                                                                                                                                       
+E                                                                                                                                                                                                       
+K                                                                                                                                                                                                       
+T                                                                                                                                                                                                       
+G                                                                                                                                                                                                       
+R                                                                                                                                                                                                       
+S                                                                                                                                                                                                       
+S                                                                                                                                                                                                       
+D                                                                                                                                                                                                       
+R                                                                                                                                                                                                       
+
+14 rows selected.
+
+SQL> --WAQTD LAST THREE CHARACTER OF EMP
+SQL> SELECT SUBSTR(ENAME,-3)
+  2  FROM EMP;
+
+SUB                                                                                                                                                                                                     
+---                                                                                                                                                                                                     
+ITH                                                                                                                                                                                                     
+LEN                                                                                                                                                                                                     
+ARD                                                                                                                                                                                                     
+NES                                                                                                                                                                                                     
+TIN                                                                                                                                                                                                     
+AKE                                                                                                                                                                                                     
+ARK                                                                                                                                                                                                     
+OTT                                                                                                                                                                                                     
+ING                                                                                                                                                                                                     
+NER                                                                                                                                                                                                     
+AMS                                                                                                                                                                                                     
+MES                                                                                                                                                                                                     
+ORD                                                                                                                                                                                                     
+LER                                                                                                                                                                                                     
+
+14 rows selected.
+
+SQL> 
+SQL> 
+SQL> REPLACE()--IT IS A FUNCTION USED TO REPLACE A GIVEN STRING WITH THE NEW STRING IN A ORIGINAL STRING
+SP2-0734: unknown command beginning "REPLACE()-..." - rest of line ignored.
+SQL> 
+SQL> --INSTR(): mainly used to extract the position in which a string is present in an original string--
+SQL> 
+SQL> --waqtd name of employee CONSIST OF 1 A
+SQL> SELECT INSTR(ENAME,'A',1)
+  2  FROM EMP;
+
+INSTR(ENAME,'A',1)                                                                                                                                                                                      
+------------------                                                                                                                                                                                      
+                 0                                                                                                                                                                                      
+                 1                                                                                                                                                                                      
+                 2                                                                                                                                                                                      
+                 0                                                                                                                                                                                      
+                 2                                                                                                                                                                                      
+                 3                                                                                                                                                                                      
+                 3                                                                                                                                                                                      
+                 0                                                                                                                                                                                      
+                 0                                                                                                                                                                                      
+                 0                                                                                                                                                                                      
+                 1                                                                                                                                                                                      
+                 2                                                                                                                                                                                      
+                 0                                                                                                                                                                                      
+                 0                                                                                                                                                                                      
+
+14 rows selected.
+
+SQL> ED
+Wrote file afiedt.buf
+
+  1  SELECT INSTR(ENAME,'A',1)
+  2* FROM EMP
+SQL> /
+
+INSTR(ENAME,'A',1)                                                                                                                                                                                      
+------------------                                                                                                                                                                                      
+                 0                                                                                                                                                                                      
+                 1                                                                                                                                                                                      
+                 2                                                                                                                                                                                      
+                 0                                                                                                                                                                                      
+                 2                                                                                                                                                                                      
+                 3                                                                                                                                                                                      
+                 3                                                                                                                                                                                      
+                 0                                                                                                                                                                                      
+                 0                                                                                                                                                                                      
+                 0                                                                                                                                                                                      
+                 1                                                                                                                                                                                      
+                 2                                                                                                                                                                                      
+                 0                                                                                                                                                                                      
+                 0                                                                                                                                                                                      
+
+14 rows selected.
+
+--FIND ALL NAMES CONTAINING THE LETTER 'A'
+
+
+SQL> SELECT ENAME
+  2  FROM EMP
+  3  WHERE INSTR(ENAME,'A',1)>0;
+
+ENAME                                                                                                                                                                                                   
+----------                                                                                                                                                                                              
+ALLEN                                                                                                                                                                                                   
+WARD                                                                                                                                                                                                    
+MARTIN                                                                                                                                                                                                  
+BLAKE                                                                                                                                                                                                   
+CLARK                                                                                                                                                                                                   
+ADAMS                                                                                                                                                                                                   
+JAMES                                                                                                                                                                                                   
+
+7 rows selected.
+
+SQL> SPOOL OFF;

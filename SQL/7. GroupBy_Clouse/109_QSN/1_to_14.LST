@@ -1,0 +1,379 @@
+SQL> --QUESTION NUMBER 1--
+SQL> SELECT MAX(SAL), DEPTNO
+  2  FROM EMP
+  3  WHERE JOB NOT IN 'CLERK'
+  4  GROUP BY DEPTNO
+  5  HAVING MAX(SAL)>1500
+  6  ORDER BY DEPTNO DESC;
+
+  MAX(SAL)     DEPTNO                                                           
+---------- ----------                                                           
+      2850         30                                                           
+      3000         20                                                           
+      5000         10                                                           
+
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> --QUESTION NUMBER 2--
+SQL> SELECT MAX(SAL), DEPTNO
+  2  FROM EMP
+  3  WHERE JOB NOT IN 'CLERK'
+  4  GROUP BY DEPTNO
+  5  HAVING MAX(SAL) > 1500
+  6  ORDER BY DEPTNO DESC;
+
+  MAX(SAL)     DEPTNO                                                           
+---------- ----------                                                           
+      2850         30                                                           
+      3000         20                                                           
+      5000         10                                                           
+
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> --QUESTION NUMBER 3--
+SQL> SELECT DEPTNO
+  2  FROM EMP
+  3  GROUP BY DEPTNO
+  4  HAVING COUNT(*)>=3;
+
+    DEPTNO                                                                      
+----------                                                                      
+        30                                                                      
+        20                                                                      
+        10                                                                      
+
+SQL> ED
+Wrote file afiedt.buf
+
+  1  SELECT DEPTNO
+  2  FROM EMP
+  3  WHERE DEPTNO NOT IN 30
+  4  GROUP BY DEPTNO
+  5* HAVING COUNT(*)>=3
+SQL> /
+
+    DEPTNO                                                                      
+----------                                                                      
+        20                                                                      
+        10                                                                      
+
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> --QUESTION NUMBER 4--
+SQL> --QUESTION NUMBER 5--
+SQL> SELECT ENAME, (SAL*12)>10000
+  2  FROM EMP
+  3  WHERE DEPTNO<(SAL*12)>10000;
+SELECT ENAME, (SAL*12)>10000
+                      *
+ERROR at line 1:
+ORA-00923: FROM keyword not found where expected 
+
+
+SQL> ED
+Wrote file afiedt.buf
+
+  1  SELECT ENAME
+  2  FROM EMP
+  3* WHERE DEPTNO<(SAL*12)>10000
+SQL> /
+WHERE DEPTNO<(SAL*12)>10000
+                     *
+ERROR at line 3:
+ORA-00933: SQL command not properly ended 
+
+
+SQL> SELECT COUNT(*), DEPTNO
+  2  FROM EMP
+  3  WHERE (SAL*12)>10000
+  4  GROUP BY DEPTNO;
+
+  COUNT(*)     DEPTNO                                                           
+---------- ----------                                                           
+         6         30                                                           
+         4         20                                                           
+         3         10                                                           
+
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> --QUESTION NUMBER 6--
+SQL> SELECT MAX(SAL), JOB
+  2  FROM EMP
+  3  WHERE COMM IS NOT NULL
+  4  GROUP BY JOB;
+
+  MAX(SAL) JOB                                                                  
+---------- ---------                                                            
+      1600 SALESMAN                                                             
+
+SQL> ED
+Wrote file afiedt.buf
+
+  1  SELECT MAX(SAL), JOB
+  2  FROM EMP
+  3  WHERE COMM IS NULL
+  4* GROUP BY JOB
+SQL> /
+
+  MAX(SAL) JOB                                                                  
+---------- ---------                                                            
+      1300 CLERK                                                                
+      5000 PRESIDENT                                                            
+      2975 MANAGER                                                              
+      3000 ANALYST                                                              
+
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL>  --QUESTION NUMBER 7--
+SQL> SELECT SUM(SAL), DEPTNO
+  2  FROM EMP
+  3  GROUP BY DEPTNO
+  4  HAVING DEPTNO>=2;
+
+  SUM(SAL)     DEPTNO                                                           
+---------- ----------                                                           
+      9400         30                                                           
+     10875         20                                                           
+      8750         10                                                           
+
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL>  --QUESTION NUMBER 8--
+SQL>  --QUESTION NUMBER 9--
+SQL> SELECT *
+  2  FROM EMP
+  3  WHERE DEPTNO NOT IN (30,20);
+
+     EMPNO ENAME      JOB              MGR HIREDATE         SAL       COMM      
+---------- ---------- --------- ---------- --------- ---------- ----------      
+    DEPTNO                                                                      
+----------                                                                      
+      7782 CLARK      MANAGER         7839 09-JUN-81       2450                 
+        10                                                                      
+                                                                                
+      7839 KING       PRESIDENT            17-NOV-81       5000                 
+        10                                                                      
+                                                                                
+      7934 MILLER     CLERK           7782 23-JAN-82       1300                 
+        10                                                                      
+                                                                                
+
+SQL> SET PAGES 200 LINE 200;
+SQL>  --QUESTION NUMBER 10--
+SQL> SELECT DEPTNO
+  2  FROM EMP
+  3  WHERE COMM > 200 AND ENAME LIKE '%A%';
+
+    DEPTNO                                                                                                                                                                                              
+----------                                                                                                                                                                                              
+        30                                                                                                                                                                                              
+        30                                                                                                                                                                                              
+        30                                                                                                                                                                                              
+
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL>  --QUESTION NUMBER 11--
+SQL> SELECT SUM(SAL), DEPTNO
+  2  FROM EMP
+  3  WHERE AVG(SAL)>500
+  4  GROUP BY DEPTNO;
+WHERE AVG(SAL)>500
+      *
+ERROR at line 3:
+ORA-00934: group function is not allowed here 
+
+
+SQL> ED
+Wrote file afiedt.buf
+
+  1  SELECT SUM(SAL), DEPTNO
+  2  FROM EMP
+  3  GROUP BY DEPTNO
+  4* HAVING AVG(SAL)>500
+SQL> /
+
+  SUM(SAL)     DEPTNO                                                                                                                                                                                   
+---------- ----------                                                                                                                                                                                   
+      9400         30                                                                                                                                                                                   
+     10875         20                                                                                                                                                                                   
+      8750         10                                                                                                                                                                                   
+
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> --QUESTION NUMBER 12--
+SQL> SELECT JOB
+  2  FROM EMP
+  3  WHERE DEPTNO NOT IN 30
+  4  GROUP BY JOB, SAL
+  5  HAVING SAL BETWEEN 2000 AND 5000;
+
+JOB                                                                                                                                                                                                     
+---------                                                                                                                                                                                               
+MANAGER                                                                                                                                                                                                 
+PRESIDENT                                                                                                                                                                                               
+ANALYST                                                                                                                                                                                                 
+MANAGER                                                                                                                                                                                                 
+
+SQL> ED
+Wrote file afiedt.buf
+
+  1  SELECT JOB, SAL
+  2  FROM EMP
+  3  WHERE DEPTNO NOT IN 30
+  4  GROUP BY JOB, SAL
+  5* HAVING SAL BETWEEN 2000 AND 5000
+SQL> /
+
+JOB              SAL                                                                                                                                                                                    
+--------- ----------                                                                                                                                                                                    
+MANAGER         2450                                                                                                                                                                                    
+PRESIDENT       5000                                                                                                                                                                                    
+ANALYST         3000                                                                                                                                                                                    
+MANAGER         2975                                                                                                                                                                                    
+
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> --QUESTION NUMBER 13--
+SQL> SELECT ENAME, JOB
+  2  FROM EMP
+  3  WHERE ENAME LIKE '_____'
+  4  GROUP BY JOB
+  5  HAVING JOB NOT IN ('SALESMAN','ANALYST');
+SELECT ENAME, JOB
+       *
+ERROR at line 1:
+ORA-00979: not a GROUP BY expression 
+
+
+SQL>  ED
+Wrote file afiedt.buf
+
+  1  SELECT ENAME, JOB
+  2  FROM EMP
+  3  WHERE ENAME LIKE '_____'
+  4  GROUP BY ENAME, JOB
+  5* HAVING JOB NOT IN ('SALESMAN','ANALYST')
+SQL> /
+
+ENAME      JOB                                                                                                                                                                                          
+---------- ---------                                                                                                                                                                                    
+SMITH      CLERK                                                                                                                                                                                        
+CLARK      MANAGER                                                                                                                                                                                      
+JAMES      CLERK                                                                                                                                                                                        
+JONES      MANAGER                                                                                                                                                                                      
+ADAMS      CLERK                                                                                                                                                                                        
+BLAKE      MANAGER                                                                                                                                                                                      
+
+6 rows selected.
+
+SQL> 
+SQL> 
+SQL> --QUESTION NUMBER 14--
+SQL> SELECT DEPTNO
+  2  FROM EMP
+  3  
+SQL> 
+SQL> SELECT COUNT(*), DEPTNO, ENAME
+  2  FROM EMP
+  3  GROUP BY COUNT(*), DEPTNO;
+GROUP BY COUNT(*), DEPTNO
+         *
+ERROR at line 3:
+ORA-00934: group function is not allowed here 
+
+
+SQL> ED
+Wrote file afiedt.buf
+
+  1  SELECT COUNT(*), DEPTNO, ENAME
+  2  FROM EMP
+  3* GROUP BY COUNT(*), EMPNO
+SQL> /
+GROUP BY COUNT(*), EMPNO
+         *
+ERROR at line 3:
+ORA-00934: group function is not allowed here 
+
+
+SQL> ED
+Wrote file afiedt.buf
+
+  1  SELECT COUNT(*), DEPTNO, ENAME
+  2  FROM EMP
+  3* GROUP BY DEPTNO, EMPNO
+SQL> /
+SELECT COUNT(*), DEPTNO, ENAME
+                         *
+ERROR at line 1:
+ORA-00979: not a GROUP BY expression 
+
+
+SQL> ED
+Wrote file afiedt.buf
+
+  1  SELECT COUNT(*), DEPTNO, ENAME
+  2  FROM EMP
+  3* GROUP BY DEPTNO, EMPNAME
+SQL> /
+GROUP BY DEPTNO, EMPNAME
+                 *
+ERROR at line 3:
+ORA-00904: "EMPNAME": invalid identifier 
+
+
+SQL> ED
+Wrote file afiedt.buf
+
+  1  SELECT COUNT(*), DEPTNO, ENAME
+  2  FROM EMP
+  3* GROUP BY DEPTNO, ENAME
+SQL> /
+
+  COUNT(*)     DEPTNO ENAME                                                                                                                                                                             
+---------- ---------- ----------                                                                                                                                                                        
+         1         20 JONES                                                                                                                                                                             
+         1         30 WARD                                                                                                                                                                              
+         1         20 SCOTT                                                                                                                                                                             
+         1         10 KING                                                                                                                                                                              
+         1         30 JAMES                                                                                                                                                                             
+         1         30 ALLEN                                                                                                                                                                             
+         1         30 MARTIN                                                                                                                                                                            
+         1         30 BLAKE                                                                                                                                                                             
+         1         20 FORD                                                                                                                                                                              
+         1         20 SMITH                                                                                                                                                                             
+         1         20 ADAMS                                                                                                                                                                             
+         1         10 MILLER                                                                                                                                                                            
+         1         10 CLARK                                                                                                                                                                             
+         1         30 TURNER                                                                                                                                                                            
+
+14 rows selected.
+
+SQL> SPOOL OFF;

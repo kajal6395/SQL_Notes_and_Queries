@@ -1,0 +1,728 @@
+SQL> SELECT *
+  2  FROM EMP;
+
+     EMPNO ENAME      JOB              MGR HIREDATE         SAL       COMM     DEPTNO                                                                                                                   
+---------- ---------- --------- ---------- --------- ---------- ---------- ----------                                                                                                                   
+      7369 SMITH      CLERK           7902 17-DEC-80        800                    20                                                                                                                   
+      7499 ALLEN      SALESMAN        7698 20-FEB-81       1600        300         30                                                                                                                   
+      7521 WARD       SALESMAN        7698 22-FEB-81       1250        500         30                                                                                                                   
+      7566 JONES      MANAGER         7839 02-APR-81       2975                    20                                                                                                                   
+      7654 MARTIN     SALESMAN        7698 28-SEP-81       1250       1400         30                                                                                                                   
+      7698 BLAKE      MANAGER         7839 01-MAY-81       2850                    30                                                                                                                   
+      7782 CLARK      MANAGER         7839 09-JUN-81       2450                    10                                                                                                                   
+      7788 SCOTT      ANALYST         7566 19-APR-87       3000                    20                                                                                                                   
+      7839 KING       PRESIDENT            17-NOV-81       5000                    10                                                                                                                   
+      7844 TURNER     SALESMAN        7698 08-SEP-81       1500          0         30                                                                                                                   
+      7876 ADAMS      CLERK           7788 23-MAY-87       1100                    20                                                                                                                   
+      7900 JAMES      CLERK           7698 03-DEC-81        950                    30                                                                                                                   
+      7902 FORD       ANALYST         7566 03-DEC-81       3000                    20                                                                                                                   
+      7934 MILLER     CLERK           7782 23-JAN-82       1300                    10                                                                                                                   
+
+14 rows selected.
+
+SQL> --Q101. LIST THE EMPLOYEES WHOSE NAMES HAVING A CHARACTER GET '||' TOGETHER.--
+SQL> SELECT *
+  2  FROM EMP
+  3  WHERE ENAME LIKE '%|%|%';
+
+no rows selected
+
+SQL> --Q102. DISPLAY THE DETAILS OF THE EMPLOYEE WHOSE COMM IS MORE THAN THEIR SALARY.--
+SQL> SELECT *
+  2  FROM EMP
+  3  WHERE COMM > SAL;
+
+     EMPNO ENAME      JOB              MGR HIREDATE         SAL       COMM     DEPTNO                                                                                                                   
+---------- ---------- --------- ---------- --------- ---------- ---------- ----------                                                                                                                   
+      7654 MARTIN     SALESMAN        7698 28-SEP-81       1250       1400         30                                                                                                                   
+
+SQL> --Q103. LIST ALL THE EMP WHOSE NAME HAS ATLEAST ONE 'A' IN IT.--
+SQL> SELECT *
+  2  FROM EMP
+  3  WHERE ENAME LIKE '%A%';
+
+     EMPNO ENAME      JOB              MGR HIREDATE         SAL       COMM     DEPTNO                                                                                                                   
+---------- ---------- --------- ---------- --------- ---------- ---------- ----------                                                                                                                   
+      7499 ALLEN      SALESMAN        7698 20-FEB-81       1600        300         30                                                                                                                   
+      7521 WARD       SALESMAN        7698 22-FEB-81       1250        500         30                                                                                                                   
+      7654 MARTIN     SALESMAN        7698 28-SEP-81       1250       1400         30                                                                                                                   
+      7698 BLAKE      MANAGER         7839 01-MAY-81       2850                    30                                                                                                                   
+      7782 CLARK      MANAGER         7839 09-JUN-81       2450                    10                                                                                                                   
+      7876 ADAMS      CLERK           7788 23-MAY-87       1100                    20                                                                                                                   
+      7900 JAMES      CLERK           7698 03-DEC-81        950                    30                                                                                                                   
+
+7 rows selected.
+
+SQL> --Q104. LIST ALL THE EMP IN DEPT 30 WHOSE SAL >= 1500.--
+SQL> SELECT *
+  2  FROM EMP
+  3  WHERE DEPTNO = 30 AND SAL >= 1500;
+
+     EMPNO ENAME      JOB              MGR HIREDATE         SAL       COMM     DEPTNO                                                                                                                   
+---------- ---------- --------- ---------- --------- ---------- ---------- ----------                                                                                                                   
+      7499 ALLEN      SALESMAN        7698 20-FEB-81       1600        300         30                                                                                                                   
+      7698 BLAKE      MANAGER         7839 01-MAY-81       2850                    30                                                                                                                   
+      7844 TURNER     SALESMAN        7698 08-SEP-81       1500          0         30                                                                                                                   
+
+SQL> --Q105. LIST ALL THE EMP WHO ARE HIRED IN YEAR 81.--
+SQL> SELECT *
+  2  FROM EMP
+  3  WHERE HIREDATE BETWEEN '01-JAN-81' AND '31-DEC-81';
+
+     EMPNO ENAME      JOB              MGR HIREDATE         SAL       COMM     DEPTNO                                                                                                                   
+---------- ---------- --------- ---------- --------- ---------- ---------- ----------                                                                                                                   
+      7499 ALLEN      SALESMAN        7698 20-FEB-81       1600        300         30                                                                                                                   
+      7521 WARD       SALESMAN        7698 22-FEB-81       1250        500         30                                                                                                                   
+      7566 JONES      MANAGER         7839 02-APR-81       2975                    20                                                                                                                   
+      7654 MARTIN     SALESMAN        7698 28-SEP-81       1250       1400         30                                                                                                                   
+      7698 BLAKE      MANAGER         7839 01-MAY-81       2850                    30                                                                                                                   
+      7782 CLARK      MANAGER         7839 09-JUN-81       2450                    10                                                                                                                   
+      7839 KING       PRESIDENT            17-NOV-81       5000                    10                                                                                                                   
+      7844 TURNER     SALESMAN        7698 08-SEP-81       1500          0         30                                                                                                                   
+      7900 JAMES      CLERK           7698 03-DEC-81        950                    30                                                                                                                   
+      7902 FORD       ANALYST         7566 03-DEC-81       3000                    20                                                                                                                   
+
+10 rows selected.
+
+SQL> --Q106. LIST ALL THE ANALYST IN ALL THE DEPARTMENT.--
+SQL> SELECT *
+  2  FROM EMP
+  3  WHERE JOB = 'ANALYST';
+
+     EMPNO ENAME      JOB              MGR HIREDATE         SAL       COMM     DEPTNO                                                                                                                   
+---------- ---------- --------- ---------- --------- ---------- ---------- ----------                                                                                                                   
+      7788 SCOTT      ANALYST         7566 19-APR-87       3000                    20                                                                                                                   
+      7902 FORD       ANALYST         7566 03-DEC-81       3000                    20                                                                                                                   
+
+SQL> --Q107. LIST ALL THE EMPLOYEE WHO ARE RECEIVING COMMISSION.--
+SQL> SELECT *
+  2  FROM EMP
+  3  WHERE COMM IS NOT NULL;
+
+     EMPNO ENAME      JOB              MGR HIREDATE         SAL       COMM     DEPTNO                                                                                                                   
+---------- ---------- --------- ---------- --------- ---------- ---------- ----------                                                                                                                   
+      7499 ALLEN      SALESMAN        7698 20-FEB-81       1600        300         30                                                                                                                   
+      7521 WARD       SALESMAN        7698 22-FEB-81       1250        500         30                                                                                                                   
+      7654 MARTIN     SALESMAN        7698 28-SEP-81       1250       1400         30                                                                                                                   
+      7844 TURNER     SALESMAN        7698 08-SEP-81       1500          0         30                                                                                                                   
+
+SQL> --Q108. LIST THE EMPLOYEES WHOSE NAME DOES NOT START WITH 'A'.--
+SQL> SELECT *
+  2  FROM EMP
+  3  WHERE ENAME NOT LIKE 'A%';
+
+     EMPNO ENAME      JOB              MGR HIREDATE         SAL       COMM     DEPTNO                                                                                                                   
+---------- ---------- --------- ---------- --------- ---------- ---------- ----------                                                                                                                   
+      7369 SMITH      CLERK           7902 17-DEC-80        800                    20                                                                                                                   
+      7521 WARD       SALESMAN        7698 22-FEB-81       1250        500         30                                                                                                                   
+      7566 JONES      MANAGER         7839 02-APR-81       2975                    20                                                                                                                   
+      7654 MARTIN     SALESMAN        7698 28-SEP-81       1250       1400         30                                                                                                                   
+      7698 BLAKE      MANAGER         7839 01-MAY-81       2850                    30                                                                                                                   
+      7782 CLARK      MANAGER         7839 09-JUN-81       2450                    10                                                                                                                   
+      7788 SCOTT      ANALYST         7566 19-APR-87       3000                    20                                                                                                                   
+      7839 KING       PRESIDENT            17-NOV-81       5000                    10                                                                                                                   
+      7844 TURNER     SALESMAN        7698 08-SEP-81       1500          0         30                                                                                                                   
+      7900 JAMES      CLERK           7698 03-DEC-81        950                    30                                                                                                                   
+      7902 FORD       ANALYST         7566 03-DEC-81       3000                    20                                                                                                                   
+      7934 MILLER     CLERK           7782 23-JAN-82       1300                    10                                                                                                                   
+
+12 rows selected.
+
+SQL> --Q109. DISPLAY ALL THE EMPLOYEE WHO ARE JOINED IN JAN.--
+SQL> SELECT *
+  2  FROM EMP
+  3  WHERE HIREDATE IN('00-JAN-00);
+ERROR:
+ORA-01756: quoted string not properly terminated 
+
+
+SQL> --Q110. DISPLAY ALL THE EMPLOYEE WHO ARE 'MANAGER' HAVING 'E
+SQL> --Q110. DISPLAY ALL THE EMPLOYEE WHO ARE 'MANAGER' HAVING 'E' AS THE LAST CHARACTER IN ENAME BUT SALARY HAVING EXACTLY 4 CHARACTER.--
+SQL> SELECT *
+  2  FROM EMP
+  3  WHERE JOB IN('MANAGER') AND ENAME LIKE '%E' AND SAL LIKE '____';
+
+     EMPNO ENAME      JOB              MGR HIREDATE         SAL       COMM     DEPTNO                                                                                                                   
+---------- ---------- --------- ---------- --------- ---------- ---------- ----------                                                                                                                   
+      7698 BLAKE      MANAGER         7839 01-MAY-81       2850                    30                                                                                                                   
+
+SQL> --Q111. LIST ALL THE EMPLOYEES WHO ARE HAVING REPORTING MANAGERS IN DEPT 20.--
+SQL> SELECT *
+  2  FROM EMP
+  3  WHERE MGR IS NOT NULL AND DEPTNO IN(20);
+
+     EMPNO ENAME      JOB              MGR HIREDATE         SAL       COMM     DEPTNO                                                                                                                   
+---------- ---------- --------- ---------- --------- ---------- ---------- ----------                                                                                                                   
+      7369 SMITH      CLERK           7902 17-DEC-80        800                    20                                                                                                                   
+      7566 JONES      MANAGER         7839 02-APR-81       2975                    20                                                                                                                   
+      7788 SCOTT      ANALYST         7566 19-APR-87       3000                    20                                                                                                                   
+      7876 ADAMS      CLERK           7788 23-MAY-87       1100                    20                                                                                                                   
+      7902 FORD       ANALYST         7566 03-DEC-81       3000                    20                                                                                                                   
+
+SQL> --Q112. DISPLAY THE EMPLOYEES WHO ARE HAVING EMPLOYEE NO AS 7902, 7934.--
+SQL> SELECT *
+  2  FROM EMP
+  3  WHERE EMPNO IN(7902, 7934);
+
+     EMPNO ENAME      JOB              MGR HIREDATE         SAL       COMM     DEPTNO                                                                                                                   
+---------- ---------- --------- ---------- --------- ---------- ---------- ----------                                                                                                                   
+      7902 FORD       ANALYST         7566 03-DEC-81       3000                    20                                                                                                                   
+      7934 MILLER     CLERK           7782 23-JAN-82       1300                    10                                                                                                                   
+
+SQL> --Q113. DISPLAY ALL THE EMPLOYEES NAME START WITH 'J'.--
+SQL> SELECT *
+  2  FROM EMP
+  3  WHERE ENAME LIKE 'J%';
+
+     EMPNO ENAME      JOB              MGR HIREDATE         SAL       COMM     DEPTNO                                                                                                                   
+---------- ---------- --------- ---------- --------- ---------- ---------- ----------                                                                                                                   
+      7566 JONES      MANAGER         7839 02-APR-81       2975                    20                                                                                                                   
+      7900 JAMES      CLERK           7698 03-DEC-81        950                    30                                                                                                                   
+
+SQL> --Q114. LIST ALL THE EMPLOYEES WHOSE COMMISSION GREATER THAN 100.--
+SQL> SELECT *
+  2  FROM EMP
+  3  WHERE COMM > 100;
+
+     EMPNO ENAME      JOB              MGR HIREDATE         SAL       COMM     DEPTNO                                                                                                                   
+---------- ---------- --------- ---------- --------- ---------- ---------- ----------                                                                                                                   
+      7499 ALLEN      SALESMAN        7698 20-FEB-81       1600        300         30                                                                                                                   
+      7521 WARD       SALESMAN        7698 22-FEB-81       1250        500         30                                                                                                                   
+      7654 MARTIN     SALESMAN        7698 28-SEP-81       1250       1400         30                                                                                                                   
+
+SQL> --Q115. LIST ALL THE EMPLOYEES WHO HAVE JOINED IN THE MONTH OF APRIL.--
+SQL> SELECT *
+  2  FROM EMP
+  3  WHERE HIREDATE IN('00-APR-00';
+WHERE HIREDATE IN('00-APR-00'
+                            *
+ERROR at line 3:
+ORA-00907: missing right parenthesis 
+
+
+SQL> --Q116. LIST ALL THE EMPLOYEES WHOSE SALARY IS LESS THAN 5000.--
+SQL> SELECT *
+  2  FROM EMP
+  3  WHERE SAL < 5000;
+
+     EMPNO ENAME      JOB              MGR HIREDATE         SAL       COMM     DEPTNO                                                                                                                   
+---------- ---------- --------- ---------- --------- ---------- ---------- ----------                                                                                                                   
+      7369 SMITH      CLERK           7902 17-DEC-80        800                    20                                                                                                                   
+      7499 ALLEN      SALESMAN        7698 20-FEB-81       1600        300         30                                                                                                                   
+      7521 WARD       SALESMAN        7698 22-FEB-81       1250        500         30                                                                                                                   
+      7566 JONES      MANAGER         7839 02-APR-81       2975                    20                                                                                                                   
+      7654 MARTIN     SALESMAN        7698 28-SEP-81       1250       1400         30                                                                                                                   
+      7698 BLAKE      MANAGER         7839 01-MAY-81       2850                    30                                                                                                                   
+      7782 CLARK      MANAGER         7839 09-JUN-81       2450                    10                                                                                                                   
+      7788 SCOTT      ANALYST         7566 19-APR-87       3000                    20                                                                                                                   
+      7844 TURNER     SALESMAN        7698 08-SEP-81       1500          0         30                                                                                                                   
+      7876 ADAMS      CLERK           7788 23-MAY-87       1100                    20                                                                                                                   
+      7900 JAMES      CLERK           7698 03-DEC-81        950                    30                                                                                                                   
+      7902 FORD       ANALYST         7566 03-DEC-81       3000                    20                                                                                                                   
+      7934 MILLER     CLERK           7782 23-JAN-82       1300                    10                                                                                                                   
+
+13 rows selected.
+
+SQL> --Q117. LIST ALL THE EMPLOYEES WHO HAVE JOINED IN THE YEAR 82.--
+SQL> SELECT *
+  2  FROM EMP
+  3  WHERE HIREDATE BETWEEN '01-JAN-82' AND '31-DEC-82';
+
+     EMPNO ENAME      JOB              MGR HIREDATE         SAL       COMM     DEPTNO                                                                                                                   
+---------- ---------- --------- ---------- --------- ---------- ---------- ----------                                                                                                                   
+      7934 MILLER     CLERK           7782 23-JAN-82       1300                    10                                                                                                                   
+
+SQL> --Q118. DISPLAY ALL THE EMPLOYEES WHO'S JOB HAS STRING 'NA' IN IT.--
+SQL> SELECT *
+  2  FROM EMP
+  3  WHERE JOB LIKE '%NA%';
+
+     EMPNO ENAME      JOB              MGR HIREDATE         SAL       COMM     DEPTNO                                                                                                                   
+---------- ---------- --------- ---------- --------- ---------- ---------- ----------                                                                                                                   
+      7566 JONES      MANAGER         7839 02-APR-81       2975                    20                                                                                                                   
+      7698 BLAKE      MANAGER         7839 01-MAY-81       2850                    30                                                                                                                   
+      7782 CLARK      MANAGER         7839 09-JUN-81       2450                    10                                                                                                                   
+      7788 SCOTT      ANALYST         7566 19-APR-87       3000                    20                                                                                                                   
+      7902 FORD       ANALYST         7566 03-DEC-81       3000                    20                                                                                                                   
+
+SQL> --Q119. DISPLAY ALL THE EMPLOYEES WHO JOINED AFTER FEB 81.--
+SQL> SELECT *
+  2  FROM EMP
+  3  WHERE HIREDATE > '28-FEB-81';
+
+     EMPNO ENAME      JOB              MGR HIREDATE         SAL       COMM     DEPTNO                                                                                                                   
+---------- ---------- --------- ---------- --------- ---------- ---------- ----------                                                                                                                   
+      7566 JONES      MANAGER         7839 02-APR-81       2975                    20                                                                                                                   
+      7654 MARTIN     SALESMAN        7698 28-SEP-81       1250       1400         30                                                                                                                   
+      7698 BLAKE      MANAGER         7839 01-MAY-81       2850                    30                                                                                                                   
+      7782 CLARK      MANAGER         7839 09-JUN-81       2450                    10                                                                                                                   
+      7788 SCOTT      ANALYST         7566 19-APR-87       3000                    20                                                                                                                   
+      7839 KING       PRESIDENT            17-NOV-81       5000                    10                                                                                                                   
+      7844 TURNER     SALESMAN        7698 08-SEP-81       1500          0         30                                                                                                                   
+      7876 ADAMS      CLERK           7788 23-MAY-87       1100                    20                                                                                                                   
+      7900 JAMES      CLERK           7698 03-DEC-81        950                    30                                                                                                                   
+      7902 FORD       ANALYST         7566 03-DEC-81       3000                    20                                                                                                                   
+      7934 MILLER     CLERK           7782 23-JAN-82       1300                    10                                                                                                                   
+
+11 rows selected.
+
+SQL> --Q120. DISPLAY ALL THE EMPLOYEES EXCEPT THOSE WHO ARE WORKING IN DEPT 10 AND 30.--
+SQL> SELECT *
+  2  FROM EMP
+  3  WHERE NOT IN(10, 20);
+WHERE NOT IN(10, 20)
+          *
+ERROR at line 3:
+ORA-00936: missing expression 
+
+
+SQL> ED
+Wrote file afiedt.buf
+
+  1  SELECT *
+  2  FROM EMP
+  3* WHERE DEPTNO NOT IN(10, 20)
+SQL> /
+
+     EMPNO ENAME      JOB              MGR HIREDATE         SAL       COMM     DEPTNO                                                                                                                   
+---------- ---------- --------- ---------- --------- ---------- ---------- ----------                                                                                                                   
+      7499 ALLEN      SALESMAN        7698 20-FEB-81       1600        300         30                                                                                                                   
+      7521 WARD       SALESMAN        7698 22-FEB-81       1250        500         30                                                                                                                   
+      7654 MARTIN     SALESMAN        7698 28-SEP-81       1250       1400         30                                                                                                                   
+      7698 BLAKE      MANAGER         7839 01-MAY-81       2850                    30                                                                                                                   
+      7844 TURNER     SALESMAN        7698 08-SEP-81       1500          0         30                                                                                                                   
+      7900 JAMES      CLERK           7698 03-DEC-81        950                    30                                                                                                                   
+
+6 rows selected.
+
+SQL> --Q121. DISPLAY ALL THE EMPLOYEES WHO'S COMMISSION IS NOT NULL.--
+SQL> SELECT *
+  2  FROM EMP
+  3  WHERE COMM IS NOT NULL;
+
+     EMPNO ENAME      JOB              MGR HIREDATE         SAL       COMM     DEPTNO                                                                                                                   
+---------- ---------- --------- ---------- --------- ---------- ---------- ----------                                                                                                                   
+      7499 ALLEN      SALESMAN        7698 20-FEB-81       1600        300         30                                                                                                                   
+      7521 WARD       SALESMAN        7698 22-FEB-81       1250        500         30                                                                                                                   
+      7654 MARTIN     SALESMAN        7698 28-SEP-81       1250       1400         30                                                                                                                   
+      7844 TURNER     SALESMAN        7698 08-SEP-81       1500          0         30                                                                                                                   
+
+SQL> --Q122. LIST ALL THE EMPLOYEES WHO ARE HAVING REPORTING MANAGER IN DEPT 10 AND 20.--
+SQL> SELECT *
+  2  FROM EMP
+  3  WHERE MGR IS NOT NULL AND DEPTNO IN(10, 20);
+
+     EMPNO ENAME      JOB              MGR HIREDATE         SAL       COMM     DEPTNO                                                                                                                   
+---------- ---------- --------- ---------- --------- ---------- ---------- ----------                                                                                                                   
+      7369 SMITH      CLERK           7902 17-DEC-80        800                    20                                                                                                                   
+      7566 JONES      MANAGER         7839 02-APR-81       2975                    20                                                                                                                   
+      7782 CLARK      MANAGER         7839 09-JUN-81       2450                    10                                                                                                                   
+      7788 SCOTT      ANALYST         7566 19-APR-87       3000                    20                                                                                                                   
+      7876 ADAMS      CLERK           7788 23-MAY-87       1100                    20                                                                                                                   
+      7902 FORD       ANALYST         7566 03-DEC-81       3000                    20                                                                                                                   
+      7934 MILLER     CLERK           7782 23-JAN-82       1300                    10                                                                                                                   
+
+7 rows selected.
+
+SQL> --Q123. DISPLAY ALL THE EMPLOYEES WHOSE JOB HAS STRING 'ANA' IN IT.--
+SQL> SELECT *
+  2  FROM EMP
+  3  WHERE JOB LIKE '%ANA%';
+
+     EMPNO ENAME      JOB              MGR HIREDATE         SAL       COMM     DEPTNO                                                                                                                   
+---------- ---------- --------- ---------- --------- ---------- ---------- ----------                                                                                                                   
+      7566 JONES      MANAGER         7839 02-APR-81       2975                    20                                                                                                                   
+      7698 BLAKE      MANAGER         7839 01-MAY-81       2850                    30                                                                                                                   
+      7782 CLARK      MANAGER         7839 09-JUN-81       2450                    10                                                                                                                   
+      7788 SCOTT      ANALYST         7566 19-APR-87       3000                    20                                                                                                                   
+      7902 FORD       ANALYST         7566 03-DEC-81       3000                    20                                                                                                                   
+
+SQL> --Q124. DISPLAY ALL THE PRESIDENTS IN DEPARTMENT 10.--
+SQL> SELECT *
+  2  FROM EMP
+  3  WHERE JOB = 'PRESIDENTS' AND DEPTNO = 10;
+
+no rows selected
+
+SQL> ED
+Wrote file afiedt.buf
+
+  1  SELECT *
+  2  FROM EMP
+  3* WHERE JOB = 'PRESIDENT' AND DEPTNO = 10
+SQL> /
+
+     EMPNO ENAME      JOB              MGR HIREDATE         SAL       COMM     DEPTNO                                                                                                                   
+---------- ---------- --------- ---------- --------- ---------- ---------- ----------                                                                                                                   
+      7839 KING       PRESIDENT            17-NOV-81       5000                    10                                                                                                                   
+
+SQL> --Q125. LIST THE EMPLOYEES WHOSE HIREDATE  IS BEFORE FEB 81.--
+SQL> SELECT *
+  2  FROM EMP
+  3  WHERE HIREDATE < '01-JAN-81';
+
+     EMPNO ENAME      JOB              MGR HIREDATE         SAL       COMM     DEPTNO                                                                                                                   
+---------- ---------- --------- ---------- --------- ---------- ---------- ----------                                                                                                                   
+      7369 SMITH      CLERK           7902 17-DEC-80        800                    20                                                                                                                   
+
+SQL> --Q126. DISPLAY ALL THE EMPLOYEES WHOSE NAME STARTS WITH ALPHABET 'B' AND ENDS WITH A 'E' AND SALARY MORE THAN 2200.--
+SQL> SELECT *
+  2  FROM EMP
+  3  WHERE ENAME LIKE 'B%E' AND SAL > 2200;
+
+     EMPNO ENAME      JOB              MGR HIREDATE         SAL       COMM     DEPTNO                                                                                                                   
+---------- ---------- --------- ---------- --------- ---------- ---------- ----------                                                                                                                   
+      7698 BLAKE      MANAGER         7839 01-MAY-81       2850                    30                                                                                                                   
+
+SQL> --Q127. DISPLAY THE STUDENTS WHOSE NAME IS HAVING BOTH FIRST CHARACTER AS 'B' AND LAST CHARACTER AS A VOWEL AND PERCENTAGGE MORE THAN 85 BUT LESS THAN 90.--
+SQL> SELECT *
+  2  FROM EMP
+  3  WHERE SNAME LIKE 'B%AEIOU' AND PER BETWEEN 86 AND 89;
+WHERE SNAME LIKE 'B%AEIOU' AND PER BETWEEN 86 AND 89
+                               *
+ERROR at line 3:
+ORA-00904: "PER": invalid identifier 
+
+
+SQL> --Q128. SELECT ALL THE EMPLOYEES WHOSE NAME 4RTH CHARACTER STARTS WITH 'N' AND 1ST CHARACTER START WITH 'A' OR 'S' WHO IS WORKING IN DEPARTMENT 30.--
+SQL> SELECT *
+  2  FROM EMP
+  3  WHERE ENAME 'AS__N%' AND DEPTNO IN(30);
+WHERE ENAME 'AS__N%' AND DEPTNO IN(30)
+            *
+ERROR at line 3:
+ORA-00920: invalid relational operator 
+
+
+SQL> ED
+Wrote file afiedt.buf
+
+  1  SELECT *
+  2  FROM EMP
+  3* WHERE ENAME 'AS__N%' AND DEPTNO IN(30)
+SQL> SELECT *
+  2  FROM EMP
+  3  WHERE ENAME LIKE 'AS__N%' AND DEPTNO IN(30);
+
+no rows selected
+
+SQL> --Q129. LIST ALL THE EMPLOYEES WHO IS WORKING IN DEPARTMENT 10 AND SALARY IN THE RAGE OF 1500 AND 5000 AND HAVING COMMISSION >= 500.--
+SQL> SELECT *
+  2  FROM EMP
+  3  WHERE DEPTNO IN(10) AND SAL BETWEEN 1500 AND 5000 AND COMM >= 500;
+
+no rows selected
+
+SQL> --Q130. LIST THE EMPLOYEE EXCEPT THOSE WHO ARE WORKING IN DEPT 10 AND 30 AND JOINED AFTER 03-DEC-81.--
+SQL> SELECT *
+  2  FROM EMP
+  3  WHERE DEPTNO NOT IN(10, 30) AND HIREDATE < '03-DEC-81';
+
+     EMPNO ENAME      JOB              MGR HIREDATE         SAL       COMM     DEPTNO                                                                                                                   
+---------- ---------- --------- ---------- --------- ---------- ---------- ----------                                                                                                                   
+      7369 SMITH      CLERK           7902 17-DEC-80        800                    20                                                                                                                   
+      7566 JONES      MANAGER         7839 02-APR-81       2975                    20                                                                                                                   
+
+SQL> --Q131. LIST ALL THE EMPLOYEES WHOSE NAME HAVING CONSECUTIVE 'SS' AND WORKING IN DEPT 10 WHOSE SALARY IN THE RANGE OF 500 AND 1500.--
+SQL> SELECT *
+  2  FROM EMP
+  3  WHERE ENAME LIKE '%S%S%' AND DEPT IN(10) AND SAL BETWEEN 500 AND 1500;
+WHERE ENAME LIKE '%S%S%' AND DEPT IN(10) AND SAL BETWEEN 500 AND 1500
+                             *
+ERROR at line 3:
+ORA-00904: "DEPT": invalid identifier 
+
+
+SQL> ED
+Wrote file afiedt.buf
+
+  1  SELECT *
+  2  FROM EMP
+  3* WHERE ENAME LIKE '%S%S%' AND DEPTNO IN(10) AND SAL BETWEEN 500 AND 1500
+SQL> /
+
+no rows selected
+
+SQL> --Q132. LIST THOSE EMPLOYEES WHO ARE HAVING REPORTING MANAGER IN DEPT 20, 10, 30 AND NAME END WITH 'S' WITH SALARY IN THE RANGE OF 2000 AND 3000 AND JOINED BEFORE 19-JUNE-87.
+SQL> SELECT ENAME
+  2  FROM EMP
+  3  WHERE MGR NOT NULL AND DEPTNO(20, 10, 30) AND ENAME LIKE '%S' AND SAL BETWEEN 2000 AND 3000 AND HIREDATE < '19-JUN-87';
+WHERE MGR NOT NULL AND DEPTNO(20, 10, 30) AND ENAME LIKE '%S' AND SAL BETWEEN 2000 AND 3000 AND HIREDATE < '19-JUN-87'
+              *
+ERROR at line 3:
+ORA-00920: invalid relational operator 
+
+
+SQL> ED
+Wrote file afiedt.buf
+
+  1  SELECT ENAME
+  2  FROM EMP
+  3* WHERE MGR NOT NULL AND DEPTNO IN(20, 10, 30) AND ENAME LIKE '%S' AND SAL BETWEEN 2000 AND 3000 AND HIREDATE < '19-JUN-87'
+SQL> /
+WHERE MGR NOT NULL AND DEPTNO IN(20, 10, 30) AND ENAME LIKE '%S' AND SAL BETWEEN 2000 AND 3000 AND HIREDATE < '19-JUN-87'
+              *
+ERROR at line 3:
+ORA-00920: invalid relational operator 
+
+
+SQL> ED
+Wrote file afiedt.buf
+
+  1  SELECT ENAME
+  2  FROM EMP
+  3* WHERE MGR IS NOT NULL AND DEPTNO IN(20, 10, 30) AND ENAME LIKE '%S' AND SAL BETWEEN 2000 AND 3000 AND HIREDATE < '19-JUN-87'
+SQL> /
+
+ENAME                                                                                                                                                                                                   
+----------                                                                                                                                                                                              
+JONES                                                                                                                                                                                                   
+
+SQL> --Q133. LIST ALL THE EMPLOYEES WHOSE NAMES END WITH 'TT'.--
+SQL> SELECT *
+  2  FROM EMP
+  3  WHERE ENAME LIKE '%TT%';
+
+     EMPNO ENAME      JOB              MGR HIREDATE         SAL       COMM     DEPTNO                                                                                                                   
+---------- ---------- --------- ---------- --------- ---------- ---------- ----------                                                                                                                   
+      7788 SCOTT      ANALYST         7566 19-APR-87       3000                    20                                                                                                                   
+
+SQL> --Q134. LIST ALL THE EMPLOYEES WHO HAVE COMMISSION OF 500 OR MORE.--
+SQL> SELECT *
+  2  FROM EMP
+  3  WHERE COMM IS >= 500;
+WHERE COMM IS >= 500
+              *
+ERROR at line 3:
+ORA-00908: missing NULL keyword 
+
+
+SQL> ED
+Wrote file afiedt.buf
+
+  1  SELECT *
+  2  FROM EMP
+  3* WHERE COMM >= 500
+SQL> /
+
+     EMPNO ENAME      JOB              MGR HIREDATE         SAL       COMM     DEPTNO                                                                                                                   
+---------- ---------- --------- ---------- --------- ---------- ---------- ----------                                                                                                                   
+      7521 WARD       SALESMAN        7698 22-FEB-81       1250        500         30                                                                                                                   
+      7654 MARTIN     SALESMAN        7698 28-SEP-81       1250       1400         30                                                                                                                   
+
+SQL> --Q135. LIST ALL THE EMPLOYEES WHOSE SALARY IS BETWEEN THE RANGE 500 AND 2000 AND BELOGS TO DEPT 20 AND DEPT 30.--
+SQL> SELECT *
+  2  FROM EMP
+  3  WHERE SAL BETWEEN 500 AND 2000 AND DEPTNO IN(20, 30);
+
+     EMPNO ENAME      JOB              MGR HIREDATE         SAL       COMM     DEPTNO                                                                                                                   
+---------- ---------- --------- ---------- --------- ---------- ---------- ----------                                                                                                                   
+      7369 SMITH      CLERK           7902 17-DEC-80        800                    20                                                                                                                   
+      7499 ALLEN      SALESMAN        7698 20-FEB-81       1600        300         30                                                                                                                   
+      7521 WARD       SALESMAN        7698 22-FEB-81       1250        500         30                                                                                                                   
+      7654 MARTIN     SALESMAN        7698 28-SEP-81       1250       1400         30                                                                                                                   
+      7844 TURNER     SALESMAN        7698 08-SEP-81       1500          0         30                                                                                                                   
+      7876 ADAMS      CLERK           7788 23-MAY-87       1100                    20                                                                                                                   
+      7900 JAMES      CLERK           7698 03-DEC-81        950                    30                                                                                                                   
+
+7 rows selected.
+
+SQL> --Q136. LIST ALL THE SALESMAN AND ANALYST WHO WORK IN DEPT 20 AND DEPT 30.--
+SQL> SELECT *
+  2  FROM EMP
+  3  WHERE JOB IN('SALESMAN', 'ANALYST') AND DEPTNO IN(20, 30);
+
+     EMPNO ENAME      JOB              MGR HIREDATE         SAL       COMM     DEPTNO                                                                                                                   
+---------- ---------- --------- ---------- --------- ---------- ---------- ----------                                                                                                                   
+      7499 ALLEN      SALESMAN        7698 20-FEB-81       1600        300         30                                                                                                                   
+      7521 WARD       SALESMAN        7698 22-FEB-81       1250        500         30                                                                                                                   
+      7654 MARTIN     SALESMAN        7698 28-SEP-81       1250       1400         30                                                                                                                   
+      7788 SCOTT      ANALYST         7566 19-APR-87       3000                    20                                                                                                                   
+      7844 TURNER     SALESMAN        7698 08-SEP-81       1500          0         30                                                                                                                   
+      7902 FORD       ANALYST         7566 03-DEC-81       3000                    20                                                                                                                   
+
+6 rows selected.
+
+SQL> --Q137. LIST ALL THE EMPLOYEES WHOSE SALARY IS LESS THAN 1000 AND DOES'NT BELONG TO DEPT 20.--
+SQL> SELECT *
+  2  FROM EMP
+  3  WHERE SAL < 1000 AND DEPTNO NOT IN(20);
+
+     EMPNO ENAME      JOB              MGR HIREDATE         SAL       COMM     DEPTNO                                                                                                                   
+---------- ---------- --------- ---------- --------- ---------- ---------- ----------                                                                                                                   
+      7900 JAMES      CLERK           7698 03-DEC-81        950                    30                                                                                                                   
+
+SQL> --Q138. LIST ALL THEANALYST IN DEPARTMENT NUMBER 20 AND HAVING SALARY GREATER THAN 2000.--
+SQL> SELECT *
+  2  FROM EMP
+  3  WHERE JOB = 'ANALYST' AND DEPTNO IN(20) AND SAL > 2000;
+
+     EMPNO ENAME      JOB              MGR HIREDATE         SAL       COMM     DEPTNO                                                                                                                   
+---------- ---------- --------- ---------- --------- ---------- ---------- ----------                                                                                                                   
+      7788 SCOTT      ANALYST         7566 19-APR-87       3000                    20                                                                                                                   
+      7902 FORD       ANALYST         7566 03-DEC-81       3000                    20                                                                                                                   
+
+SQL> --Q139. LIST ALL THE EMPLOYEES EXCEPT CLERK AND ANALYST AND WHO ARE NOT EARNING SALARY IN THE RANGE 1000, 3000.--
+SQL> SELECT *
+  2  FROM EMP
+  3  WHERE JOB NOT IN('CLERK', 'ANALYST') AND SAL NOT BETWEEN (1000, 3000);
+WHERE JOB NOT IN('CLERK', 'ANALYST') AND SAL NOT BETWEEN (1000, 3000)
+                                                              *
+ERROR at line 3:
+ORA-00907: missing right parenthesis 
+
+
+SQL> ED
+Wrote file afiedt.buf
+
+  1  SELECT *
+  2  FROM EMP
+  3* WHERE JOB NOT IN('CLERK', 'ANALYST') AND SAL NOT BETWEEN 1000 AND 3000
+SQL> /
+
+     EMPNO ENAME      JOB              MGR HIREDATE         SAL       COMM     DEPTNO                                                                                                                   
+---------- ---------- --------- ---------- --------- ---------- ---------- ----------                                                                                                                   
+      7839 KING       PRESIDENT            17-NOV-81       5000                    10                                                                                                                   
+
+SQL> --Q140. SELECT ALL THE SALESMAN WHOSE NAME SECOND CHARACTER STARTS WITH 'A' AND WHO HAVE JOINED AFTER 20-FEB-81.--
+SQL> SELECT *
+  2  FROM EMP
+  3  WHERE JOB IN('SALESMAN') AND ENAME '_A%' AND HIREDATE > '20-FEB-81';
+WHERE JOB IN('SALESMAN') AND ENAME '_A%' AND HIREDATE > '20-FEB-81'
+                                   *
+ERROR at line 3:
+ORA-00920: invalid relational operator 
+
+
+SQL> ED
+Wrote file afiedt.buf
+
+  1  SELECT *
+  2  FROM EMP
+  3* WHERE JOB IN('SALESMAN') AND ENAME LIKE '_A%' AND HIREDATE > '20-FEB-81'
+SQL> /
+
+     EMPNO ENAME      JOB              MGR HIREDATE         SAL       COMM     DEPTNO                                                                                                                   
+---------- ---------- --------- ---------- --------- ---------- ---------- ----------                                                                                                                   
+      7521 WARD       SALESMAN        7698 22-FEB-81       1250        500         30                                                                                                                   
+      7654 MARTIN     SALESMAN        7698 28-SEP-81       1250       1400         30                                                                                                                   
+
+SQL> --Q141. LIST ALL THE EMPLOYEES WHO ARE GETTING 3000 AND EXCESS SALARIES WORKING IN DEPARTMENT 10 AND 20.--
+SQL> SELECT *
+  2  FROM EMP
+  3  WHERE SAL >= 3000 AND DEPTNO IN(10, 20);
+
+     EMPNO ENAME      JOB              MGR HIREDATE         SAL       COMM     DEPTNO                                                                                                                   
+---------- ---------- --------- ---------- --------- ---------- ---------- ----------                                                                                                                   
+      7788 SCOTT      ANALYST         7566 19-APR-87       3000                    20                                                                                                                   
+      7839 KING       PRESIDENT            17-NOV-81       5000                    10                                                                                                                   
+      7902 FORD       ANALYST         7566 03-DEC-81       3000                    20                                                                                                                   
+
+SQL> --Q142. SELECT ALL THE SALESMAN WHOSE NAME HAS ATLEAST 1 CHARACTER 'R' AND WHOSE SALARY IS LESS THAN 1500 ANAD WHO ARE JOINED AFTER 21-FEB-81.--
+SQL> SELECT *
+  2  FROM EMP
+  3  WHERE JOB = 'SALESMAN' AND ENAME LIKE '%R%' AND SAL < 1500 AND HIREDATE > '21-FEB-81';
+
+     EMPNO ENAME      JOB              MGR HIREDATE         SAL       COMM     DEPTNO                                                                                                                   
+---------- ---------- --------- ---------- --------- ---------- ---------- ----------                                                                                                                   
+      7521 WARD       SALESMAN        7698 22-FEB-81       1250        500         30                                                                                                                   
+      7654 MARTIN     SALESMAN        7698 28-SEP-81       1250       1400         30                                                                                                                   
+
+SQL> --Q143. WRITE A QUERY TO DISPLAY ALL THE EMPLOYEE DETAILS WHO JOINED ON THE YEAR 81 AND WHO HAS 'A
+SQL> --Q143. WRITE A QUERY TO DISPLAY ALL THE EMPLOYEE DETAILS WHO JOINED ON THE YEAR 81 AND WHO HAS 'A' IN HIS EMPLOYEE NAME AND WHO GETS A COMMISSION IN THE DEPTNO STARTING WITH 3.--
+SQL> SELECT *
+  2  FROM EMP
+  3  WHERE HIREDATE BETWEEN '01-JAN-81' AND '31-DEC-81' AND ENAME LIKE '%A%' AND COMM IS NOT NULL AND DEPTNO LIKE '3%';
+
+     EMPNO ENAME      JOB              MGR HIREDATE         SAL       COMM     DEPTNO                                                                                                                   
+---------- ---------- --------- ---------- --------- ---------- ---------- ----------                                                                                                                   
+      7499 ALLEN      SALESMAN        7698 20-FEB-81       1600        300         30                                                                                                                   
+      7521 WARD       SALESMAN        7698 22-FEB-81       1250        500         30                                                                                                                   
+      7654 MARTIN     SALESMAN        7698 28-SEP-81       1250       1400         30                                                                                                                   
+
+SQL> --Q144. WRITE A QUERY TO LIST ALL THE EMPLOYEES WHO HAS A MANAGER AND HAS ANNUAL SALARY GREATER THAN 10000 AND HIS EMPID IS BETWEEN 7850 TO 7950 AND WHO WORKS AS A ANALYST.--
+SQL> SELECT *
+  2  FROM EMP
+  3  WHERE MGR IS NOT NULL AND SAL*12 > 10000 AND EMPNO BETWEEN 7850 AND 7950 AND JOB = 'ANALYST';
+
+     EMPNO ENAME      JOB              MGR HIREDATE         SAL       COMM     DEPTNO                                                                                                                   
+---------- ---------- --------- ---------- --------- ---------- ---------- ----------                                                                                                                   
+      7902 FORD       ANALYST         7566 03-DEC-81       3000                    20                                                                                                                   
+
+SQL> --Q145. WRITE A QUERY TO LIST ALL THE DEPARTMENT DETAILS WHERE DEPARTMENT NAME HAS 'E' OR 'A' AND WHOSE LOCATION HAS 'A' AND WHOSE DEPTNO IS 30.--
+SQL> SELECT *
+  2  FROM EMP
+  3  ;
+
+     EMPNO ENAME      JOB              MGR HIREDATE         SAL       COMM     DEPTNO                                                                                                                   
+---------- ---------- --------- ---------- --------- ---------- ---------- ----------                                                                                                                   
+      7369 SMITH      CLERK           7902 17-DEC-80        800                    20                                                                                                                   
+      7499 ALLEN      SALESMAN        7698 20-FEB-81       1600        300         30                                                                                                                   
+      7521 WARD       SALESMAN        7698 22-FEB-81       1250        500         30                                                                                                                   
+      7566 JONES      MANAGER         7839 02-APR-81       2975                    20                                                                                                                   
+      7654 MARTIN     SALESMAN        7698 28-SEP-81       1250       1400         30                                                                                                                   
+      7698 BLAKE      MANAGER         7839 01-MAY-81       2850                    30                                                                                                                   
+      7782 CLARK      MANAGER         7839 09-JUN-81       2450                    10                                                                                                                   
+      7788 SCOTT      ANALYST         7566 19-APR-87       3000                    20                                                                                                                   
+      7839 KING       PRESIDENT            17-NOV-81       5000                    10                                                                                                                   
+      7844 TURNER     SALESMAN        7698 08-SEP-81       1500          0         30                                                                                                                   
+      7876 ADAMS      CLERK           7788 23-MAY-87       1100                    20                                                                                                                   
+      7900 JAMES      CLERK           7698 03-DEC-81        950                    30                                                                                                                   
+      7902 FORD       ANALYST         7566 03-DEC-81       3000                    20                                                                                                                   
+      7934 MILLER     CLERK           7782 23-JAN-82       1300                    10                                                                                                                   
+
+14 rows selected.
+
+SQL> SELECT DNAME
+  2  FROM DEPT
+  3  WHERE DNAME LIKE '%E%' OR DNAME LIKE '%A%' AND LOC LIKE '%A%' AND DEPTNO IN(30);
+
+DNAME                                                                                                                                                                                                   
+--------------                                                                                                                                                                                          
+RESEARCH                                                                                                                                                                                                
+SALES                                                                                                                                                                                                   
+OPERATIONS                                                                                                                                                                                              
+
+SQL> --Q146. WRITE A QUERY TO DISPLAY THE EMPLOYEES WHO HAS SALARY LESS THAN 2000 AND MORE THAN 3000 AND WHO JOINED ON NOV OR SEP AND GETS A TOTAL MONTHLY SALARY OF LESS THAN 2000 INCLUDING COMMISSION.--
+SQL> SELECT *
+  2  FROM EMP
+  3  WHERE SAL < 2000 AND SAL > 3000 AND HIREDATE IN('00-NOV-00', '00-SEP-00') AND SAL+COMM < 2000;
+
+no rows selected
+
+SQL> --Q147. WRITE A QUERY TO DISPLAY THE EMPLOYEE DETAILS AND QUATERLY SALARY OF EMPLOYEES EXCEPT SALESMAN WHOSE SALARY MORE THAN 500 BUT LESS THAN 2000 AND NAME STARTS WITH S.--
+SQL> SELECT *
+  2  FROM EMP
+  3  WHERE ;
+WHERE 
+     *
+ERROR at line 3:
+ORA-00936: missing expression 
+
+
+SQL> SELECT EMP.*, SAL*3
+  2  FROM EMP
+  3  WHERE JOB NOT IN('SALESMAN') AND SAL < 500 AND SAL > 2000 AND ENAME NOT LIKE 'S%';
+
+no rows selected
+
+SQL> --Q148. LIST ALL THE NAMES WITH 'E' PRESENT IN THEIR LAST NAMES AND THEIR SALARIES IS BETWEEN 6000 AND 12000.--
+SQL> SELECT ENAME
+  2  FROM EMP
+  3  WHERE ENAME LIKE '%E' AND SAL BETWEEN 6001 AND 11999;
+
+no rows selected
+
+SQL> --Q149. HINT: LOGIN USING HR.--
+SQL> 
+SQL> 
+SQL> --Q150. LIST ALL THE NAMES OF EMPLOYEES WHO ARE NOT WORKING AS IT PROGRAMMER OF CLERK AND WHOSE SALARY IS MORE THAN 3000.--
+SQL> SELECT *
+  2  FROM EMP
+  3  WHERE JOB NOT IN('IT PROGRAMMER', 'CLERK') AND SAL > 3000;
+
+     EMPNO ENAME      JOB              MGR HIREDATE         SAL       COMM     DEPTNO                                                                                                                   
+---------- ---------- --------- ---------- --------- ---------- ---------- ----------                                                                                                                   
+      7839 KING       PRESIDENT            17-NOV-81       5000                    10                                                                                                                   
+
+SQL> SPOOL OFF;

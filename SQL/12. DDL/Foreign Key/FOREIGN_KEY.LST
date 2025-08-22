@@ -1,0 +1,101 @@
+SQL> SET PAGES 200 LINES 200;
+SQL> 
+SQL> 
+SQL> --ADD FOREIGN KEY IN A TABLE
+SQL> 
+SQL> --CREATE A PARENT TABLE
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> CREATE TABLE PARENT(
+  2  PNAME VARCHAR(20) NOT NULL,
+  3  GENDER VARCHAR(5),
+  4  CHILDID NUMBER(4) PRIMARY KEY
+  5  );
+
+Table created.
+
+SQL> 
+SQL> 
+SQL> --CREATE CHILD TABLE
+SQL> CREATE TABLE CHILD(
+  2  CNAME VARCHAR(15) NOT NULL,
+  3  AGE NUMBER(2) CHECK(AGE<=99)
+  4  PHONENO NUMBER(10) CHECK(PHONENO<PHONENO.LENGTH(10) AND PHONENO>=PHONENO.LENGTH(1),
+  5  CHILDID NUMBER(4)
+  6  );
+PHONENO NUMBER(10) CHECK(PHONENO<PHONENO.LENGTH(10) AND PHONENO>=PHONENO.LENGTH(1),
+*
+ERROR at line 4:
+ORA-00907: missing right parenthesis 
+
+
+SQL> ED
+Wrote file afiedt.buf
+
+  1  CREATE TABLE CHILD(
+  2  CNAME VARCHAR(15) NOT NULL,
+  3  AGE NUMBER(2) CHECK(AGE<=99)
+  4  PHONENO NUMBER(10) CHECK(PHONENO<PHONENO.LENGTH(10) AND PHONENO>=PHONENO.LENGTH(1)),
+  5  CHILDID NUMBER(4)
+  6* )
+SQL> /
+PHONENO NUMBER(10) CHECK(PHONENO<PHONENO.LENGTH(10) AND PHONENO>=PHONENO.LENGTH(1)),
+*
+ERROR at line 4:
+ORA-00907: missing right parenthesis 
+
+
+SQL> ED
+Wrote file afiedt.buf
+
+  1  CREATE TABLE CHILD(
+  2  CNAME VARCHAR(15) NOT NULL,
+  3  AGE NUMBER(2) CHECK(AGE<=99)
+  4  PHONENO NUMBER(10) ,
+  5  CHILDID NUMBER(4)
+  6* )
+SQL> /
+PHONENO NUMBER(10) ,
+*
+ERROR at line 4:
+ORA-00907: missing right parenthesis 
+
+
+SQL> ED
+Wrote file afiedt.buf
+
+  1  CREATE TABLE CHILD(
+  2  CNAME VARCHAR(15) NOT NULL,
+  3  AGE NUMBER(2) CHECK(AGE<=99),
+  4  PHONENO NUMBER(10) ,
+  5  CHILDID NUMBER(4)
+  6* )
+SQL> /
+
+Table created.
+
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> --ADD A FOREIGN KEY IN CHILD TABLE--
+SQL> ALTER TABLE CHILD
+  2  ADD CONSTRAINT FK_CHILD
+  3  FOREIGN KEY(CHILDID)
+  4  REFERENCES PARENT(CHILDID);
+
+Table altered.
+
+SQL> 
+SQL> DESC CHILD;
+ Name                                                                                                              Null?    Type
+ ----------------------------------------------------------------------------------------------------------------- -------- ----------------------------------------------------------------------------
+ CNAME                                                                                                             NOT NULL VARCHAR2(15)
+ AGE                                                                                                                        NUMBER(2)
+ PHONENO                                                                                                                    NUMBER(10)
+ CHILDID                                                                                                                    NUMBER(4)
+
+SQL> SPOOL OFF;

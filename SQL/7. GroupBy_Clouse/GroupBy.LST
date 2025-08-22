@@ -1,0 +1,208 @@
+SQL> --QUESTIONS NUMBER 1(GROUP_BY_CONVERT)--
+SQL> SELECT COUNT(*), DEPTNO
+  2  FROM EMP
+  3  WHERE JOB IN 'PRESIDENT';
+SELECT COUNT(*), DEPTNO
+                 *
+ERROR at line 1:
+ORA-00937: not a single-group group function 
+
+
+SQL> ED
+Wrote file afiedt.buf
+
+  1  SELECT COUNT(*), DEPTNO
+  2  FROM EMP
+  3  WHERE JOB IN 'PRESIDENT'
+  4* GROUP BY DEPTNO
+SQL> /
+
+  COUNT(*)     DEPTNO                                                           
+---------- ----------                                                           
+         1         10                                                           
+
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> --QUESTIONS NUMBER 2--
+SQL> SELECT SUM(SAL), JOB
+  2  FROM EMP
+  3  GROUP BY JOB;
+
+  SUM(SAL) JOB                                                                  
+---------- ---------                                                            
+      4150 CLERK                                                                
+      5600 SALESMAN                                                             
+      5000 PRESIDENT                                                            
+      8275 MANAGER                                                              
+      6000 ANALYST                                                              
+
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> --QUESTIONS NUMBER 3--
+SQL> SELECT COUNT(*),DEPTNO
+  2  FROM EMP
+  3  WHERE JOB IN 'MANAGER'
+  4  GROUP BY DEPTNO;
+
+  COUNT(*)     DEPTNO                                                           
+---------- ----------                                                           
+         1         30                                                           
+         1         20                                                           
+         1         10                                                           
+
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> --QUESTIONS NUMBER 4--
+SQL> SELECT AVG(SAL), DEPTNO
+  2  FROM EMP
+  3  GROUP BY DEPTNO
+  4  HAVING DEPTNO NOT IN 20;
+
+  AVG(SAL)     DEPTNO                                                           
+---------- ----------                                                           
+1566.66667         30                                                           
+2916.66667         10                                                           
+
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> --QUESTIONS NUMBER 5--
+SQL> SELECT COUNT(*), JOB
+  2  FROM EMP
+  3  WHERE ENAME LIKE '%A%'
+  4  GROUP BY JOB;
+
+  COUNT(*) JOB                                                                  
+---------- ---------                                                            
+         3 SALESMAN                                                             
+         2 CLERK                                                                
+         2 MANAGER                                                              
+
+SQL> \
+SP2-0042: unknown command "\" - rest of line ignored.
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> --QUESTIONS NUMBER 6--
+SQL> SELECT COUNT(*), AVG(SAL), DEPTNO
+  2  FROM EMP
+  3  WHERE SAL>2000
+  4  GROUP BY DEPTNO;
+
+  COUNT(*)   AVG(SAL)     DEPTNO                                                
+---------- ---------- ----------                                                
+         1       2850         30                                                
+         3 2991.66667         20                                                
+         2       3725         10                                                
+
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> --QUESTIONS NUMBER 7--
+SQL> SELECT SUM(SAL)
+  2  
+SQL> 
+SQL> SELECT COUNT(*), SUM(SAL)
+  2  FROM EMP
+  3  WHERE JOB IN 'SALESMAN'
+  4  GROUP BY DEPTNO;
+
+  COUNT(*)   SUM(SAL)                                                           
+---------- ----------                                                           
+         4       5600                                                           
+
+SQL> ED
+Wrote file afiedt.buf
+
+  1  SELECT COUNT(*), SUM(SAL), DEPTNO
+  2  FROM EMP
+  3  WHERE JOB IN 'SALESMAN'
+  4* GROUP BY DEPTNO
+SQL> /
+
+  COUNT(*)   SUM(SAL)     DEPTNO                                                
+---------- ---------- ----------                                                
+         4       5600         30                                                
+
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> --QUESTIONS NUMBER 8--
+SQL> SELECT COUNT(*), MAX(SAL), JOB
+  2  FROM EMP
+  3  GROUP BY JOB;
+
+  COUNT(*)   MAX(SAL) JOB                                                       
+---------- ---------- ---------                                                 
+         4       1300 CLERK                                                     
+         4       1600 SALESMAN                                                  
+         1       5000 PRESIDENT                                                 
+         3       2975 MANAGER                                                   
+         2       3000 ANALYST                                                   
+
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> --QUESTIONS NUMBER 9--
+SQL> SELECT MAX(SAL), DEPTNO
+  2  FROM EMP
+  3  GROUP BY DEPTNO;
+
+  MAX(SAL)     DEPTNO                                                           
+---------- ----------                                                           
+      2850         30                                                           
+      3000         20                                                           
+      5000         10                                                           
+
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> --QUESTIONS NUMBER 10--
+SQL> SELECT COUNT(*)
+  2  FROM EMP
+  3  
+SQL> SELECT COUNT(SAL)
+  2  FROM EMP;
+
+COUNT(SAL)                                                                      
+----------                                                                      
+        14                                                                      
+
+SQL> SPOOL OFF;

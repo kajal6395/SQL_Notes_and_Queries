@@ -1,0 +1,362 @@
+SQL> SELECT *
+  2  FROM EMP
+  3  WHERE JOB LIKE '%____%' AND DEPTNO AND 20;
+WHERE JOB LIKE '%____%' AND DEPTNO AND 20
+                                   *
+ERROR at line 3:
+ORA-00920: invalid relational operator 
+
+
+SQL> ED
+Wrote file afiedt.buf
+
+  1  SELECT *
+  2  FROM EMP
+  3* WHERE JOB LIKE '%____%' AND DEPTNO IN 20
+SQL> /
+
+     EMPNO ENAME      JOB              MGR HIREDATE         SAL       COMM     DEPTNO                                                                                                                   
+---------- ---------- --------- ---------- --------- ---------- ---------- ----------                                                                                                                   
+      7369 SMITH      CLERK           7902 17-DEC-80        800                    20                                                                                                                   
+      7566 JONES      MANAGER         7839 02-APR-81       2975                    20                                                                                                                   
+      7788 SCOTT      ANALYST         7566 19-APR-87       3000                    20                                                                                                                   
+      7876 ADAMS      CLERK           7788 23-MAY-87       1100                    20                                                                                                                   
+      7902 FORD       ANALYST         7566 03-DEC-81       3000                    20                                                                                                                   
+
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> --QUESTION NO 45--
+SQL> SELECT *
+  2  FROM EMP
+  3  WHERE JOB IN 'CLERK' AND ENAME LIKE '%S' AND DEPTNO IS NULL;
+
+no rows selected
+
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> --QUESTION NO 46--
+SQL> SELECT ENAME
+  2  FROM EMP
+  3  WHERE ENAME LIKE '_____';
+
+ENAME                                                                                                                                                                                                   
+----------                                                                                                                                                                                              
+SMITH                                                                                                                                                                                                   
+ALLEN                                                                                                                                                                                                   
+JONES                                                                                                                                                                                                   
+BLAKE                                                                                                                                                                                                   
+CLARK                                                                                                                                                                                                   
+SCOTT                                                                                                                                                                                                   
+ADAMS                                                                                                                                                                                                   
+JAMES                                                                                                                                                                                                   
+
+8 rows selected.
+
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL>  --QUESTION NO 47--
+SQL> SELECT *
+  2  FROM EMP
+  3  WHERE SAL> COMM;
+
+     EMPNO ENAME      JOB              MGR HIREDATE         SAL       COMM     DEPTNO                                                                                                                   
+---------- ---------- --------- ---------- --------- ---------- ---------- ----------                                                                                                                   
+      7499 ALLEN      SALESMAN        7698 20-FEB-81       1600        300         30                                                                                                                   
+      7521 WARD       SALESMAN        7698 22-FEB-81       1250        500         30                                                                                                                   
+      7844 TURNER     SALESMAN        7698 08-SEP-81       1500          0         30                                                                                                                   
+
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL>  --QUESTION NO 48--
+SQL> SELECT *
+  2  FROM EMP
+  3  WHERE ENAME || SAL || DEPTNO;
+WHERE ENAME || SAL || DEPTNO
+                           *
+ERROR at line 3:
+ORA-00920: invalid relational operator 
+
+
+SQL> SELECT ENAME || SAL || DEPTNO
+  2  FROM EMP;
+
+ENAME||SAL||DEPTNO                                                                                                                                                                                      
+------------------------------------------------------------------------------------------                                                                                                              
+SMITH80020                                                                                                                                                                                              
+ALLEN160030                                                                                                                                                                                             
+WARD125030                                                                                                                                                                                              
+JONES297520                                                                                                                                                                                             
+MARTIN125030                                                                                                                                                                                            
+BLAKE285030                                                                                                                                                                                             
+CLARK245010                                                                                                                                                                                             
+SCOTT300020                                                                                                                                                                                             
+KING500010                                                                                                                                                                                              
+TURNER150030                                                                                                                                                                                            
+ADAMS110020                                                                                                                                                                                             
+JAMES95030                                                                                                                                                                                              
+FORD300020                                                                                                                                                                                              
+MILLER130010                                                                                                                                                                                            
+
+14 rows selected.
+
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL>  --QUESTION NO 49--
+SQL> SELECT ENAME
+  2  FROM EMP
+  3  WHERE ENAME LIKE '_A%R_';
+
+ENAME                                                                                                                                                                                                   
+----------                                                                                                                                                                                              
+WARD                                                                                                                                                                                                    
+
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL>  --QUESTION NO 50--
+SQL> SELECT *
+  2  FROM EMP
+  3  WHERE SAL BETWEEN 301 AND 2999;
+
+     EMPNO ENAME      JOB              MGR HIREDATE         SAL       COMM     DEPTNO                                                                                                                   
+---------- ---------- --------- ---------- --------- ---------- ---------- ----------                                                                                                                   
+      7369 SMITH      CLERK           7902 17-DEC-80        800                    20                                                                                                                   
+      7499 ALLEN      SALESMAN        7698 20-FEB-81       1600        300         30                                                                                                                   
+      7521 WARD       SALESMAN        7698 22-FEB-81       1250        500         30                                                                                                                   
+      7566 JONES      MANAGER         7839 02-APR-81       2975                    20                                                                                                                   
+      7654 MARTIN     SALESMAN        7698 28-SEP-81       1250       1400         30                                                                                                                   
+      7698 BLAKE      MANAGER         7839 01-MAY-81       2850                    30                                                                                                                   
+      7782 CLARK      MANAGER         7839 09-JUN-81       2450                    10                                                                                                                   
+      7844 TURNER     SALESMAN        7698 08-SEP-81       1500          0         30                                                                                                                   
+      7876 ADAMS      CLERK           7788 23-MAY-87       1100                    20                                                                                                                   
+      7900 JAMES      CLERK           7698 03-DEC-81        950                    30                                                                                                                   
+      7934 MILLER     CLERK           7782 23-JAN-82       1300                    10                                                                                                                   
+
+11 rows selected.
+
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL>  --QUESTION NO 51--
+SQL> SELECT *
+  2  FROM EMP
+  3  WHERE JOB IN 'ANALYST';
+
+     EMPNO ENAME      JOB              MGR HIREDATE         SAL       COMM     DEPTNO                                                                                                                   
+---------- ---------- --------- ---------- --------- ---------- ---------- ----------                                                                                                                   
+      7788 SCOTT      ANALYST         7566 19-APR-87       3000                    20                                                                                                                   
+      7902 FORD       ANALYST         7566 03-DEC-81       3000                    20                                                                                                                   
+
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> SELECT *
+  2  FROM EMP
+  3  WHERE COMM IS NOT NULL;
+
+     EMPNO ENAME      JOB              MGR HIREDATE         SAL       COMM     DEPTNO                                                                                                                   
+---------- ---------- --------- ---------- --------- ---------- ---------- ----------                                                                                                                   
+      7499 ALLEN      SALESMAN        7698 20-FEB-81       1600        300         30                                                                                                                   
+      7521 WARD       SALESMAN        7698 22-FEB-81       1250        500         30                                                                                                                   
+      7654 MARTIN     SALESMAN        7698 28-SEP-81       1250       1400         30                                                                                                                   
+      7844 TURNER     SALESMAN        7698 08-SEP-81       1500          0         30                                                                                                                   
+
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL>  --QUESTION NO 53--
+SQL> SELECT EMP.*, (SAL*12)+500
+  2  FROM EMP
+  3  WHERE JOB IN 'MANAGER' AND HIREDATE BETWEEN '01-APR-81' AND '31-APR-81';
+WHERE JOB IN 'MANAGER' AND HIREDATE BETWEEN '01-APR-81' AND '31-APR-81'
+                                                            *
+ERROR at line 3:
+ORA-01839: date not valid for month specified 
+
+
+SQL> SELECT EMP.*, (SAL*12)+500
+  2  FROM EMP
+  3  
+SQL> ED
+Wrote file afiedt.buf
+
+  1  SELECT EMP.*, (SAL*12)+500
+  2* FROM EMP
+SQL>  SELECT EMP.*, (SAL*12)+500
+  2   FROM EMP
+  3   WHERE JOB IN 'MANAGER' AND HIREDATE BETWEEN '01-APR-81' AND '30-APR-81';
+
+     EMPNO ENAME      JOB              MGR HIREDATE         SAL       COMM     DEPTNO (SAL*12)+500                                                                                                      
+---------- ---------- --------- ---------- --------- ---------- ---------- ---------- ------------                                                                                                      
+      7566 JONES      MANAGER         7839 02-APR-81       2975                    20        36200                                                                                                      
+
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL>  --QUESTION NO 54--
+SQL> SELECT *
+  2  FROM EMP
+  3  WHERE EMPNO LIKE '78%' AND EMPNO LIKE '79%' AND JOB LIKE '%E%' AND DEPTNO IN (20,30);
+
+no rows selected
+
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> --QUESTION NO 55--
+SQL> SELECT *
+  2  FROM EMP
+  3  WHERE JOB IN 'MANAGER' AND DEPTNO IN (30,20) AND HIREDATE '02-JAN-81' AND '09-JUNE-81';
+WHERE JOB IN 'MANAGER' AND DEPTNO IN (30,20) AND HIREDATE '02-JAN-81' AND '09-JUNE-81'
+                                                          *
+ERROR at line 3:
+ORA-00920: invalid relational operator 
+
+
+SQL> ED
+Wrote file afiedt.buf
+
+  1  SELECT *
+  2  FROM EMP
+  3* WHERE JOB IN 'MANAGER' AND DEPTNO IN (30,20) AND HIREDATE BETWEEN '02-JAN-81' AND '09-JUNE-81'
+SQL> /
+
+     EMPNO ENAME      JOB              MGR HIREDATE         SAL       COMM     DEPTNO                                                                                                                   
+---------- ---------- --------- ---------- --------- ---------- ---------- ----------                                                                                                                   
+      7566 JONES      MANAGER         7839 02-APR-81       2975                    20                                                                                                                   
+      7698 BLAKE      MANAGER         7839 01-MAY-81       2850                    30                                                                                                                   
+
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> --QUESTION NO 56--
+SQL> SELECT JOB, HIREDATE
+  2  FROM EMP
+  3  WHERE ENAME LIKE 'A%' AND ENAME LIKE 'S%' AND DEPTNO IN (30,20);
+
+no rows selected
+
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> --QUESTION NO 57--
+SQL> SELECT DNAME
+  2  FROM EMP
+  3  WHERE LOC LIKE '%S%S' AND LOC LIKE '%O%' AND LOC '%A';
+WHERE LOC LIKE '%S%S' AND LOC LIKE '%O%' AND LOC '%A'
+                                                 *
+ERROR at line 3:
+ORA-00920: invalid relational operator 
+
+
+SQL> ED
+Wrote file afiedt.buf
+
+  1  SELECT DNAME
+  2  FROM EMP
+  3* WHERE LOC LIKE '%S%S' AND LOC LIKE '%O%' AND LOC LIKE '%A'
+SQL> /
+WHERE LOC LIKE '%S%S' AND LOC LIKE '%O%' AND LOC LIKE '%A'
+                                             *
+ERROR at line 3:
+ORA-00904: "LOC": invalid identifier 
+
+
+SQL> SELECT *
+  2  FROM DEPT;
+
+    DEPTNO DNAME          LOC                                                                                                                                                                           
+---------- -------------- -------------                                                                                                                                                                 
+        10 ACCOUNTING     NEW YORK                                                                                                                                                                      
+        20 RESEARCH       DALLAS                                                                                                                                                                        
+        30 SALES          CHICAGO                                                                                                                                                                       
+        40 OPERATIONS     BOSTON                                                                                                                                                                        
+
+SQL> SELECT DNAME
+  2  FROM DEPT
+  3   WHERE LOC LIKE '%S%S' AND LOC LIKE '%O%' AND LOC LIKE '%A';
+
+no rows selected
+
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> --QUESTION NO 58--
+SQL> SELECT *
+  2  FROM EMP
+  3  WHERE JOB IN 'MANAGER' AND DEPTNO IN (20,30) AND HIREDATE BETWEEN '02-JAN-81' AND '09-JUNE-81';
+
+     EMPNO ENAME      JOB              MGR HIREDATE         SAL       COMM     DEPTNO                                                                                                                   
+---------- ---------- --------- ---------- --------- ---------- ---------- ----------                                                                                                                   
+      7566 JONES      MANAGER         7839 02-APR-81       2975                    20                                                                                                                   
+      7698 BLAKE      MANAGER         7839 01-MAY-81       2850                    30                                                                                                                   
+
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> --QUESTION NO 59--
+SQL> SELECT *
+  2  FROM EMP
+  3  WHERE EMPNO LIKE '78%' AND EMPNO LIKE '79%' AND JOB LIKE '%E%' AND DEPTNO IN (20,30);
+
+no rows selected
+
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> --QUESTION NO 60--
+SQL> SELECT JOB, HIREDATE
+  2  FROM EMP
+  3  WHERE ENAME
+  4  
+SQL> 
+SQL> 
+SQL> 
+SQL> --QUESTION NO 61--
+SQL> SELECT
+  2  
+SQL> SPOOL OFF;

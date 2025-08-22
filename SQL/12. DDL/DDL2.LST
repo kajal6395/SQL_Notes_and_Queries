@@ -1,0 +1,47 @@
+SQL> SET PAGES 200 LINES 200
+SQL> DESC STDTBLE;
+ Name                                                                                                              Null?    Type
+ ----------------------------------------------------------------------------------------------------------------- -------- ----------------------------------------------------------------------------
+ SID                                                                                                               NOT NULL NUMBER(5)
+ SNAME                                                                                                             NOT NULL VARCHAR2(20)
+ CONTACT_NO                                                                                                        NOT NULL NUMBER(10)
+ GENDER                                                                                                                     VARCHAR2(6)
+ AGE                                                                                                               NOT NULL NUMBER(2)
+ ADDRSS                                                                                                                     VARCHAR2(20)
+
+SQL> --TRUNCATE-- mainly used to delete the data form the table without affecting structure
+SQL> 
+SQL> 
+SQL> --DROP--mainly used to delete data as well as table both
+SQL> DROP TABLE STDTABLE;
+DROP TABLE STDTABLE
+           *
+ERROR at line 1:
+ORA-00942: table or view does not exist 
+
+
+SQL> DROP TABLE STDTBLE;
+
+Table dropped.
+
+SQL> 
+SQL> 
+SQL> 
+SQL> --TABLE WILL BE STORED IN RECYCLE BIN IF WE WANT RECYCLE TABLE AS WELL AS TABLE DATA
+SQL> 
+SQL> FLASHBACK TABLE STDTBLE
+  2  TO BEFORE DROP;
+
+Flashback complete.
+
+SQL> DESC STDTBLE;
+ Name                                                                                                              Null?    Type
+ ----------------------------------------------------------------------------------------------------------------- -------- ----------------------------------------------------------------------------
+ SID                                                                                                               NOT NULL NUMBER(5)
+ SNAME                                                                                                             NOT NULL VARCHAR2(20)
+ CONTACT_NO                                                                                                        NOT NULL NUMBER(10)
+ GENDER                                                                                                                     VARCHAR2(6)
+ AGE                                                                                                               NOT NULL NUMBER(2)
+ ADDRSS                                                                                                                     VARCHAR2(20)
+
+SQL> SPOOL OFF;

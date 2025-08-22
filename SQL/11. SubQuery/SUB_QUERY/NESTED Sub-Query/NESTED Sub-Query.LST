@@ -1,0 +1,551 @@
+SQL> SET PAGES 200 LINES 200;
+SQL> 
+SQL> 
+SQL> --1--
+SQL> SELECT MIN(SAL)
+  2  FROM EMP
+  3  WHERE SAL >(SELECT MIN(SAL)
+  4              FROM EMP
+  5  
+SQL> ED
+Wrote file afiedt.buf
+
+  1  SELECT MIN(SAL)
+  2  FROM EMP
+  3  WHERE SAL >(SELECT MIN(SAL)
+  4*             FROM EMP))
+SQL> /
+            FROM EMP))
+                     *
+ERROR at line 4:
+ORA-00933: SQL command not properly ended 
+
+
+SQL> ED
+Wrote file afiedt.buf
+
+  1  SELECT MIN(SAL)
+  2  FROM EMP
+  3  WHERE SAL >(SELECT MIN(SAL)
+  4*             FROM EMP)
+SQL> /
+
+  MIN(SAL)                                                                                                                                                                                              
+----------                                                                                                                                                                                              
+       950                                                                                                                                                                                              
+
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> --2--
+SQL> ED
+Wrote file afiedt.buf
+
+  1  SELECT MAX(SAL)
+  2  FROM EMP
+  3  WHERE SAL <(SELECT MAX(SAL)
+  4              FROM EMP
+  5  	    WHERE SAL <(SELECT MAX(SAL)
+  6                          FROM EMP
+  7                          WHERE SAL <(SELECT MAX(SAL)
+  8                                      FROM EMP
+  9                                      WHERE SAL <(SELECT MAX(SAL)
+ 10* 						FROM EMP))))
+ 11  /
+
+  MAX(SAL)                                                                                                                                                                                              
+----------                                                                                                                                                                                              
+      2450                                                                                                                                                                                              
+
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> --3--
+SQL> SELECT ENAME
+  2  FROM EMP
+  3  WHERE
+  4  
+SQL> ED
+Wrote file afiedt.buf
+
+  1  SELECT ENAME
+  2  FROM EMP
+  3  WHERE SAL IN (SELECT MAX(SAL)
+  4                FROM EMP
+  5                WHERE SAL >(SELECT MAX(SAL)
+  6                            FROM EMP
+  7                            WHERE SAL >(SELECT MAX(SAL)
+  8*                                       FROM EMP)))
+SQL> /
+
+no rows selected
+
+SQL> ED
+Wrote file afiedt.buf
+
+  1  SELECT *
+  2  FROM EMP
+  3  WHERE SAL IN (SELECT MAX(SAL)
+  4                FROM EMP
+  5                WHERE SAL >(SELECT MAX(SAL)
+  6                            FROM EMP
+  7                            WHERE SAL >(SELECT MAX(SAL)
+  8*                                       FROM EMP)))
+SQL> /
+
+no rows selected
+
+SQL> ED
+Wrote file afiedt.buf
+
+  1  SELECT *
+  2  FROM EMP
+  3  WHERE SAL IN (SELECT MAX(SAL)
+  4                FROM EMP
+  5                WHERE SAL <(SELECT MAX(SAL)
+  6                            FROM EMP
+  7                            WHERE SAL <(SELECT MAX(SAL)
+  8*                                       FROM EMP)))
+SQL> /
+
+     EMPNO ENAME      JOB              MGR HIREDATE         SAL       COMM     DEPTNO                                                                                                                   
+---------- ---------- --------- ---------- --------- ---------- ---------- ----------                                                                                                                   
+      7566 JONES      MANAGER         7839 02-APR-81       2975                    20                                                                                                                   
+
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> --4--
+SQL> ED
+Wrote file afiedt.buf
+
+  1  SELECT EMPNO
+  2  FROM EMP
+  3  WHERE SAL IN (SELECT MAX(SAL)
+  4                FROM EMP
+  5                WHERE SAL <(SELECT MAX(SAL)
+  6*                           FROM EMP))
+SQL> /
+
+     EMPNO                                                                                                                                                                                              
+----------                                                                                                                                                                                              
+      7788                                                                                                                                                                                              
+      7902                                                                                                                                                                                              
+
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> --5--
+SQL> ED
+Wrote file afiedt.buf
+
+  1  SELECT DNAME
+  2  FROM DEPT
+  3  WHERE DEPTNO IN (SELECT DEPTNO 
+  4                   FROM EMP
+  5                   WHERE SAL <(SELECT MAX(SAL)
+  6                               FROM EMP
+  7  			     WHERE SAL < (SELECT MAX(SAL)
+  8                                            FROM EMP
+  9                                            WHERE SAL < (SELECT MAX(SAL)
+ 10                                                         FROM EMP
+ 11                                                         WHERE SAL < (SELECT MAX(SAL)
+ 12*                                                                     FROM EMP)))))
+SQL> /
+
+DNAME                                                                                                                                                                                                   
+--------------                                                                                                                                                                                          
+SALES                                                                                                                                                                                                   
+RESEARCH                                                                                                                                                                                                
+ACCOUNTING                                                                                                                                                                                              
+
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> --6--
+SQL> ED
+Wrote file afiedt.buf
+
+  1  SELECT *
+  2  FROM EMP
+  3  WHERE HIREDATE > (SELECT MIN(HIREDATE) 
+  4                   FROM EMP)
+  5* \
+SQL> /
+\
+*
+ERROR at line 5:
+ORA-00911: invalid character 
+
+
+SQL> ED
+Wrote file afiedt.buf
+
+  1  SELECT *
+  2  FROM EMP
+  3  WHERE HIREDATE > (SELECT MIN(HIREDATE) 
+  4*                  FROM EMP)
+SQL> /
+
+     EMPNO ENAME      JOB              MGR HIREDATE         SAL       COMM     DEPTNO                                                                                                                   
+---------- ---------- --------- ---------- --------- ---------- ---------- ----------                                                                                                                   
+      7499 ALLEN      SALESMAN        7698 20-FEB-81       1600        300         30                                                                                                                   
+      7521 WARD       SALESMAN        7698 22-FEB-81       1250        500         30                                                                                                                   
+      7566 JONES      MANAGER         7839 02-APR-81       2975                    20                                                                                                                   
+      7654 MARTIN     SALESMAN        7698 28-SEP-81       1250       1400         30                                                                                                                   
+      7698 BLAKE      MANAGER         7839 01-MAY-81       2850                    30                                                                                                                   
+      7782 CLARK      MANAGER         7839 09-JUN-81       2450                    10                                                                                                                   
+      7788 SCOTT      ANALYST         7566 19-APR-87       3000                    20                                                                                                                   
+      7839 KING       PRESIDENT            17-NOV-81       5000                    10                                                                                                                   
+      7844 TURNER     SALESMAN        7698 08-SEP-81       1500          0         30                                                                                                                   
+      7876 ADAMS      CLERK           7788 23-MAY-87       1100                    20                                                                                                                   
+      7900 JAMES      CLERK           7698 03-DEC-81        950                    30                                                                                                                   
+      7902 FORD       ANALYST         7566 03-DEC-81       3000                    20                                                                                                                   
+      7934 MILLER     CLERK           7782 23-JAN-82       1300                    10                                                                                                                   
+
+13 rows selected.
+
+SQL> ED
+Wrote file afiedt.buf
+
+  1  SELECT *
+  2  FROM EMP
+  3  WHERE HIREDATE < (SELECT MIN(HIREDATE) 
+  4*                   FROM EMP)
+SQL>  /
+
+no rows selected
+
+SQL> ed
+Wrote file afiedt.buf
+
+  1  SELECT *
+  2  FROM EMP
+  3  WHERE ENAME IN (SELECT ENAME
+  4  		FROM EMP
+  5  		WHERE HIREDATE > (SELECT MIN(HIREDATE) 
+  6*                   		  FROM EMP))
+SQL> /
+
+     EMPNO ENAME      JOB              MGR HIREDATE         SAL       COMM     DEPTNO                                                                                                                   
+---------- ---------- --------- ---------- --------- ---------- ---------- ----------                                                                                                                   
+      7499 ALLEN      SALESMAN        7698 20-FEB-81       1600        300         30                                                                                                                   
+      7521 WARD       SALESMAN        7698 22-FEB-81       1250        500         30                                                                                                                   
+      7566 JONES      MANAGER         7839 02-APR-81       2975                    20                                                                                                                   
+      7654 MARTIN     SALESMAN        7698 28-SEP-81       1250       1400         30                                                                                                                   
+      7698 BLAKE      MANAGER         7839 01-MAY-81       2850                    30                                                                                                                   
+      7782 CLARK      MANAGER         7839 09-JUN-81       2450                    10                                                                                                                   
+      7788 SCOTT      ANALYST         7566 19-APR-87       3000                    20                                                                                                                   
+      7839 KING       PRESIDENT            17-NOV-81       5000                    10                                                                                                                   
+      7844 TURNER     SALESMAN        7698 08-SEP-81       1500          0         30                                                                                                                   
+      7876 ADAMS      CLERK           7788 23-MAY-87       1100                    20                                                                                                                   
+      7900 JAMES      CLERK           7698 03-DEC-81        950                    30                                                                                                                   
+      7902 FORD       ANALYST         7566 03-DEC-81       3000                    20                                                                                                                   
+      7934 MILLER     CLERK           7782 23-JAN-82       1300                    10                                                                                                                   
+
+13 rows selected.
+
+SQL> ED
+Wrote file afiedt.buf
+
+  1  SELECT *
+  2  FROM EMP
+  3  WHERE HIREDATE = (SELECT MIN(HIREDATE)
+  4  		  FROM EMP
+  5  		  WHERE HIREDATE > (SELECT MIN(HIREDATE)
+  6* 				    FROM EMP))
+SQL> /
+
+     EMPNO ENAME      JOB              MGR HIREDATE         SAL       COMM     DEPTNO                                                                                                                   
+---------- ---------- --------- ---------- --------- ---------- ---------- ----------                                                                                                                   
+      7499 ALLEN      SALESMAN        7698 20-FEB-81       1600        300         30                                                                                                                   
+
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> --7--
+SQL> ED
+Wrote file afiedt.buf
+
+  1  SELECT ENAME
+  2  FROM EMP
+  3  WHERE HIREDATE IN (SELECT MIN(HIREDATE)
+  4  		  FROM EMP
+  5  		  WHERE HIREDATE > (SELECT MIN(HIREDATE)
+  6* 				    FROM EMP))
+SQL> /
+
+ENAME                                                                                                                                                                                                   
+----------                                                                                                                                                                                              
+ALLEN                                                                                                                                                                                                   
+
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> --8--
+SQL> ED
+Wrote file afiedt.buf
+
+  1  SELECT LOC
+  2  FROM DEPT
+  3  WHERE DEPTNO IN (SELECT DEPTNO
+  4  		 FROM EMP
+  5  		 HIREDATE IN (SELECT MIN(HIREDATE)
+  6* 		              FROM EMP))
+SQL> /
+		 HIREDATE IN (SELECT MIN(HIREDATE)
+		          *
+ERROR at line 5:
+ORA-00907: missing right parenthesis 
+
+
+SQL> ED
+Wrote file afiedt.buf
+
+  1  SELECT LOC
+  2  FROM DEPT
+  3  WHERE DEPTNO IN (SELECT DEPTNO
+  4  		 FROM EMP
+  5  		 HIREDATE IN (SELECT MIN(HIREDATE)
+  6* 		              FROM EMP)))
+SQL> /
+		 HIREDATE IN (SELECT MIN(HIREDATE)
+		          *
+ERROR at line 5:
+ORA-00907: missing right parenthesis 
+
+
+SQL> ED
+Wrote file afiedt.buf
+
+  1  SELECT LOC
+  2  FROM DEPT
+  3  WHERE DEPTNO IN (SELECT DEPTNO
+  4  		 FROM EMP
+  5  		 HIREDATE IN (SELECT MIN(HIREDATE)
+  6* 		              FROM EMP))
+SQL> /
+		 HIREDATE IN (SELECT MIN(HIREDATE)
+		          *
+ERROR at line 5:
+ORA-00907: missing right parenthesis 
+
+
+SQL> SELECT LOC
+  2  FROM DEPT
+  3  WHERE DEPTNO = (SELECT DEPTNO
+  4                  FROM EMP
+  5                  WHERE HIREDATE = (SELECT MIN(HIREDATE)
+  6                                    FROM EMP));
+
+LOC                                                                                                                                                                                                     
+-------------                                                                                                                                                                                           
+DALLAS                                                                                                                                                                                                  
+
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> --9--
+SQL> ED
+Wrote file afiedt.buf
+
+  1  SELECT *
+  2  FROM EMP
+  3  WHERE SAL > (SELECT MIN(SAL)
+  4               FROM EMP
+  5               WHERE SAL > (SELECT MIN(SAL)
+  6                            FROM EMP
+  7                            WHERE SAL > (SELECT MIN(SAL)
+  8                                         FROM EMP
+  9                                         WHERE SAL > (SELECT MIN(SAL)
+ 10                                                      FROM EMP
+ 11                                                      WHERE SAL > (SELECT MIN(SAL)
+ 12                                                                   FROM EMP
+ 13                                                                   WHERE SAL > (SELECT MIN(SAL)
+ 14                                                                                FROM EMP
+ 15                                                                                WHERE SAL > (SELECT MIN(SAL)
+ 16*                                                                                            FROM EMP))))))
+SQL> /
+WHERE SAL > (SELECT MIN(SAL)
+             *
+ERROR at line 3:
+ORA-00921: unexpected end of SQL command 
+
+
+SQL> ED
+Wrote file afiedt.buf
+
+  1  SELECT *
+  2  FROM EMP
+  3  WHERE SAL > (SELECT MIN(SAL)
+  4               FROM EMP
+  5               WHERE SAL > (SELECT MIN(SAL)
+  6                            FROM EMP
+  7                            WHERE SAL > (SELECT MIN(SAL)
+  8                                         FROM EMP
+  9                                         WHERE SAL > (SELECT MIN(SAL)
+ 10                                                      FROM EMP
+ 11                                                      WHERE SAL > (SELECT MIN(SAL)
+ 12                                                                   FROM EMP
+ 13                                                                   WHERE SAL > (SELECT MIN(SAL)
+ 14                                                                                FROM EMP
+ 15                                                                                WHERE SAL > (SELECT MIN(SAL)
+ 16*                                                                                            FROM EMP)))))))
+SQL> /
+
+     EMPNO ENAME      JOB              MGR HIREDATE         SAL       COMM     DEPTNO                                                                                                                   
+---------- ---------- --------- ---------- --------- ---------- ---------- ----------                                                                                                                   
+      7566 JONES      MANAGER         7839 02-APR-81       2975                    20                                                                                                                   
+      7698 BLAKE      MANAGER         7839 01-MAY-81       2850                    30                                                                                                                   
+      7782 CLARK      MANAGER         7839 09-JUN-81       2450                    10                                                                                                                   
+      7788 SCOTT      ANALYST         7566 19-APR-87       3000                    20                                                                                                                   
+      7839 KING       PRESIDENT            17-NOV-81       5000                    10                                                                                                                   
+      7902 FORD       ANALYST         7566 03-DEC-81       3000                    20                                                                                                                   
+
+6 rows selected.
+
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> ED
+Wrote file afiedt.buf
+
+  1  SELECT *
+  2  FROM EMP
+  3  WHERE SAL = (SELECT MIN(SAL)
+  4               FROM EMP
+  5               WHERE SAL > (SELECT MIN(SAL)
+  6                            FROM EMP
+  7                            WHERE SAL > (SELECT MIN(SAL)
+  8                                         FROM EMP
+  9                                         WHERE SAL > (SELECT MIN(SAL)
+ 10                                                      FROM EMP
+ 11                                                      WHERE SAL > (SELECT MIN(SAL)
+ 12                                                                   FROM EMP
+ 13                                                                   WHERE SAL > (SELECT MIN(SAL)
+ 14                                                                                FROM EMP
+ 15                                                                                WHERE SAL > (SELECT MIN(SAL)
+ 16*                                                                                            FROM EMP)))))))
+SQL> /
+
+     EMPNO ENAME      JOB              MGR HIREDATE         SAL       COMM     DEPTNO                                                                                                                   
+---------- ---------- --------- ---------- --------- ---------- ---------- ----------                                                                                                                   
+      7499 ALLEN      SALESMAN        7698 20-FEB-81       1600        300         30                                                                                                                   
+
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> --10--
+SQL> SELECT DNAME
+  2  FROM EMP
+  3  WHERE DEPTNO IN (SELECT DEPTNO
+  4                   FROM EMP
+  5                   WHERE SAL <(SELECT MAX(SAL)
+  6                               FROM EMP));
+SELECT DNAME
+       *
+ERROR at line 1:
+ORA-00904: "DNAME": invalid identifier 
+
+
+SQL> ED
+Wrote file afiedt.buf
+
+  1  SELECT DNAME
+  2  FROM DEPT
+  3  WHERE DEPTNO IN (SELECT DEPTNO
+  4                   FROM EMP
+  5                   WHERE SAL <(SELECT MAX(SAL)
+  6*                              FROM EMP))
+SQL> /
+
+DNAME                                                                                                                                                                                                   
+--------------                                                                                                                                                                                          
+SALES                                                                                                                                                                                                   
+RESEARCH                                                                                                                                                                                                
+ACCOUNTING                                                                                                                                                                                              
+
+SQL> ED
+Wrote file afiedt.buf
+
+  1  SELECT DNAME
+  2  FROM DEPT
+  3  WHERE DEPTNO = (SELECT DEPTNO
+  4                   FROM EMP
+  5                   WHERE SAL <(SELECT MAX(SAL)
+  6                               FROM EMP
+  7  			     WHERE SAL <(SELECT MAX(SAL)
+  8*                                          FROM EMP)))
+SQL> /
+WHERE DEPTNO = (SELECT DEPTNO
+                *
+ERROR at line 3:
+ORA-01427: single-row subquery returns more than one row 
+
+
+SQL> ED
+Wrote file afiedt.buf
+
+  1  SELECT DNAME
+  2  FROM DEPT
+  3  WHERE DEPTNO IN (SELECT DEPTNO
+  4                   FROM EMP
+  5                   WHERE SAL <(SELECT MAX(SAL)
+  6                               FROM EMP
+  7  			     WHERE SAL <(SELECT MAX(SAL)
+  8*                                          FROM EMP)))
+SQL> /
+
+DNAME                                                                                                                                                                                                   
+--------------                                                                                                                                                                                          
+SALES                                                                                                                                                                                                   
+RESEARCH                                                                                                                                                                                                
+ACCOUNTING                                                                                                                                                                                              
+
+SQL> 
+SQL> 
+SQL> SPOOL OFF;

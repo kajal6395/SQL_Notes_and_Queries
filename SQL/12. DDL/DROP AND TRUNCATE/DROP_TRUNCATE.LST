@@ -1,0 +1,100 @@
+SQL> SET PAGES 200 LINES 200;
+SQL> SELECT *
+  2  FROM TAB;
+
+TNAME                          TABTYPE  CLUSTERID                                                                                                                                                       
+------------------------------ ------- ----------                                                                                                                                                       
+DEPT                           TABLE                                                                                                                                                                    
+EMP                            TABLE                                                                                                                                                                    
+BONUS                          TABLE                                                                                                                                                                    
+SALGRADE                       TABLE                                                                                                                                                                    
+STDTBLE                        TABLE                                                                                                                                                                    
+COMPANY                        TABLE                                                                                                                                                                    
+STUDENT                        TABLE                                                                                                                                                                    
+CHILD                          TABLE                                                                                                                                                                    
+STUDENTM1                      TABLE                                                                                                                                                                    
+STUDENTA1                      TABLE                                                                                                                                                                    
+EMPLOYEES                      TABLE                                                                                                                                                                    
+PARENT                         TABLE                                                                                                                                                                    
+
+12 rows selected.
+
+SQL> DROP TABLE STUDENT;
+
+Table dropped.
+
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> --CHECKING IN RECYCLE BIN
+SQL> 
+SQL> 
+SQL> SHOW RECYCLEBIN;
+ORIGINAL NAME    RECYCLEBIN NAME                OBJECT TYPE  DROP TIME                                                                                                                                  
+---------------- ------------------------------ ------------ -------------------                                                                                                                        
+STUDENT          BIN$6ZqUiTrBTcucfCbvKmej/Q==$0 TABLE        2025-02-24:14:57:38                                                                                                                        
+SQL> 
+SQL> 
+SQL> 
+SQL> --IF YOU WANT TO DELETE PERmANANTLY THEN USE
+SQL> --PURGE TABLE STUDENT--
+SQL> 
+SQL> 4
+SP2-0226: Invalid line number 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> -- IF YOU WANT TO RECYCLE TABLE AS WELL AS TABLE DATA
+SQL> 
+SQL> 
+SQL> FLASHBACK TABLE STUDENT
+  2  TO BEFORE DROP;
+
+Flashback complete.
+
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> --RENAME--
+SQL> RENAME STUDENT TO STUDENT DATA;
+RENAME STUDENT TO STUDENT DATA
+                          *
+ERROR at line 1:
+ORA-00933: SQL command not properly ended 
+
+
+SQL> ED
+Wrote file afiedt.buf
+
+  1* RENAME STUDENT TO STUDENTDATA
+SQL> /
+
+Table renamed.
+
+SQL> SELECT *
+  2  FROM TAB;
+
+TNAME                          TABTYPE  CLUSTERID                                                                                                                                                       
+------------------------------ ------- ----------                                                                                                                                                       
+DEPT                           TABLE                                                                                                                                                                    
+EMP                            TABLE                                                                                                                                                                    
+BONUS                          TABLE                                                                                                                                                                    
+SALGRADE                       TABLE                                                                                                                                                                    
+STDTBLE                        TABLE                                                                                                                                                                    
+COMPANY                        TABLE                                                                                                                                                                    
+CHILD                          TABLE                                                                                                                                                                    
+STUDENTDATA                    TABLE                                                                                                                                                                    
+STUDENTM1                      TABLE                                                                                                                                                                    
+STUDENTA1                      TABLE                                                                                                                                                                    
+EMPLOYEES                      TABLE                                                                                                                                                                    
+PARENT                         TABLE                                                                                                                                                                    
+
+12 rows selected.
+
+SQL> SPOOL OFF;

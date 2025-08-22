@@ -1,0 +1,885 @@
+SQL> --QUESTIONS NUMBER 15--
+SQL> SELECT MAX(DEPTNO), MIN(SAL)
+  2  FROM EMP
+  3  WHERE JOB IN 'SALESMAN'
+  4  GROUP BY DEPTNO;
+
+MAX(DEPTNO)   MIN(SAL)                                                          
+----------- ----------                                                          
+         30       1250                                                          
+
+SQL> SELECT *
+  2  FROM EMP;
+
+     EMPNO ENAME      JOB              MGR HIREDATE         SAL       COMM      
+---------- ---------- --------- ---------- --------- ---------- ----------      
+    DEPTNO                                                                      
+----------                                                                      
+      7369 SMITH      CLERK           7902 17-DEC-80        800                 
+        20                                                                      
+                                                                                
+      7499 ALLEN      SALESMAN        7698 20-FEB-81       1600        300      
+        30                                                                      
+                                                                                
+      7521 WARD       SALESMAN        7698 22-FEB-81       1250        500      
+        30                                                                      
+                                                                                
+
+     EMPNO ENAME      JOB              MGR HIREDATE         SAL       COMM      
+---------- ---------- --------- ---------- --------- ---------- ----------      
+    DEPTNO                                                                      
+----------                                                                      
+      7566 JONES      MANAGER         7839 02-APR-81       2975                 
+        20                                                                      
+                                                                                
+      7654 MARTIN     SALESMAN        7698 28-SEP-81       1250       1400      
+        30                                                                      
+                                                                                
+      7698 BLAKE      MANAGER         7839 01-MAY-81       2850                 
+        30                                                                      
+                                                                                
+
+     EMPNO ENAME      JOB              MGR HIREDATE         SAL       COMM      
+---------- ---------- --------- ---------- --------- ---------- ----------      
+    DEPTNO                                                                      
+----------                                                                      
+      7782 CLARK      MANAGER         7839 09-JUN-81       2450                 
+        10                                                                      
+                                                                                
+      7788 SCOTT      ANALYST         7566 19-APR-87       3000                 
+        20                                                                      
+                                                                                
+      7839 KING       PRESIDENT            17-NOV-81       5000                 
+        10                                                                      
+                                                                                
+
+     EMPNO ENAME      JOB              MGR HIREDATE         SAL       COMM      
+---------- ---------- --------- ---------- --------- ---------- ----------      
+    DEPTNO                                                                      
+----------                                                                      
+      7844 TURNER     SALESMAN        7698 08-SEP-81       1500          0      
+        30                                                                      
+                                                                                
+      7876 ADAMS      CLERK           7788 23-MAY-87       1100                 
+        20                                                                      
+                                                                                
+      7900 JAMES      CLERK           7698 03-DEC-81        950                 
+        30                                                                      
+                                                                                
+
+     EMPNO ENAME      JOB              MGR HIREDATE         SAL       COMM      
+---------- ---------- --------- ---------- --------- ---------- ----------      
+    DEPTNO                                                                      
+----------                                                                      
+      7902 FORD       ANALYST         7566 03-DEC-81       3000                 
+        20                                                                      
+                                                                                
+      7934 MILLER     CLERK           7782 23-JAN-82       1300                 
+        10                                                                      
+                                                                                
+
+14 rows selected.
+
+SQL> ED
+Wrote file afiedt.buf
+
+  1  SELECT *
+  2* FROM EMP
+SQL> SET PAGES 200 LINES 200;
+SQL> SELECT *
+  2  FROM EMP;
+
+     EMPNO ENAME      JOB              MGR HIREDATE         SAL       COMM     DEPTNO                                                                                                                   
+---------- ---------- --------- ---------- --------- ---------- ---------- ----------                                                                                                                   
+      7369 SMITH      CLERK           7902 17-DEC-80        800                    20                                                                                                                   
+      7499 ALLEN      SALESMAN        7698 20-FEB-81       1600        300         30                                                                                                                   
+      7521 WARD       SALESMAN        7698 22-FEB-81       1250        500         30                                                                                                                   
+      7566 JONES      MANAGER         7839 02-APR-81       2975                    20                                                                                                                   
+      7654 MARTIN     SALESMAN        7698 28-SEP-81       1250       1400         30                                                                                                                   
+      7698 BLAKE      MANAGER         7839 01-MAY-81       2850                    30                                                                                                                   
+      7782 CLARK      MANAGER         7839 09-JUN-81       2450                    10                                                                                                                   
+      7788 SCOTT      ANALYST         7566 19-APR-87       3000                    20                                                                                                                   
+      7839 KING       PRESIDENT            17-NOV-81       5000                    10                                                                                                                   
+      7844 TURNER     SALESMAN        7698 08-SEP-81       1500          0         30                                                                                                                   
+      7876 ADAMS      CLERK           7788 23-MAY-87       1100                    20                                                                                                                   
+      7900 JAMES      CLERK           7698 03-DEC-81        950                    30                                                                                                                   
+      7902 FORD       ANALYST         7566 03-DEC-81       3000                    20                                                                                                                   
+      7934 MILLER     CLERK           7782 23-JAN-82       1300                    10                                                                                                                   
+
+14 rows selected.
+
+SQL> SELECT DEPTNO, MAX(DEPTNO), NIM(SAL)
+  2   FROM EMP
+  3   WHERE JOB IN 'SALESMAN'
+  4   GROUP BY DEPTNO;
+SELECT DEPTNO, MAX(DEPTNO), NIM(SAL)
+                            *
+ERROR at line 1:
+ORA-00904: "NIM": invalid identifier 
+
+
+SQL> SELECT DEPTNO, MAX(DEPTNO), MIN(SAL)
+  2   FROM EMP
+  3   WHERE JOB IN 'SALESMAN'
+  4   GROUP BY DEPTNO;
+
+    DEPTNO MAX(DEPTNO)   MIN(SAL)                                                                                                                                                                       
+---------- ----------- ----------                                                                                                                                                                       
+        30          30       1250                                                                                                                                                                       
+
+SQL> SELECT COUNT(*), MAX(DEPTNO),MIN(SAL)
+  2   FROM EMP
+  3   WHERE JOB IN 'SALESMAN'
+  4   GROUP BY DEPTNO;
+
+  COUNT(*) MAX(DEPTNO)   MIN(SAL)                                                                                                                                                                       
+---------- ----------- ----------                                                                                                                                                                       
+         4          30       1250                                                                                                                                                                       
+
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> --QUESTIONS NUMBER 16--
+SQL> SELECT COUNT(*)
+  2  FROM EMP
+  3  WHERE DEPTNO IN 30;
+
+  COUNT(*)                                                                                                                                                                                              
+----------                                                                                                                                                                                              
+         6                                                                                                                                                                                              
+
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> --QUESTIONS NUMBER 17--
+SQL> SELECT COUNT(*), SUM(SAL), DEPTNO
+  2  FROM EMP
+  3  GROUP BY DEPTNO;
+
+  COUNT(*)   SUM(SAL)     DEPTNO                                                                                                                                                                        
+---------- ---------- ----------                                                                                                                                                                        
+         6       9400         30                                                                                                                                                                        
+         5      10875         20                                                                                                                                                                        
+         3       8750         10                                                                                                                                                                        
+
+SQL> SELECT *
+  2  FROM EMP;
+
+     EMPNO ENAME      JOB              MGR HIREDATE         SAL       COMM     DEPTNO                                                                                                                   
+---------- ---------- --------- ---------- --------- ---------- ---------- ----------                                                                                                                   
+      7369 SMITH      CLERK           7902 17-DEC-80        800                    20                                                                                                                   
+      7499 ALLEN      SALESMAN        7698 20-FEB-81       1600        300         30                                                                                                                   
+      7521 WARD       SALESMAN        7698 22-FEB-81       1250        500         30                                                                                                                   
+      7566 JONES      MANAGER         7839 02-APR-81       2975                    20                                                                                                                   
+      7654 MARTIN     SALESMAN        7698 28-SEP-81       1250       1400         30                                                                                                                   
+      7698 BLAKE      MANAGER         7839 01-MAY-81       2850                    30                                                                                                                   
+      7782 CLARK      MANAGER         7839 09-JUN-81       2450                    10                                                                                                                   
+      7788 SCOTT      ANALYST         7566 19-APR-87       3000                    20                                                                                                                   
+      7839 KING       PRESIDENT            17-NOV-81       5000                    10                                                                                                                   
+      7844 TURNER     SALESMAN        7698 08-SEP-81       1500          0         30                                                                                                                   
+      7876 ADAMS      CLERK           7788 23-MAY-87       1100                    20                                                                                                                   
+      7900 JAMES      CLERK           7698 03-DEC-81        950                    30                                                                                                                   
+      7902 FORD       ANALYST         7566 03-DEC-81       3000                    20                                                                                                                   
+      7934 MILLER     CLERK           7782 23-JAN-82       1300                    10                                                                                                                   
+
+14 rows selected.
+
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> --QUESTIONS NUMBER 18--
+SQL> 
+SQL> SELECT COUNT(*), JOB
+  2  FROM EMP
+  3  WHERE SAL>2000
+  4  GROUP BY JOB;
+
+  COUNT(*) JOB                                                                                                                                                                                          
+---------- ---------                                                                                                                                                                                    
+         1 PRESIDENT                                                                                                                                                                                    
+         3 MANAGER                                                                                                                                                                                      
+         2 ANALYST                                                                                                                                                                                      
+
+SQL> ED
+Wrote file afiedt.buf
+
+  1  SELECT COUNT(*), JOB
+  2  FROM EMP
+  3  WHERE SAL>2000
+  4* GROUP BY JOB
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> --QUESTIONS NUMBER 19--
+SQL> SELECT MAX(SAL), MIN(SAL), AVG(SAL), DEPTNO
+  2  FROM EMP
+  3  GROUP BY DEPTNO;
+
+  MAX(SAL)   MIN(SAL)   AVG(SAL)     DEPTNO                                                                                                                                                             
+---------- ---------- ---------- ----------                                                                                                                                                             
+      2850        950 1566.66667         30                                                                                                                                                             
+      3000        800       2175         20                                                                                                                                                             
+      5000       1300 2916.66667         10                                                                                                                                                             
+
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> --QUESTIONS NUMBER 20--
+SQL> SELECT COUNT(*), DEPTNO
+  2  FROM EMP
+  3  WHERE SAL>2000 AND JOB IN 'MANAGER'
+  4  GROUP BY DEPTNO;
+
+  COUNT(*)     DEPTNO                                                                                                                                                                                   
+---------- ----------                                                                                                                                                                                   
+         1         30                                                                                                                                                                                   
+         1         20                                                                                                                                                                                   
+         1         10                                                                                                                                                                                   
+
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> --QUESTIONS NUMBER 21--
+SQL> SELECT COUNT(*)
+  2  FROM EMP
+  3  WHERE JOB IN 'MANAGER'
+  4  GROUP BY DEPTNO;
+
+  COUNT(*)                                                                                                                                                                                              
+----------                                                                                                                                                                                              
+         1                                                                                                                                                                                              
+         1                                                                                                                                                                                              
+         1                                                                                                                                                                                              
+
+SQL> ED
+Wrote file afiedt.buf
+
+  1  SELECT COUNT(*)
+  2  FROM EMP
+  3  WHERE JOB IN 'MANAGER'
+  4* GROUP BY DEPTNO
+SQL> ED
+Wrote file afiedt.buf
+
+  1  SELECT COUNT(*),DEPTNO
+  2  FROM EMP
+  3  WHERE JOB IN 'MANAGER'
+  4* GROUP BY DEPTNO
+SQL> /
+
+  COUNT(*)     DEPTNO                                                                                                                                                                                   
+---------- ----------                                                                                                                                                                                   
+         1         30                                                                                                                                                                                   
+         1         20                                                                                                                                                                                   
+         1         10                                                                                                                                                                                   
+
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> --QUESTIONS NUMBER 22--
+SQL> SELECT MIN(SAL), JOB
+  2  FROM  EMP
+  3  WHERE ENAME LIKE 'S%'
+  4  GROUP BY JOB;
+
+  MIN(SAL) JOB                                                                                                                                                                                          
+---------- ---------                                                                                                                                                                                    
+       800 CLERK                                                                                                                                                                                        
+      3000 ANALYST                                                                                                                                                                                      
+
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> --QUESTIONS NUMBER 23--
+SQL> SELECT *
+  2  FROM DEPT;
+
+    DEPTNO DNAME          LOC                                                                                                                                                                           
+---------- -------------- -------------                                                                                                                                                                 
+        10 ACCOUNTING     NEW YORK                                                                                                                                                                      
+        20 RESEARCH       DALLAS                                                                                                                                                                        
+        30 SALES          CHICAGO                                                                                                                                                                       
+        40 OPERATIONS     BOSTON                                                                                                                                                                        
+
+SQL> SELECT *
+  2  FROM EMP;
+
+     EMPNO ENAME      JOB              MGR HIREDATE         SAL       COMM     DEPTNO                                                                                                                   
+---------- ---------- --------- ---------- --------- ---------- ---------- ----------                                                                                                                   
+      7369 SMITH      CLERK           7902 17-DEC-80        800                    20                                                                                                                   
+      7499 ALLEN      SALESMAN        7698 20-FEB-81       1600        300         30                                                                                                                   
+      7521 WARD       SALESMAN        7698 22-FEB-81       1250        500         30                                                                                                                   
+      7566 JONES      MANAGER         7839 02-APR-81       2975                    20                                                                                                                   
+      7654 MARTIN     SALESMAN        7698 28-SEP-81       1250       1400         30                                                                                                                   
+      7698 BLAKE      MANAGER         7839 01-MAY-81       2850                    30                                                                                                                   
+      7782 CLARK      MANAGER         7839 09-JUN-81       2450                    10                                                                                                                   
+      7788 SCOTT      ANALYST         7566 19-APR-87       3000                    20                                                                                                                   
+      7839 KING       PRESIDENT            17-NOV-81       5000                    10                                                                                                                   
+      7844 TURNER     SALESMAN        7698 08-SEP-81       1500          0         30                                                                                                                   
+      7876 ADAMS      CLERK           7788 23-MAY-87       1100                    20                                                                                                                   
+      7900 JAMES      CLERK           7698 03-DEC-81        950                    30                                                                                                                   
+      7902 FORD       ANALYST         7566 03-DEC-81       3000                    20                                                                                                                   
+      7934 MILLER     CLERK           7782 23-JAN-82       1300                    10                                                                                                                   
+
+14 rows selected.
+
+SQL> SELECT DNAME, COUNT(*)
+  2  FROM DEPT
+  3  GROUP BY DNAME;
+
+DNAME            COUNT(*)                                                                                                                                                                               
+-------------- ----------                                                                                                                                                                               
+ACCOUNTING              1                                                                                                                                                                               
+OPERATIONS              1                                                                                                                                                                               
+RESEARCH                1                                                                                                                                                                               
+SALES                   1                                                                                                                                                                               
+
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> --QUESTIONS NUMBER 24--
+SQL> SELECT JOB, COUNT(*)
+  2  FROM EMP
+  3  WHERE HIREDATE > '02-APR-81'
+  4  GROUP BY JOB;
+
+JOB         COUNT(*)                                                                                                                                                                                    
+--------- ----------                                                                                                                                                                                    
+SALESMAN           2                                                                                                                                                                                    
+CLERK              3                                                                                                                                                                                    
+PRESIDENT          1                                                                                                                                                                                    
+MANAGER            2                                                                                                                                                                                    
+ANALYST            2                                                                                                                                                                                    
+
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> --QUESTIONS NUMBER 25--
+SQL> SELECT DEPTNO
+  2  FROM EMP
+  3  GROUP BY DEPTNO
+  4  HAVING DEPTNO<2;
+
+no rows selected
+
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> --QUESTIONS NUMBER 26--
+SQL> SELECT DEPTNO
+  2  FROM EMP
+  3  WHERE JOB IN 'CLERK' AND SAL>1500
+  4  GROUP BY DEPTNO;
+
+no rows selected
+
+SQL> SELECT DEPTNO
+  2  FROM EMP
+  3  WHERE JOB IN 'CLERK' AND SAL>1500;
+
+no rows selected
+
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> --QUESTIONS NUMBER 27--
+SQL> SELECT DEPTNO, SUM(SAL)
+  2  FROM EMP
+  3  GROUP BY DEPTNO
+  4  ORDER BY DESC;
+ORDER BY DESC
+         *
+ERROR at line 4:
+ORA-00936: missing expression 
+
+
+SQL> SELECT SUM(SAL), DEPTNO
+  2  FROM EMP
+  3  GROUP BY DEPTNO
+  4  ORDER BY DESC;
+ORDER BY DESC
+         *
+ERROR at line 4:
+ORA-00936: missing expression 
+
+
+SQL> ED
+Wrote file afiedt.buf
+
+  1  SELECT SUM(SAL), DEPTNO
+  2  FROM EMP
+  3  GROUP BY DEPTNO
+  4* ORDER BY SAL DESC
+SQL> /
+ORDER BY SAL DESC
+         *
+ERROR at line 4:
+ORA-00979: not a GROUP BY expression 
+
+
+SQL> ED
+Wrote file afiedt.buf
+
+  1  SELECT SUM(SAL), DEPTNO
+  2  FROM EMP
+  3  GROUP BY DEPTNO, SAL
+  4* ORDER BY SAL DESC
+SQL> /
+
+  SUM(SAL)     DEPTNO                                                                                                                                                                                   
+---------- ----------                                                                                                                                                                                   
+      5000         10                                                                                                                                                                                   
+      6000         20                                                                                                                                                                                   
+      2975         20                                                                                                                                                                                   
+      2850         30                                                                                                                                                                                   
+      2450         10                                                                                                                                                                                   
+      1600         30                                                                                                                                                                                   
+      1500         30                                                                                                                                                                                   
+      1300         10                                                                                                                                                                                   
+      2500         30                                                                                                                                                                                   
+      1100         20                                                                                                                                                                                   
+       950         30                                                                                                                                                                                   
+       800         20                                                                                                                                                                                   
+
+12 rows selected.
+
+SQL> ED
+Wrote file afiedt.buf
+
+  1  SELECT SUM(SAL), DEPTNO
+  2  FROM EMP
+  3  GROUP BY DEPTNO
+  4* ORDER BY DEPTNO DESC
+SQL> ED
+Wrote file afiedt.buf
+
+  1  SELECT SUM(SAL), DEPTNO
+  2  FROM EMP
+  3  GROUP BY DEPTNO
+  4* ORDER BY SUM(SAL) DESC
+SQL> /
+
+  SUM(SAL)     DEPTNO                                                                                                                                                                                   
+---------- ----------                                                                                                                                                                                   
+     10875         20                                                                                                                                                                                   
+      9400         30                                                                                                                                                                                   
+      8750         10                                                                                                                                                                                   
+
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL>  Write the query to get the department and department wise total(sum) salary, display it in
+SP2-0734: unknown command beginning "Write the ..." - rest of line ignored.
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> --QUESTION NUMBER 28--
+SQL> --QUESTION NUMBER 29--
+SQL> SELECT DEPTNO, SUM(SAL)
+  2  FROM EMP
+  3  GROUP BY DEPTNO
+  4  ORDER SUM(SAL) DESC;
+ORDER SUM(SAL) DESC
+      *
+ERROR at line 4:
+ORA-00924: missing BY keyword 
+
+
+SQL> ED
+Wrote file afiedt.buf
+
+  1  SELECT DEPTNO, SUM(SAL)
+  2  FROM EMP
+  3  GROUP BY DEPTNO
+  4* ORDER BY SUM(SAL) DESC
+SQL> /
+
+    DEPTNO   SUM(SAL)                                                                                                                                                                                   
+---------- ----------                                                                                                                                                                                   
+        20      10875                                                                                                                                                                                   
+        30       9400                                                                                                                                                                                   
+        10       8750                                                                                                                                                                                   
+
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> --QUESTION NUMBER 30--
+SQL> select *
+  2  from tab;
+
+TNAME                          TABTYPE  CLUSTERID                                                                                                                                                       
+------------------------------ ------- ----------                                                                                                                                                       
+DEPT                           TABLE                                                                                                                                                                    
+EMP                            TABLE                                                                                                                                                                    
+BONUS                          TABLE                                                                                                                                                                    
+SALGRADE                       TABLE                                                                                                                                                                    
+
+SQL> conn hr
+Connected.
+SQL> select *
+  2  from tab;
+
+TNAME                          TABTYPE  CLUSTERID                                                                                                                                                       
+------------------------------ ------- ----------                                                                                                                                                       
+REGIONS                        TABLE                                                                                                                                                                    
+COUNTRIES                      TABLE                                                                                                                                                                    
+LOCATIONS                      TABLE                                                                                                                                                                    
+DEPARTMENTS                    TABLE                                                                                                                                                                    
+JOBS                           TABLE                                                                                                                                                                    
+EMPLOYEES                      TABLE                                                                                                                                                                    
+JOB_HISTORY                    TABLE                                                                                                                                                                    
+EMP_DETAILS_VIEW               VIEW                                                                                                                                                                     
+
+8 rows selected.
+
+SQL> --QUESTION NUMBER OF 32--
+SQL> SELECT JOB, AVG(SAL)
+  2  FROM EMP
+  3  GROUP BY JOB
+  4  HAVING AVG(SAL) BETWEEN 1000 AND 2000;
+FROM EMP
+     *
+ERROR at line 2:
+ORA-00942: table or view does not exist 
+
+
+SQL> CONN SCOTT
+Connected.
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> --QUESTION NUMBER OF 32--
+SQL> SELECT JOB, AVG(SAL)
+  2  FROM EMP
+  3  GROUP BY JOB
+  4  HAVING AVG(SAL) BETWEEN 1000 AND 2000;
+
+JOB         AVG(SAL)                                                                                                                                                                                    
+--------- ----------                                                                                                                                                                                    
+CLERK         1037.5                                                                                                                                                                                    
+SALESMAN        1400                                                                                                                                                                                    
+
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> --QUESTION NUMBER OF 33--
+SQL> SELECT DEPTNO, SUM(SAL)
+  2  FROM EMP
+  3  GROUP BY DEPTNO;
+
+    DEPTNO   SUM(SAL)                                                                                                                                                                                   
+---------- ----------                                                                                                                                                                                   
+        30       9400                                                                                                                                                                                   
+        20      10875                                                                                                                                                                                   
+        10       8750                                                                                                                                                                                   
+
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> --QUESTION NUMBER OF 34--
+SQL> SELECT COUNT(*),
+  2  FROM EMP
+  3  WHERE JOB LIKE '%R%'
+  4  GROUP BY DEPTNO;
+FROM EMP
+*
+ERROR at line 2:
+ORA-00936: missing expression 
+
+
+SQL>  ED
+Wrote file afiedt.buf
+
+  1  SELECT COUNT(*)
+  2  FROM EMP
+  3  WHERE JOB LIKE '%R%'
+  4* GROUP BY DEPTNO
+SQL> /
+
+  COUNT(*)                                                                                                                                                                                              
+----------                                                                                                                                                                                              
+         2                                                                                                                                                                                              
+         3                                                                                                                                                                                              
+         3                                                                                                                                                                                              
+
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> --QUESTION NUMBER OF 35--
+SQL> SELECT *
+  2  FROM EMP
+  3  
+SQL> 
+SQL> SELECT HIREDATE
+  2  FROM EMP
+  3  WHERE JOB IN 'CLERK' AND DEPTNO IN (20'30) AND SAL>1000
+  4  GROUP BY HIREDATE;
+ERROR:
+ORA-01756: quoted string not properly terminated 
+
+
+SQL> ED
+Wrote file afiedt.buf
+
+  1  SELECT HIREDATE
+  2  FROM EMP
+  3  WHERE JOB IN 'CLERK' AND DEPTNO IN (20,30) AND SAL>1000
+  4* GROUP BY HIREDATE
+SQL> /
+
+HIREDATE                                                                                                                                                                                                
+---------                                                                                                                                                                                               
+23-MAY-87                                                                                                                                                                                               
+
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> --QUESTION NUMBER OF 36--
+SQL> SELECT DEPTNO, AVG(DEPTNO)
+  2  FROM EMP
+  3  GROUP BY DEPTNO
+  4  
+SQL> 
+SQL> SELECT DEPTNO, AVG(SAL)
+  2  FROM EMP
+  3  GROUP BY DEPTNO
+  4  ORDER BY AVG(SAL) ASEC;
+ORDER BY AVG(SAL) ASEC
+                  *
+ERROR at line 4:
+ORA-00933: SQL command not properly ended 
+
+
+SQL> ED
+Wrote file afiedt.buf
+
+  1  SELECT DEPTNO, AVG(SAL)
+  2  FROM EMP
+  3  GROUP BY DEPTNO
+  4* ORDER BY AVG(SAL) ASC
+SQL> /
+
+    DEPTNO   AVG(SAL)                                                                                                                                                                                   
+---------- ----------                                                                                                                                                                                   
+        30 1566.66667                                                                                                                                                                                   
+        20       2175                                                                                                                                                                                   
+        10 2916.66667                                                                                                                                                                                   
+
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL>  Department wise average salary from employee table order by salary ascending ?
+SP2-0734: unknown command beginning "Department..." - rest of line ignored.
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> --QUESTIONS NUMBER 37--
+SQL> SELECT DEPTNO, ENAME
+  2  FROM EMP
+  3  WHERE SAL>=1500
+  4  GROUP BY DEPTNO;
+SELECT DEPTNO, ENAME
+               *
+ERROR at line 1:
+ORA-00979: not a GROUP BY expression 
+
+
+SQL> ED
+Wrote file afiedt.buf
+
+  1  SELECT DEPTNO, ENAME
+  2  FROM EMP
+  3  WHERE SAL>=1500
+  4* GROUP BY DEPTNO
+SQL> ED
+Wrote file afiedt.buf
+
+  1  SELECT DEPTNO,ENAME
+  2  FROM EMP
+  3* WHERE SAL>=1500
+SQL> /
+
+    DEPTNO ENAME                                                                                                                                                                                        
+---------- ----------                                                                                                                                                                                   
+        30 ALLEN                                                                                                                                                                                        
+        20 JONES                                                                                                                                                                                        
+        30 BLAKE                                                                                                                                                                                        
+        10 CLARK                                                                                                                                                                                        
+        20 SCOTT                                                                                                                                                                                        
+        10 KING                                                                                                                                                                                         
+        30 TURNER                                                                                                                                                                                       
+        20 FORD                                                                                                                                                                                         
+
+8 rows selected.
+
+SQL> ED
+Wrote file afiedt.buf
+
+  1  SELECT ENAME, SAL, DEPTNO
+  2  FROM EMP
+  3* WHERE SAL>=1500
+SQL> /
+
+ENAME             SAL     DEPTNO                                                                                                                                                                        
+---------- ---------- ----------                                                                                                                                                                        
+ALLEN            1600         30                                                                                                                                                                        
+JONES            2975         20                                                                                                                                                                        
+BLAKE            2850         30                                                                                                                                                                        
+CLARK            2450         10                                                                                                                                                                        
+SCOTT            3000         20                                                                                                                                                                        
+KING             5000         10                                                                                                                                                                        
+TURNER           1500         30                                                                                                                                                                        
+FORD             3000         20                                                                                                                                                                        
+
+8 rows selected.
+
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> . Display the department numbers along with employee names having salary greater than or
+SP2-0734: unknown command beginning ". Display ..." - rest of line ignored.
+SQL> equal to 1500?
+SP2-0734: unknown command beginning "equal to 1..." - rest of line ignored.
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> --QUESTIONS NUMBER 38--
+SQL> SELECT COUNT(*)
+  2  FROM EMP
+  3  WHERE
+  4  
+SQL> SELECT *
+  2  FROM EMP
+  3  WHERE JOB IN 'SALESMAN' AND DEPTNO IN 20 AND SAL>950;
+
+no rows selected
+
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> --QUESTIONS NUMBER 39--
+SQL> SELECT *
+  2  FROM TAB;
+
+TNAME                          TABTYPE  CLUSTERID                                                                                                                                                       
+------------------------------ ------- ----------                                                                                                                                                       
+DEPT                           TABLE                                                                                                                                                                    
+EMP                            TABLE                                                                                                                                                                    
+BONUS                          TABLE                                                                                                                                                                    
+SALGRADE                       TABLE                                                                                                                                                                    
+
+SQL> SELECT *
+  2  FROM EMP;
+
+     EMPNO ENAME      JOB              MGR HIREDATE         SAL       COMM     DEPTNO                                                                                                                   
+---------- ---------- --------- ---------- --------- ---------- ---------- ----------                                                                                                                   
+      7369 SMITH      CLERK           7902 17-DEC-80        800                    20                                                                                                                   
+      7499 ALLEN      SALESMAN        7698 20-FEB-81       1600        300         30                                                                                                                   
+      7521 WARD       SALESMAN        7698 22-FEB-81       1250        500         30                                                                                                                   
+      7566 JONES      MANAGER         7839 02-APR-81       2975                    20                                                                                                                   
+      7654 MARTIN     SALESMAN        7698 28-SEP-81       1250       1400         30                                                                                                                   
+      7698 BLAKE      MANAGER         7839 01-MAY-81       2850                    30                                                                                                                   
+      7782 CLARK      MANAGER         7839 09-JUN-81       2450                    10                                                                                                                   
+      7788 SCOTT      ANALYST         7566 19-APR-87       3000                    20                                                                                                                   
+      7839 KING       PRESIDENT            17-NOV-81       5000                    10                                                                                                                   
+      7844 TURNER     SALESMAN        7698 08-SEP-81       1500          0         30                                                                                                                   
+      7876 ADAMS      CLERK           7788 23-MAY-87       1100                    20                                                                                                                   
+      7900 JAMES      CLERK           7698 03-DEC-81        950                    30                                                                                                                   
+      7902 FORD       ANALYST         7566 03-DEC-81       3000                    20                                                                                                                   
+      7934 MILLER     CLERK           7782 23-JAN-82       1300                    10                                                                                                                   
+
+14 rows selected.
+
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> --QUESIONS NUMBER 40--
+SQL> SELECT HIREDATE
+  2  FROM EMP
+  3  
+SQL> 
+SQL> SPOOL OFF;

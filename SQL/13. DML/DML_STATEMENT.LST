@@ -1,0 +1,334 @@
+SQL> SET PAGES 200 LINES 200;
+SQL> 
+SQL> select *
+  2  FROM DUAL;
+
+D                                                                                                                                                                                                       
+-                                                                                                                                                                                                       
+X                                                                                                                                                                                                       
+
+SQL> SELECT *
+  2  FROM TAB;
+
+TNAME                          TABTYPE  CLUSTERID                                                                                                                                                       
+------------------------------ ------- ----------                                                                                                                                                       
+DEPT                           TABLE                                                                                                                                                                    
+EMP                            TABLE                                                                                                                                                                    
+BONUS                          TABLE                                                                                                                                                                    
+SALGRADE                       TABLE                                                                                                                                                                    
+STDTBLE                        TABLE                                                                                                                                                                    
+COMPANY                        TABLE                                                                                                                                                                    
+CHILD                          TABLE                                                                                                                                                                    
+STUDENTDATA                    TABLE                                                                                                                                                                    
+STUDENTM1                      TABLE                                                                                                                                                                    
+STUDENTA1                      TABLE                                                                                                                                                                    
+EMPLOYEES                      TABLE                                                                                                                                                                    
+PARENT                         TABLE                                                                                                                                                                    
+
+12 rows selected.
+
+SQL> 
+SQL> 
+SQL> --DML(DATA MANIPUALATION LANGUAGE)
+SQL> 
+SQL> 
+SQL> --INSERT--
+SQL> 
+SQL> 
+SQL> SELECT * FROM EMPLOYEES;
+
+no rows selected
+
+SQL> DESC EMPLOYEES;
+ Name                                                                                                              Null?    Type
+ ----------------------------------------------------------------------------------------------------------------- -------- ----------------------------------------------------------------------------
+ ENAME                                                                                                             NOT NULL VARCHAR2(10)
+ EID                                                                                                                        NUMBER(3)
+ SAL                                                                                                                        NUMBER(6)
+ DEPTNO                                                                                                            NOT NULL NUMBER(4)
+ LOCATION                                                                                                                   VARCHAR2(20)
+ DESIGNATION                                                                                                                VARCHAR2(20)
+
+SQL> --INSERT A SINGLE ROW INTO A TABLE--
+SQL> INSERT INTO EMPLOYEES(ENAME,EID,SAL,DEPTNO,LOCATION,DESIGNATION)
+  2  VALUES('VISHU', 101,200000,10,'GURUGRAM','HOME-MINISTER');
+
+1 row created.
+
+SQL> SELECT * FROM EMPLOYEES;
+
+ENAME             EID        SAL     DEPTNO LOCATION             DESIGNATION                                                                                                                            
+---------- ---------- ---------- ---------- -------------------- --------------------                                                                                                                   
+VISHU             101     200000         10 GURUGRAM             HOME-MINISTER                                                                                                                          
+
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> --INSERT A MULTIPLE ROW INTO A TABLE--
+SQL> 
+SQL> INSERT INTO EMPLOYEES(ENAME,EID,SAL,DEPTNO,LOCATION,DESIGNATION)
+  2  VALUES
+  3  ('KAJAL',102,500000,20,'NOIDA','DEVELOPER'),
+  4  ('ANU',103,420,30,'BIHAR','HR');
+('KAJAL',102,500000,20,'NOIDA','DEVELOPER'),
+                                           *
+ERROR at line 3:
+ORA-00933: SQL command not properly ended 
+
+
+SQL> ED
+Wrote file afiedt.buf
+
+  1  INSERT INTO EMPLOYEES(ENAME,EID,SAL,DEPTNO,LOCATION,DESIGNATION)
+  2  VALUES
+  3  ('KAJAL',102,500000,20,'NOIDA','DEVELOPER'),
+  4* ('ANU',103,420,30,'BIHAR','HR')
+SQL> /
+('KAJAL',102,500000,20,'NOIDA','DEVELOPER'),
+                                           *
+ERROR at line 3:
+ORA-00933: SQL command not properly ended 
+
+
+SQL> ED
+Wrote file afiedt.buf
+
+  1  INSERT INTO EMPLOYEES(ENAME,EID,SAL,DEPTNO,LOCATION,DESIGNATION)
+  2  VALUES
+  3  ('KAJAL',102,500000,20,'NOIDA','DEVELOPER')
+  4* ('ANU',103,420,30,'BIHAR','HR')
+SQL> /
+('ANU',103,420,30,'BIHAR','HR')
+*
+ERROR at line 4:
+ORA-00933: SQL command not properly ended 
+
+
+SQL> --INSERT A MULTIPLE ROW INTO A TABLE--
+SQL> 
+SQL> INSERT INTO EMPLOYEES(ENAME,EID,SAL,DEPTNO,LOCATION,DESIGNATION)
+  2  VALUES
+  3  ('KAJAL',102,500000,20,'NOIDA','DEVELOPER'),
+  4  ('ANU',103,420,30,'BIHAR','HR');
+('KAJAL',102,500000,20,'NOIDA','DEVELOPER'),
+                                           *
+ERROR at line 3:
+ORA-00933: SQL command not properly ended 
+
+
+SQL> --NOT A ERROR(INSERT MULTIPLE ROW NOT SUPPORTED IN ORACLE)
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> ----INSERT DATA INTO COLUMN WITHOUT SPECIFYING COLUMN NAMES
+SQL> INSERT INTO EMPLOYEES
+  2  VALUES('KAJAL',102,5000000,20,'NOIDA','JAVA-FULLSTACK-DEVELOPER');
+VALUES('KAJAL',102,5000000,20,'NOIDA','JAVA-FULLSTACK-DEVELOPER')
+                   *
+ERROR at line 2:
+ORA-01438: value larger than specified precision allowed for this column 
+
+
+SQL> ED
+Wrote file afiedt.buf
+
+  1  INSERT INTO EMPLOYEES
+  2* VALUES('KAJAL',102,500000,20,'NOIDA','JAVA-FULLSTACK-DEVELOPER')
+SQL> /
+VALUES('KAJAL',102,500000,20,'NOIDA','JAVA-FULLSTACK-DEVELOPER')
+                                     *
+ERROR at line 2:
+ORA-12899: value too large for column "SCOTT"."EMPLOYEES"."DESIGNATION" (actual: 24, maximum: 20) 
+
+
+SQL> ED
+Wrote file afiedt.buf
+
+  1  INSERT INTO EMPLOYEES
+  2* VALUES('KAJAL',102,500000,20,'NOIDA','JAVA-DEVELOPER')
+SQL> /
+
+1 row created.
+
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> --INSERT ALL
+SQL> INTO EMPLOYEES(ENAME,EID,SAL,DEPTNO,LOCATION,DESIGNATION) VALUES('ANU',103,11000,420,'BIHAR','HR')
+SP2-0734: unknown command beginning "INTO EMPLO..." - rest of line ignored.
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> -- INSERT ALL DATA USING INSERT ALL (FOR BULK INSERT INTO ORACLE)
+SQL> 
+SQL> INSERT ALL
+  2  INTO EMPLOYEES(ENAME,EID,SAL,DEPTNO,LOCATION,DESIGNATION) VALUES('ANU',103,11000,420,'BIHAR','HR')
+  3  INTO EMPLOYEES(ENAME,EID,SAL,DEPTNO,LOCATION,DESIGNATION) VALUES('GEETANJALI',104,15000,421,'ODISHA','RESEACHER')
+  4  SELECT * FROM DUAL;
+
+2 rows created.
+
+SQL> SELECT * FROM EMPLOYEES;
+
+ENAME             EID        SAL     DEPTNO LOCATION             DESIGNATION                                                                                                                            
+---------- ---------- ---------- ---------- -------------------- --------------------                                                                                                                   
+VISHU             101     200000         10 GURUGRAM             HOME-MINISTER                                                                                                                          
+KAJAL             102     500000         20 NOIDA                JAVA-DEVELOPER                                                                                                                         
+ANU               103      11000        420 BIHAR                HR                                                                                                                                     
+GEETANJALI        104      15000        421 ODISHA               RESEACHER                                                                                                                              
+
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> --UPDATE--USED FOR UPDATE EXISTING RECORD
+SQL> UPDATE EPLOYEES
+  2  SET DESIGNATION='TEACHER',DEPTNO=320
+  3  WHERE EID=104;
+UPDATE EPLOYEES
+       *
+ERROR at line 1:
+ORA-00942: table or view does not exist 
+
+
+SQL> 
+SQL> ED
+Wrote file afiedt.buf
+
+  1  UPDATE EMPLOYEES
+  2  SET DESIGNATION='TEACHER',DEPTNO=320
+  3* WHERE EID=104
+SQL> /
+
+1 row updated.
+
+SQL> SELECT * FRO EMPLOYEES;
+SELECT * FRO EMPLOYEES
+         *
+ERROR at line 1:
+ORA-00923: FROM keyword not found where expected 
+
+
+SQL> ED
+Wrote file afiedt.buf
+
+  1* SELECT * FROM EMPLOYEES
+SQL> /
+
+ENAME             EID        SAL     DEPTNO LOCATION             DESIGNATION                                                                                                                            
+---------- ---------- ---------- ---------- -------------------- --------------------                                                                                                                   
+VISHU             101     200000         10 GURUGRAM             HOME-MINISTER                                                                                                                          
+KAJAL             102     500000         20 NOIDA                JAVA-DEVELOPER                                                                                                                         
+ANU               103      11000        420 BIHAR                HR                                                                                                                                     
+GEETANJALI        104      15000        320 ODISHA               TEACHER                                                                                                                                
+
+SQL> 
+SQL> 
+SQL> 
+SQL> --WITHOUT FILTER CONDITION
+SQL> UPDATE EMPLOYEES
+  2  SET DESIGNATION='DEVELOPER';
+
+4 rows updated.
+
+SQL> SELECT * FRO EPLOYEES;
+SELECT * FRO EPLOYEES
+         *
+ERROR at line 1:
+ORA-00923: FROM keyword not found where expected 
+
+
+SQL> ED
+Wrote file afiedt.buf
+
+  1* SELECT * FROM EMPLOYEES
+SQL> /
+
+ENAME             EID        SAL     DEPTNO LOCATION             DESIGNATION                                                                                                                            
+---------- ---------- ---------- ---------- -------------------- --------------------                                                                                                                   
+VISHU             101     200000         10 GURUGRAM             DEVELOPER                                                                                                                              
+KAJAL             102     500000         20 NOIDA                DEVELOPER                                                                                                                              
+ANU               103      11000        420 BIHAR                DEVELOPER                                                                                                                              
+GEETANJALI        104      15000        320 ODISHA               DEVELOPER                                                                                                                              
+
+SQL> 
+SQL> UPDATE EMPLOYEES
+  2  SET JOB='HOME-MINISTER'
+  3  WHERE ENAME='VISHU';
+SET JOB='HOME-MINISTER'
+    *
+ERROR at line 2:
+ORA-00904: "JOB": invalid identifier 
+
+
+SQL> ED
+Wrote file afiedt.buf
+
+  1  UPDATE EMPLOYEES
+  2  SET DESIGNATION='HOME-MINISTER'
+  3* WHERE ENAME='VISHU'
+SQL> /
+
+1 row updated.
+
+SQL> UPDATE EMPLOYEES
+  2  SET DESIGNATION='TEACHER' WHERE EID=104;
+
+1 row updated.
+
+SQL> UPDATE EMPLOYEES
+  2  SET DESIGNATION='HR'
+  3  WHERE DEPTNO=420;
+
+1 row updated.
+
+SQL> SELECT * FRO EMPLOYEES;
+SELECT * FRO EMPLOYEES
+         *
+ERROR at line 1:
+ORA-00923: FROM keyword not found where expected 
+
+
+SQL> ED
+Wrote file afiedt.buf
+
+  1* SELECT * FROM EMPLOYEES
+SQL> /
+
+ENAME             EID        SAL     DEPTNO LOCATION             DESIGNATION                                                                                                                            
+---------- ---------- ---------- ---------- -------------------- --------------------                                                                                                                   
+VISHU             101     200000         10 GURUGRAM             HOME-MINISTER                                                                                                                          
+KAJAL             102     500000         20 NOIDA                DEVELOPER                                                                                                                              
+ANU               103      11000        420 BIHAR                HR                                                                                                                                     
+GEETANJALI        104      15000        320 ODISHA               TEACHER                                                                                                                                
+
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> --DELETE--REMOVES SPECIFIC RECORDS/ROW FRO A TABLE BASED ON cONDITION
+SQL> DELETE FROm EMPLOYEES WHERE ENAME='GEETANJALI';
+
+1 row deleted.
+
+SQL> SELECT * FROM E
+  2  
+SQL> SELECT * FROM EMPLOYEES;
+
+ENAME             EID        SAL     DEPTNO LOCATION             DESIGNATION                                                                                                                            
+---------- ---------- ---------- ---------- -------------------- --------------------                                                                                                                   
+VISHU             101     200000         10 GURUGRAM             HOME-MINISTER                                                                                                                          
+KAJAL             102     500000         20 NOIDA                DEVELOPER                                                                                                                              
+ANU               103      11000        420 BIHAR                HR                                                                                                                                     
+
+SQL> 
+SQL> SPOOL OFF;

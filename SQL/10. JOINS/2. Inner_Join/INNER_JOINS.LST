@@ -1,0 +1,300 @@
+SQL> SET PAGES 200 LINES 200;
+SQL> 
+SQL> 
+SQL> 
+SQL> --1--
+SQL> SELECT ENAME, LOC
+  2  FROM EMP,DEPT
+  3  WHERE EMP.DEPTNO=DEPTNO.DEPTNO;
+WHERE EMP.DEPTNO=DEPTNO.DEPTNO
+                 *
+ERROR at line 3:
+ORA-00904: "DEPTNO"."DEPTNO": invalid identifier 
+
+
+SQL> ED
+Wrote file afiedt.buf
+
+  1  SELECT ENAME, LOC
+  2  FROM EMP,DEPT
+  3* WHERE EMP.DEPTNO=DEPT.DEPTNO
+SQL> /
+
+ENAME      LOC                                                                                                                                                                                          
+---------- -------------                                                                                                                                                                                
+SMITH      DALLAS                                                                                                                                                                                       
+ALLEN      CHICAGO                                                                                                                                                                                      
+WARD       CHICAGO                                                                                                                                                                                      
+JONES      DALLAS                                                                                                                                                                                       
+MARTIN     CHICAGO                                                                                                                                                                                      
+BLAKE      CHICAGO                                                                                                                                                                                      
+CLARK      NEW YORK                                                                                                                                                                                     
+SCOTT      DALLAS                                                                                                                                                                                       
+KING       NEW YORK                                                                                                                                                                                     
+TURNER     CHICAGO                                                                                                                                                                                      
+ADAMS      DALLAS                                                                                                                                                                                       
+JAMES      CHICAGO                                                                                                                                                                                      
+FORD       DALLAS                                                                                                                                                                                       
+MILLER     NEW YORK                                                                                                                                                                                     
+
+14 rows selected.
+
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> --2--
+SQL> SELECT DNAME,SAL
+  2  FROM EMP,DEPT
+  3  WHERE EMP.DEPTNO=DEPT.DEPTNO AND DNAME IN 'ACCOUNTING';
+
+DNAME                 SAL                                                                                                                                                                               
+-------------- ----------                                                                                                                                                                               
+ACCOUNTING           2450                                                                                                                                                                               
+ACCOUNTING           5000                                                                                                                                                                               
+ACCOUNTING           1300                                                                                                                                                                               
+
+SQL> SELECT *
+  2  FROM EMP;
+
+     EMPNO ENAME      JOB              MGR HIREDATE         SAL       COMM     DEPTNO                                                                                                                   
+---------- ---------- --------- ---------- --------- ---------- ---------- ----------                                                                                                                   
+      7369 SMITH      CLERK           7902 17-DEC-80        800                    20                                                                                                                   
+      7499 ALLEN      SALESMAN        7698 20-FEB-81       1600        300         30                                                                                                                   
+      7521 WARD       SALESMAN        7698 22-FEB-81       1250        500         30                                                                                                                   
+      7566 JONES      MANAGER         7839 02-APR-81       2975                    20                                                                                                                   
+      7654 MARTIN     SALESMAN        7698 28-SEP-81       1250       1400         30                                                                                                                   
+      7698 BLAKE      MANAGER         7839 01-MAY-81       2850                    30                                                                                                                   
+      7782 CLARK      MANAGER         7839 09-JUN-81       2450                    10                                                                                                                   
+      7788 SCOTT      ANALYST         7566 19-APR-87       3000                    20                                                                                                                   
+      7839 KING       PRESIDENT            17-NOV-81       5000                    10                                                                                                                   
+      7844 TURNER     SALESMAN        7698 08-SEP-81       1500          0         30                                                                                                                   
+      7876 ADAMS      CLERK           7788 23-MAY-87       1100                    20                                                                                                                   
+      7900 JAMES      CLERK           7698 03-DEC-81        950                    30                                                                                                                   
+      7902 FORD       ANALYST         7566 03-DEC-81       3000                    20                                                                                                                   
+      7934 MILLER     CLERK           7782 23-JAN-82       1300                    10                                                                                                                   
+
+14 rows selected.
+
+SQL> SELECT *
+  2  FROM DEPT;
+
+    DEPTNO DNAME          LOC                                                                                                                                                                           
+---------- -------------- -------------                                                                                                                                                                 
+        10 ACCOUNTING     NEW YORK                                                                                                                                                                      
+        20 RESEARCH       DALLAS                                                                                                                                                                        
+        30 SALES          CHICAGO                                                                                                                                                                       
+        40 OPERATIONS     BOSTON                                                                                                                                                                        
+
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> --3--
+SQL> SELECT DNAME, SAL*12
+  2  FROM EMP, DEPT
+  3  WHERE EMP.DEPTNO = DEPT.DEPTNO AND SAL > 2340;
+
+DNAME              SAL*12                                                                                                                                                                               
+-------------- ----------                                                                                                                                                                               
+RESEARCH            35700                                                                                                                                                                               
+SALES               34200                                                                                                                                                                               
+ACCOUNTING          29400                                                                                                                                                                               
+RESEARCH            36000                                                                                                                                                                               
+ACCOUNTING          60000                                                                                                                                                                               
+RESEARCH            36000                                                                                                                                                                               
+
+6 rows selected.
+
+
+SQL> SELECT ENAME,DNAME
+  2  FROM EMP,DEPT
+  3  WHERE EMP.DEPTNO=DEPT.DEPTNO AND DNAME LIKE '%A%';
+
+ENAME      DNAME                                                                                                                                                                                        
+---------- --------------                                                                                                                                                                               
+SMITH      RESEARCH                                                                                                                                                                                     
+ALLEN      SALES                                                                                                                                                                                        
+WARD       SALES                                                                                                                                                                                        
+JONES      RESEARCH                                                                                                                                                                                     
+MARTIN     SALES                                                                                                                                                                                        
+BLAKE      SALES                                                                                                                                                                                        
+CLARK      ACCOUNTING                                                                                                                                                                                   
+SCOTT      RESEARCH                                                                                                                                                                                     
+KING       ACCOUNTING                                                                                                                                                                                   
+TURNER     SALES                                                                                                                                                                                        
+ADAMS      RESEARCH                                                                                                                                                                                     
+JAMES      SALES                                                                                                                                                                                        
+FORD       RESEARCH                                                                                                                                                                                     
+MILLER     ACCOUNTING                                                                                                                                                                                   
+
+14 rows selected.
+
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> SELECT ENAME,DNAME
+  2  FROM EMP.DEPT
+  3  
+SQL> ED
+Wrote file afiedt.buf
+
+  1  SELECT ENAME,DNAME
+  2  FROM EMP,DEPT
+  3* WHERE EMP.DEPTNO=DEPT.DEPTNO AND JOB = 'SALESMAN'
+SQL> /
+
+ENAME      DNAME                                                                                                                                                                                        
+---------- --------------                                                                                                                                                                               
+ALLEN      SALES                                                                                                                                                                                        
+WARD       SALES                                                                                                                                                                                        
+MARTIN     SALES                                                                                                                                                                                        
+TURNER     SALES                                                                                                                                                                                        
+
+SQL> ED
+Wrote file afiedt.buf
+
+  1  SELECT ENAME,DNAME, JOB
+  2  FROM EMP,DEPT
+  3* WHERE EMP.DEPTNO=DEPT.DEPTNO AND JOB = 'SALESMAN'
+SQL> /
+
+ENAME      DNAME          JOB                                                                                                                                                                           
+---------- -------------- ---------                                                                                                                                                                     
+ALLEN      SALES          SALESMAN                                                                                                                                                                      
+WARD       SALES          SALESMAN                                                                                                                                                                      
+MARTIN     SALES          SALESMAN                                                                                                                                                                      
+TURNER     SALES          SALESMAN                                                                                                                                                                      
+
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> SELECT DNAME, JOB
+  2  FROM EMP, DEPT
+  3  WHERE EMP.DEPTNO= DEPT.DEPTNO AND JOB LIKE 'S%' AND DNAME LIKE 'S%';
+
+DNAME          JOB                                                                                                                                                                                      
+-------------- ---------                                                                                                                                                                                
+SALES          SALESMAN                                                                                                                                                                                 
+SALES          SALESMAN                                                                                                                                                                                 
+SALES          SALESMAN                                                                                                                                                                                 
+SALES          SALESMAN                                                                                                                                                                                 
+
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> SELECT DNAME, MGR
+  2  FROM EMP,DEPT
+  3  WHERE EMP.DEPTNO=DEPT.DEPTNO AND MGR IN 7839;
+
+DNAME                 MGR                                                                                                                                                                               
+-------------- ----------                                                                                                                                                                               
+RESEARCH             7839                                                                                                                                                                               
+SALES                7839                                                                                                                                                                               
+ACCOUNTING           7839                                                                                                                                                                               
+
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> --8--
+SQL> SELECT DNAME,HIREDATE
+  2  FROM EMP,DEPT
+  3  WHERE EMP.DEPTNO=DEPT.DEPTNO AND HIREDATE > '31-DEC-83' AND DNAME IN ('ACCOUNTING','RESEARCH');
+
+DNAME          HIREDATE                                                                                                                                                                                 
+-------------- ---------                                                                                                                                                                                
+RESEARCH       19-APR-87                                                                                                                                                                                
+RESEARCH       23-MAY-87                                                                                                                                                                                
+
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> --9--
+SQL> SELECT ENAME,DNAME
+  2  FROM EMP
+  3  
+SQL> SELECT ENAME,DNAME
+  2  FROM EMP,DEPT
+  3  WHERE EMP.DEPTNO=DEPT.DEPTNO AND COMM IS NOT NULL AND DEPT IN (10,30);
+WHERE EMP.DEPTNO=DEPT.DEPTNO AND COMM IS NOT NULL AND DEPT IN (10,30)
+                                                      *
+ERROR at line 3:
+ORA-00904: "DEPT": invalid identifier 
+
+
+SQL> ED
+Wrote file afiedt.buf
+
+  1  SELECT ENAME,DNAME
+  2  FROM EMP,DEPT
+  3* WHERE EMP.DEPTNO=DEPT.DEPTNO AND COMM IS NOT NULL AND DEPTNO IN (10,30)
+SQL> /
+WHERE EMP.DEPTNO=DEPT.DEPTNO AND COMM IS NOT NULL AND DEPTNO IN (10,30)
+                                                      *
+ERROR at line 3:
+ORA-00918: column ambiguously defined 
+
+
+SQL> ED
+Wrote file afiedt.buf
+
+  1  SELECT ENAME,DNAME
+  2  FROM EMP,DEPT
+  3* WHERE EMP.DEPTNO=DEPT.DEPTNO AND COMM IS NOT NULL AND EMP.DEPTNO IN (10,30)
+SQL> /
+
+ENAME      DNAME                                                                                                                                                                                        
+---------- --------------                                                                                                                                                                               
+ALLEN      SALES                                                                                                                                                                                        
+WARD       SALES                                                                                                                                                                                        
+MARTIN     SALES                                                                                                                                                                                        
+TURNER     SALES                                                                                                                                                                                        
+
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> --10--
+SQL> SELECT DNAME, EMPNO
+  2  FROM EMP,DEPT
+  3  WHERE EMP.DEPTNO=DEPT.DEPTNO AND EMPNO IN (7839,7902) AND LOC IN 'NEW YORK';
+
+DNAME               EMPNO                                                                                                                                                                               
+-------------- ----------                                                                                                                                                                               
+ACCOUNTING           7839                                                                                                                                                                               
+
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> SPOOL OFF;

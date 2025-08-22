@@ -1,0 +1,189 @@
+SQL> SET PAGES 200 LINES 200
+SQL> --WAQTD NAME OF THE EMPLOYEE AND HIS MANAGER's NAME IF EMPLOYEE IS WORKING AS MANAGER
+SQL> SELECT E.ENAME,M.ENAME
+  2  FROM EMP E,EMP M
+  3  WHERE E.MGR=M.EMPNO AND E.JOB='MANAGER';
+
+ENAME      ENAME                                                                                                                                                                                        
+---------- ----------                                                                                                                                                                                   
+JONES      KING                                                                                                                                                                                         
+BLAKE      KING                                                                                                                                                                                         
+CLARK      KING                                                                                                                                                                                         
+
+SQL> --WAQTD NAME OF THE EMPLOYEES AND MANAGER'S DESIGNATION IF THE MANAGER WORKS IN DEPT 10 OR 20
+SQL> SELECT E.ENAME,M.JOB
+  2  FROM EMP E,EMP M
+  3  WHERE E.MGR=M.EMPNO AND DEPTNO IN(10,20);
+WHERE E.MGR=M.EMPNO AND DEPTNO IN(10,20)
+                        *
+ERROR at line 3:
+ORA-00918: column ambiguously defined 
+
+
+SQL> ED
+Wrote file afiedt.buf
+
+  1  SELECT E.ENAME,M.JOB
+  2  FROM EMP E,EMP M
+  3* WHERE E.MGR=M.EMPNO AND M.DEPTNO IN(10,20)
+SQL> /
+
+ENAME      JOB                                                                                                                                                                                          
+---------- ---------                                                                                                                                                                                    
+SMITH      ANALYST                                                                                                                                                                                      
+JONES      PRESIDENT                                                                                                                                                                                    
+BLAKE      PRESIDENT                                                                                                                                                                                    
+CLARK      PRESIDENT                                                                                                                                                                                    
+SCOTT      MANAGER                                                                                                                                                                                      
+ADAMS      ANALYST                                                                                                                                                                                      
+FORD       MANAGER                                                                                                                                                                                      
+MILLER     MANAGER                                                                                                                                                                                      
+
+8 rows selected.
+
+SQL> --WAQTD NAME OF THE EMP AND MANAGER SALARY IF THE EMPLOYEE AND MANAGER BOTH EARN MORE THAN 2300
+SQL> SELECT E.ENAME,M.SAL
+  2  FROM EMP E,EMP M
+  3  WHERE E.MGR=M.EMPNO AND E.SAL>2300 AND M.SAL>2300;
+
+ENAME             SAL                                                                                                                                                                                   
+---------- ----------                                                                                                                                                                                   
+JONES            5000                                                                                                                                                                                   
+BLAKE            5000                                                                                                                                                                                   
+CLARK            5000                                                                                                                                                                                   
+SCOTT            2975                                                                                                                                                                                   
+FORD             2975                                                                                                                                                                                   
+
+SQL> -- WAQTD EMP NAME AAND MANAGER'HIREDATE IF THE EMPLOYEE AS HIRED BEFORE 1982
+SQL> SELECT E.ENAME,M.HIREDATE
+  2  FROM EMP E,EMP M
+  3  WHERE E.MGR=M.EMPNI AND E.HIREDATE<'01-JAN-1982';
+WHERE E.MGR=M.EMPNI AND E.HIREDATE<'01-JAN-1982'
+            *
+ERROR at line 3:
+ORA-00904: "M"."EMPNI": invalid identifier 
+
+
+SQL> ED
+Wrote file afiedt.buf
+
+  1  SELECT E.ENAME,M.HIREDATE
+  2  FROM EMP E,EMP M
+  3* WHERE E.MGR=M.EMPNO AND E.HIREDATE<'01-JAN-1982'
+SQL> /
+
+ENAME      HIREDATE                                                                                                                                                                                     
+---------- ---------                                                                                                                                                                                    
+SMITH      03-DEC-81                                                                                                                                                                                    
+ALLEN      01-MAY-81                                                                                                                                                                                    
+WARD       01-MAY-81                                                                                                                                                                                    
+JONES      17-NOV-81                                                                                                                                                                                    
+MARTIN     01-MAY-81                                                                                                                                                                                    
+BLAKE      17-NOV-81                                                                                                                                                                                    
+CLARK      17-NOV-81                                                                                                                                                                                    
+TURNER     01-MAY-81                                                                                                                                                                                    
+JAMES      01-MAY-81                                                                                                                                                                                    
+FORD       02-APR-81                                                                                                                                                                                    
+
+10 rows selected.
+
+SQL> --WAQTD EMP NAME AND MANAGER'S COMM IF EMPLOYEE WORKS AS SALESMAN AND MANAGER WORKS IN DEPT 30
+SQL> SELECT E.ENAME,M.COMM
+  2  FROM EMP E,EMP M
+  3  WHERE E.MGR=M.EMPNO AND E.JOB='SALESMAN' AND M.DEPTNO=30;
+
+ENAME            COMM                                                                                                                                                                                   
+---------- ----------                                                                                                                                                                                   
+ALLEN                                                                                                                                                                                                   
+WARD                                                                                                                                                                                                    
+MARTIN                                                                                                                                                                                                  
+TURNER                                                                                                                                                                                                  
+
+SQL> --WAQTD EMP NAME AND MANAGER NAME AND THEIR SALARIES IF EMPLOYEE EARNS MORE THAN MANAGER
+SQL> SELECT E.ENAME,E.SAL,M.ENAME,M.SAL
+  2  FROM EMP E, EMP M
+  3  WHERE E.MGR=M.EMPNO AND E.SAL>M.SAL;
+
+ENAME             SAL ENAME             SAL                                                                                                                                                             
+---------- ---------- ---------- ----------                                                                                                                                                             
+SCOTT            3000 JONES            2975                                                                                                                                                             
+FORD             3000 JONES            2975                                                                                                                                                             
+
+SQL> --WAQTD EMP NAME AND HIREDATE ,MANAGER NAME AND HIREDATE IF MANAGER WAS HIRED BEFORE EMPLOYEE
+SQL> SELECT E.ENAME,E.HIREDATE,M.ENAME,M.HIREDATE
+  2  FROM EMP E,EMP M
+  3  WHERE E.MGR=M.EMPNO AND E.HIREDATE<M.HIREDATE;
+
+ENAME      HIREDATE  ENAME      HIREDATE                                                                                                                                                                
+---------- --------- ---------- ---------                                                                                                                                                               
+SMITH      17-DEC-80 FORD       03-DEC-81                                                                                                                                                               
+ALLEN      20-FEB-81 BLAKE      01-MAY-81                                                                                                                                                               
+WARD       22-FEB-81 BLAKE      01-MAY-81                                                                                                                                                               
+JONES      02-APR-81 KING       17-NOV-81                                                                                                                                                               
+BLAKE      01-MAY-81 KING       17-NOV-81                                                                                                                                                               
+CLARK      09-JUN-81 KING       17-NOV-81                                                                                                                                                               
+
+6 rows selected.
+
+SQL> --WAQTD EMP NAME AND MANAGER NAE IF BOTH ARE WORKING IN SAME JOB
+SQL> SELECT E.ENAME,M.ENAME
+  2  FROM EMP E,EMP M
+  3  WHERE E.MGR=M.EMPNO AND E.JOB=M.JOB;
+
+no rows selected
+
+SQL> --WAQTD EMP NAME AND MANAGER NAME IF MANAGER IS WORKING AS ACTUAL MANAGER
+SQL> SELECT E.ENAME,M.ENAME
+  2  FROM EMP E,EMP M
+  3  WHERE E.MGR=M.EMPNO AND M.JOB='MANAGER';
+
+ENAME      ENAME                                                                                                                                                                                        
+---------- ----------                                                                                                                                                                                   
+ALLEN      BLAKE                                                                                                                                                                                        
+WARD       BLAKE                                                                                                                                                                                        
+MARTIN     BLAKE                                                                                                                                                                                        
+SCOTT      JONES                                                                                                                                                                                        
+TURNER     BLAKE                                                                                                                                                                                        
+JAMES      BLAKE                                                                                                                                                                                        
+FORD       JONES                                                                                                                                                                                        
+MILLER     CLARK                                                                                                                                                                                        
+
+8 rows selected.
+
+SQL> --WAQTD EMP NAME AND MANAGER NAME ALONG WITH THIER AUUNAUL SAL IF EMPLOYEE WORKS IN DEPT 10,20 AND MANAGER'S SAL IS GREATER THAN EMPLOYEES SALARY
+SQL> SELECT E.ENAME,M.ENAME
+  2  FROM EMP E,EMP M
+  3  WHERE E.MGR=M.EMPNO AND E.DEPTNO IN(10,20) AND M.SAL>E.SAL;
+
+ENAME      ENAME                                                                                                                                                                                        
+---------- ----------                                                                                                                                                                                   
+SMITH      FORD                                                                                                                                                                                         
+JONES      KING                                                                                                                                                                                         
+CLARK      KING                                                                                                                                                                                         
+ADAMS      SCOTT                                                                                                                                                                                        
+MILLER     CLARK                                                                                                                                                                                        
+
+SQL> --WAQTD EMPLOYEE'S NAME AND MANAGER'S DESIGNATION FOR ALL THE EMPLOYEES
+SQL> SELECT E.ENAME,M.JOB
+  2  FROM EMP E,EMP M
+  3  WHERE E.MGR=M.EMPNO;
+
+ENAME      JOB                                                                                                                                                                                          
+---------- ---------                                                                                                                                                                                    
+SMITH      ANALYST                                                                                                                                                                                      
+ALLEN      MANAGER                                                                                                                                                                                      
+WARD       MANAGER                                                                                                                                                                                      
+JONES      PRESIDENT                                                                                                                                                                                    
+MARTIN     MANAGER                                                                                                                                                                                      
+BLAKE      PRESIDENT                                                                                                                                                                                    
+CLARK      PRESIDENT                                                                                                                                                                                    
+SCOTT      MANAGER                                                                                                                                                                                      
+TURNER     MANAGER                                                                                                                                                                                      
+ADAMS      ANALYST                                                                                                                                                                                      
+JAMES      MANAGER                                                                                                                                                                                      
+FORD       MANAGER                                                                                                                                                                                      
+MILLER     MANAGER                                                                                                                                                                                      
+
+13 rows selected.
+
+SQL> SPOOL OFF;

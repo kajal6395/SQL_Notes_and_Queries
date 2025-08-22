@@ -1,0 +1,335 @@
+SQL> 
+SQL> 
+SQL> SELECT ENAME
+  2  FROM EMP
+  3  WHERE SAL< (SELECT SAL
+  4              FROM EMP
+  5              WHERE ENAME IN 'SCOTT') AND DEPTNO IN (SELECT DEPTNO
+  6                                                     FROM DEPT
+  7                                                     WHERE DNAME IN 'ACCOUNTING');
+
+ENAME                                                                           
+----------                                                                      
+CLARK                                                                           
+MILLER                                                                          
+
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> ED
+Wrote file afiedt.buf
+
+  1  SELECT ENAME
+  2  FROM EMP
+  3  WHERE SAL> (SELECT SAL
+  4              FROM EMP
+  5              WHERE ENAME IN 'SCOTT') AND DEPTNO IN (SELECT DEPTNO
+  6                                                     FROM DEPT
+  7*                                                    WHERE DNAME IN 'ACCOUNTING')
+SQL> /
+
+ENAME                                                                           
+----------                                                                      
+KING                                                                            
+
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> ED
+Wrote file afiedt.buf
+
+  1  SELECT *
+  2  FROM EMP
+  3  WHERE JOB IN 'MANAGER' DEPTNO> (SELECT DEPTNO
+  4                                  FROM EMP
+  5*                                 WHERE LOC IN 'CHICAGO')
+SQL> /
+WHERE JOB IN 'MANAGER' DEPTNO> (SELECT DEPTNO
+                       *
+ERROR at line 3:
+ORA-00933: SQL command not properly ended 
+
+
+SQL> ED
+Wrote file afiedt.buf
+
+  1  SELECT *
+  2  FROM EMP
+  3  WHERE JOB IN 'MANAGER' AND DEPTNO> (SELECT DEPTNO
+  4                                  FROM EMP
+  5*                                 WHERE LOC IN 'CHICAGO')
+SQL> /
+                                WHERE LOC IN 'CHICAGO')
+                                      *
+ERROR at line 5:
+ORA-00904: "LOC": invalid identifier 
+
+
+SQL> ED
+Wrote file afiedt.buf
+
+  1  SELECT *
+  2  FROM EMP
+  3  WHERE JOB IN 'MANAGER' AND DEPTNO IN (SELECT DEPTNO
+  4                                  FROM EMP
+  5*                                 WHERE LOC IN 'CHICAGO')
+SQL> /
+                                WHERE LOC IN 'CHICAGO')
+                                      *
+ERROR at line 5:
+ORA-00904: "LOC": invalid identifier 
+
+
+SQL> ED
+Wrote file afiedt.buf
+
+  1  SELECT *
+  2  FROM EMP
+  3  WHERE JOB IN 'MANAGER' AND DEPTNO IN (SELECT DEPTNO
+  4                                        FROM DEPT
+  5*                                       WHERE LOC IN 'CHICAGO')
+SQL> /
+
+     EMPNO ENAME      JOB              MGR HIREDATE         SAL       COMM      
+---------- ---------- --------- ---------- --------- ---------- ----------      
+    DEPTNO                                                                      
+----------                                                                      
+      7698 BLAKE      MANAGER         7839 01-MAY-81       2850                 
+        30                                                                      
+                                                                                
+
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> SET PAGES 200 LINES 200;
+SQL> 
+SQL> --3--
+SQL> SELECT ENAME, SAL
+  2  FROM EMP
+  3  WHERE SAL > (SELECT SAL
+  4               FROM EMP
+  5               WHERE ENAME IN 'KING') AND DEPTNO IN (SELECT DEPTNO
+  6                                                     FROM DEPT
+  7                                                     WHERE DNAME IN 'ACCOUNTING');
+
+no rows selected
+
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> --4--
+SQL> ED
+Wrote file afiedt.buf
+
+  1  SELECT *
+  2  FROM EMP
+  3  WHERE JOB IN 'SALESMAN' AND DEPTNO IN (SELECT DEPTNO
+  4                                         FROM DEPT
+  5*                                        WHERE DNAME IN 'SALES')
+SQL> /
+
+     EMPNO ENAME      JOB              MGR HIREDATE         SAL       COMM     DEPTNO                                                                                                                   
+---------- ---------- --------- ---------- --------- ---------- ---------- ----------                                                                                                                   
+      7499 ALLEN      SALESMAN        7698 20-FEB-81       1600        300         30                                                                                                                   
+      7521 WARD       SALESMAN        7698 22-FEB-81       1250        500         30                                                                                                                   
+      7654 MARTIN     SALESMAN        7698 28-SEP-81       1250       1400         30                                                                                                                   
+      7844 TURNER     SALESMAN        7698 08-SEP-81       1500          0         30                                                                                                                   
+
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> --35--
+SQL> ED
+Wrote file afiedt.buf
+
+  1  SELECT ENAME, SAL, JOB, HIREDATE
+  2  FROM EMP
+  3  WHERE DEPTNO IN (SELECT DEPTNO
+  4                   FROM DEPT
+  5                   WHERE DNAME IN 'OPERATION') AND DEPTNO IN (SELECT DEPTNO
+  6                                                              FROM EMP
+  7                                                              WHERE HIREDATE > (SELECT HIREDATE
+  8                                                                                FROM EMP
+  9*                                                                               WHERE ENAME IN 'KING';
+SQL> /
+                                                                              WHERE ENAME IN 'KING';
+                                                                                                   *
+ERROR at line 9:
+ORA-00911: invalid character 
+
+
+SQL> ED
+Wrote file afiedt.buf
+
+  1  SELECT ENAME, SAL, JOB, HIREDATE
+  2  FROM EMP
+  3  WHERE DEPTNO IN (SELECT DEPTNO
+  4                   FROM DEPT
+  5                   WHERE DNAME IN 'OPERATION') AND DEPTNO IN (SELECT DEPTNO
+  6                                                              FROM EMP
+  7                                                              WHERE HIREDATE > (SELECT HIREDATE
+  8                                                                                FROM EMP
+  9*                                                                               WHERE ENAME IN 'KING';
+SQL> --
+SQL> 
+SQL> /
+                                                                              WHERE ENAME IN 'KING';
+                                                                                                   *
+ERROR at line 9:
+ORA-00911: invalid character 
+
+
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> --36--
+SQL> ED
+Wrote file afiedt.buf
+
+  1  SELECT *
+  2  FROM EMP
+  3  WHERE DEPTNO IN (SELECT DEPTNO
+  4                   FROM DEPT
+  5*                  WHERE DNAME LIKE '%S')
+SQL> /
+
+     EMPNO ENAME      JOB              MGR HIREDATE         SAL       COMM     DEPTNO                                                                                                                   
+---------- ---------- --------- ---------- --------- ---------- ---------- ----------                                                                                                                   
+      7499 ALLEN      SALESMAN        7698 20-FEB-81       1600        300         30                                                                                                                   
+      7521 WARD       SALESMAN        7698 22-FEB-81       1250        500         30                                                                                                                   
+      7654 MARTIN     SALESMAN        7698 28-SEP-81       1250       1400         30                                                                                                                   
+      7698 BLAKE      MANAGER         7839 01-MAY-81       2850                    30                                                                                                                   
+      7844 TURNER     SALESMAN        7698 08-SEP-81       1500          0         30                                                                                                                   
+      7900 JAMES      CLERK           7698 03-DEC-81        950                    30                                                                                                                   
+
+6 rows selected.
+
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> --37--
+SQL> ED
+Wrote file afiedt.buf
+
+  1  SELECT DNAME
+  2  FROM DEPT
+  3* WHERE ENAME LIKE '%A%')
+SQL> /
+WHERE ENAME LIKE '%A%')
+                      *
+ERROR at line 3:
+ORA-00933: SQL command not properly ended 
+
+
+SQL> ED
+Wrote file afiedt.buf
+
+  1  SELECT DNAME
+  2  FROM DEPT
+  3* WHERE DNAME LIKE '%A%')
+SQL> /
+WHERE DNAME LIKE '%A%')
+                      *
+ERROR at line 3:
+ORA-00933: SQL command not properly ended 
+
+
+SQL> ED
+Wrote file afiedt.buf
+
+  1  SELECT DNAME
+  2  FROM DEPT
+  3  WHERE DEPTNO IN (SELECT DEPTNO
+  4                   FROM EMP
+  5*                  WHERE ENAME LIKE '%A%')
+SQL> /
+
+DNAME                                                                                                                                                                                                   
+--------------                                                                                                                                                                                          
+ACCOUNTING                                                                                                                                                                                              
+RESEARCH                                                                                                                                                                                                
+SALES                                                                                                                                                                                                   
+
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> --38--
+SQL> ED
+Wrote file afiedt.buf
+
+  1  SELECT DNAME, LOC
+  2  FROM DEPT
+  3  WHERE DEPTNO IN (SELECT DEPTNO
+  4                   FROM EMP
+  5*                  WHERE SAL IN 800)
+SQL> /
+
+DNAME          LOC                                                                                                                                                                                      
+-------------- -------------                                                                                                                                                                            
+RESEARCH       DALLAS                                                                                                                                                                                   
+
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> --39--
+SQL> ED
+Wrote file afiedt.buf
+
+  1  SELECT DNAME
+  2  FROM DEPT
+  3  WHERE DEPTNO IN (SELECT DEPTNO
+  4                   FROM EMP
+  5*                  WHERE COMM IS NOT NULL)
+SQL> /
+
+DNAME                                                                                                                                                                                                   
+--------------                                                                                                                                                                                          
+SALES                                                                                                                                                                                                   
+
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> --40--
+SQL> ED
+Wrote file afiedt.buf
+
+  1  SELECT LOC
+  2  FROM DEPT
+  3  WHERE DEPTNO IN (SELECT DEPTNO
+  4                   FROM EMP
+  5*                  WHERE COMM IS NOT NULL AND DEPTNO IN 40)
+SQL> /
+
+no rows selected
+
+SQL> 
+SQL> 
+SQL> SPOOL OFF;

@@ -1,0 +1,268 @@
+SQL> SET PAGES 200 LINES 200;
+SQL> --WAQTD TOTAL NO. OF EMPLOYEE WORKING IN EACH DEPARTMENT ,IF THAT DEPARTMENT HAVE MINIMUM 2 EMPLOYEE
+SQL> SELECT COUNT(*)
+  2  FROM EMP
+  3  GROUP BY DEPTNO
+  4  HAVING DEPTNO>=2;
+
+  COUNT(*)                                                                                                                                                                                              
+----------                                                                                                                                                                                              
+         6                                                                                                                                                                                              
+         5                                                                                                                                                                                              
+         3                                                                                                                                                                                              
+
+SQL> --WAQTD DESIGNATION IN WHICH ATLEAST 3 EMPLOYEES ARE WORKING
+SQL> SELECT JOB
+  2  FROM EMP
+  3  GROUP BY JOB
+  4  HAVING COUNT(JOB)>=3;
+
+JOB                                                                                                                                                                                                     
+---------                                                                                                                                                                                               
+CLERK                                                                                                                                                                                                   
+SALESMAN                                                                                                                                                                                                
+MANAGER                                                                                                                                                                                                 
+
+SQL> --WAQTD NAMES THAT ARE REPEATED
+SQL> SELECT ENAME
+  2  FROM EMP
+  3  GROUP BY ENAME
+  4  HAVING ENAME>1;
+HAVING ENAME>1
+       *
+ERROR at line 4:
+ORA-01722: invalid number 
+
+
+SQL> ED
+Wrote file afiedt.buf
+
+  1  SELECT ENAME
+  2  FROM EMP
+  3  GROUP BY ENAME
+  4* HAVING ENAME>=1
+SQL> /
+HAVING ENAME>=1
+       *
+ERROR at line 4:
+ORA-01722: invalid number 
+
+
+SQL> ED
+Wrote file afiedt.buf
+
+  1  SELECT ENAME
+  2  FROM EMP
+  3  GROUP BY ENAME
+  4* HAVING COUNT(*)>1
+SQL> /
+
+no rows selected
+
+SQL> --WAQTD NAMES OF AN EMPLOYEE,WHICH ARE EXACTLY REPEATED TWICE
+SQL> SELECT ENAME
+  2  FROM EMP
+  3  GROUP BY ENAME
+  4  HAVING COUNT(*)=2;
+
+no rows selected
+
+SQL> -- WAQTD SALARY OF AN EMPLOYEE,WHICH IS REPEATED
+SQL> SELECT COUNT(*)
+  2  ,SAL
+  3  FROM EMP
+  4  GROUP BY SAL
+  5  HAVING COUNT(*)>1;
+
+  COUNT(*)        SAL                                                                                                                                                                                   
+---------- ----------                                                                                                                                                                                   
+         2       1250                                                                                                                                                                                   
+         2       3000                                                                                                                                                                                   
+
+SQL> waqtd NUMBER OF EMPLOYEES WORKING IN EACH DEPARTMENT HAVING ATLEAS TWO EMPLOYEE ANF CHARCTER A OR S IN THIER NAME
+SP2-0734: unknown command beginning "waqtd NUMB..." - rest of line ignored.
+SQL> SELECT COUNT(*)
+  2  FROM EMP
+  3  GROUP BY DEPTNO
+  4  HAVING COUNT(*)>=2;
+
+  COUNT(*)                                                                                                                                                                                              
+----------                                                                                                                                                                                              
+         6                                                                                                                                                                                              
+         5                                                                                                                                                                                              
+         3                                                                                                                                                                                              
+
+SQL> ED
+Wrote file afiedt.buf
+
+  1  SELECT COUNT(*)
+  2  FROM EMP
+  3  WHERE ENAME LIKE '%A%' OR '%S%'
+  4  GROUP BY DEPTNO
+  5* HAVING COUNT(*)>=2
+SQL> /
+GROUP BY DEPTNO
+*
+ERROR at line 4:
+ORA-00920: invalid relational operator 
+
+
+SQL> ED
+Wrote file afiedt.buf
+
+  1  SELECT COUNT(*)
+  2  FROM EMP
+  3  WHERE ENAME LIKE IN('%A%','%S%')
+  4  GROUP BY DEPTNO
+  5* HAVING COUNT(*)>=2
+SQL> /
+WHERE ENAME LIKE IN('%A%','%S%')
+                 *
+ERROR at line 3:
+ORA-00936: missing expression 
+
+
+SQL> ED
+Wrote file afiedt.buf
+
+  1  SELECT COUNT(*)
+  2  FROM EMP
+  3  WHERE ENAME LIKE('%A%','%S%')
+  4  GROUP BY DEPTNO
+  5* HAVING COUNT(*)>=2
+SQL> /
+WHERE ENAME LIKE('%A%','%S%')
+                      *
+ERROR at line 3:
+ORA-00907: missing right parenthesis 
+
+
+SQL> ED
+Wrote file afiedt.buf
+
+  1  SELECT COUNT(*)
+  2  FROM EMP
+  3  WHERE ENAME LIKE('%A%''%S%')
+  4  GROUP BY DEPTNO
+  5* HAVING COUNT(*)>=2
+SQL> /
+
+no rows selected
+
+SQL> --WAQTD JOB AND TOTAL SALARY OF EACH JOB,IF TOTAL SALARY OF EACH JOB IS GREATER THAN 3450
+SQL> SELECT JOB,SUM(SAL)
+  2  FROM EMP
+  3  GROUP BY JOB
+  4  HAVING SUM(SAL)>3450;
+
+JOB         SUM(SAL)                                                                                                                                                                                    
+--------- ----------                                                                                                                                                                                    
+CLERK           4150                                                                                                                                                                                    
+SALESMAN        5600                                                                                                                                                                                    
+PRESIDENT       5000                                                                                                                                                                                    
+MANAGER         8275                                                                                                                                                                                    
+ANALYST         6000                                                                                                                                                                                    
+
+SQL> --WAQTD JOB AND TOTAL SALARY IF EMPLOYEE ARE EARNING MORE THAN 2000
+SQL> SELECT JOB,SUM(SAL)
+  2  FROM EMP
+  3  WHERE JOB>2000;
+SELECT JOB,SUM(SAL)
+       *
+ERROR at line 1:
+ORA-00937: not a single-group group function 
+
+
+SQL> ED
+Wrote file afiedt.buf
+
+  1  SELECT JOB,SUM(SAL)
+  2  FROM EMP
+  3  WHERE JOB>2000
+  4* ORDER BY JOB
+SQL> /
+SELECT JOB,SUM(SAL)
+       *
+ERROR at line 1:
+ORA-00937: not a single-group group function 
+
+
+SQL> ED
+Wrote file afiedt.buf
+
+  1  SELECT SUM(SAL),JOB
+  2  FROM EMP
+  3  WHERE JOB>2000
+  4* ORDER BY JOB
+SQL> /
+SELECT SUM(SAL),JOB
+                *
+ERROR at line 1:
+ORA-00937: not a single-group group function 
+
+
+SQL> ED
+Wrote file afiedt.buf
+
+  1  SELECT SUM(SAL),JOB
+  2  FROM EMP
+  3  WHERE JOB>2000
+  4* GROUP BY JOB
+SQL> /
+WHERE JOB>2000
+      *
+ERROR at line 3:
+ORA-01722: invalid number 
+
+
+SQL> ED
+Wrote file afiedt.buf
+
+  1  SELECT SUM(SAL),JOB
+  2  FROM EMP
+  3  WHERE SAL>2000
+  4* GROUP BY JOB
+  5  /
+
+  SUM(SAL) JOB                                                                                                                                                                                          
+---------- ---------                                                                                                                                                                                    
+      5000 PRESIDENT                                                                                                                                                                                    
+      8275 MANAGER                                                                                                                                                                                      
+      6000 ANALYST                                                                                                                                                                                      
+
+SQL> --WAQTD MAX SAL OF AN EMPLOYEES IN EACH JOB IF MAX SALARY EXCEED (>) 2000
+SQL> SELECT MAX(SAL)
+  2  FROM EMP
+  3  GROUP BY JOB
+  4  HAVING MAX(SAL)>2000;
+
+  MAX(SAL)                                                                                                                                                                                              
+----------                                                                                                                                                                                              
+      5000                                                                                                                                                                                              
+      2975                                                                                                                                                                                              
+      3000                                                                                                                                                                                              
+
+SQL> --WAQTD NUMBER OF EMPLOYEE EARNING MORE THAN 2000 AND EARNING LESS THAN 4000 HAVING 2L IN THEIR NAMES AND HIREDATE IS BETWEEN GREATER THAN 81 AND LESS THAN 87 IN EACH DEPARTMENT IF TOTAL NUMBER OF EMPLOYEE ARE LESS THAN 4 IN EACH DEPARTMENT....
+SQL> SELECT COUNT(*)
+  2  FROM EMP
+  3  WHERE SAL>2000 AND SAL<4000 AND ENAME LIKE '%L%L%' AND HIREDATE BETWEEN '01-JAN-82' AND '31-DEC-86'
+  4  GROUP BY DEPTNO
+  5  HAVING COUNT(*)<4;
+
+no rows selected
+
+SQL> ED
+Wrote file afiedt.buf
+
+  1  SELECT COUNT(*)
+  2  FROM EMP
+  3  WHERE SAL>2000 AND SAL<4000 AND ENAME LIKE '%L%L%' AND HIREDATE BETWEEN '01-JAN-82' AND '31-DEC-86'
+  4  GROUP BY DEPTNO
+  5* HAVING COUNT(*)>=4
+SQL> /
+
+no rows selected
+
+SQL> SPOOL;
+currently spooling to D:\PROGRAMMING\2. SQL QUESTIONS\SQL\Having_Clause\QUESTONS.LST
+SQL> SPOOL OFF;

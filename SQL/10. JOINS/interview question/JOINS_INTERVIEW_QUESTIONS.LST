@@ -1,0 +1,73 @@
+SQL> SET PAGES 200 LINES 200;
+SQL> 
+SQL> 
+SQL> --LIST ENAME,JOB,ANNUAL SAL,DEPTNO,DNAME,WHO EARN 30000 PER YEAR AND WHO ARE NOT CLERKS
+SQL> SELECT ENAME,JOB,SAL*12 AS ANNUAL SAL
+  2  
+SQL> 
+SQL> SELECT ENAME,JOB,SAL*12 AS ANNUAL SAL,DEPTNO,DNAME
+  2  FROM EMP,DEPT
+  3  WHERE EMP.DEPTNO=DEPT.DEPTNO;
+SELECT ENAME,JOB,SAL*12 AS ANNUAL SAL,DEPTNO,DNAME
+                                  *
+ERROR at line 1:
+ORA-00923: FROM keyword not found where expected 
+
+
+SQL> ED
+Wrote file afiedt.buf
+
+  1  SELECT ENAME,JOB,SAL*12 AS ANNUAL_SAL,DEPTNO,DNAME
+  2  FROM EMP,DEPT
+  3* WHERE EMP.DEPTNO=DEPT.DEPTNO
+SQL> /
+SELECT ENAME,JOB,SAL*12 AS ANNUAL_SAL,DEPTNO,DNAME
+                                      *
+ERROR at line 1:
+ORA-00918: column ambiguously defined 
+
+
+SQL> ED
+Wrote file afiedt.buf
+
+  1  SELECT ENAME,JOB,SAL*12 AS ANNUAL_SAL,EMP.DEPTNO,DNAME
+  2  FROM EMP,DEPT
+  3* WHERE EMP.DEPTNO=DEPT.DEPTNO
+SQL> /
+
+ENAME      JOB       ANNUAL_SAL     DEPTNO DNAME                                                                                                                                                        
+---------- --------- ---------- ---------- --------------                                                                                                                                               
+SMITH      CLERK           9600         20 RESEARCH                                                                                                                                                     
+ALLEN      SALESMAN       19200         30 SALES                                                                                                                                                        
+WARD       SALESMAN       15000         30 SALES                                                                                                                                                        
+JONES      MANAGER        35700         20 RESEARCH                                                                                                                                                     
+MARTIN     SALESMAN       15000         30 SALES                                                                                                                                                        
+BLAKE      MANAGER        34200         30 SALES                                                                                                                                                        
+CLARK      MANAGER        29400         10 ACCOUNTING                                                                                                                                                   
+SCOTT      ANALYST        36000         20 RESEARCH                                                                                                                                                     
+KING       PRESIDENT      60000         10 ACCOUNTING                                                                                                                                                   
+TURNER     SALESMAN       18000         30 SALES                                                                                                                                                        
+ADAMS      CLERK          13200         20 RESEARCH                                                                                                                                                     
+JAMES      CLERK          11400         30 SALES                                                                                                                                                        
+FORD       ANALYST        36000         20 RESEARCH                                                                                                                                                     
+MILLER     CLERK          15600         10 ACCOUNTING                                                                                                                                                   
+
+14 rows selected.
+
+SQL> 
+SQL> 
+SQL> --LIST OUT THE ALL EMPLOYEES BY NAME AND EPLOYEES NUBER ALONG WITH THEIR MANAGER'S NAME AND EMP--EPLOYEES NUMBER
+SQL> SELECT ENAME,EMPNO,
+  2  
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> CL SCR
+SQL> spool "D:\PROGRAMMING\2. SQL QUESTIONS\SQL\JOINS\interview question";

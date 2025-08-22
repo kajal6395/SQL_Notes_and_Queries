@@ -1,0 +1,205 @@
+SQL> SET PAGES 200 LINES 200;
+SQL> --WAQTD NUMBER OF EMPLOYEES GETTING SALARY LESS THAN 2000 IN DEPTNO 10
+SQL> SELECT COUNT(ENAME)
+  2  FROM EMP
+  3  WHERE SAL<2000 AND DEPTNO=10;
+
+COUNT(ENAME)                                                                                                                                                                                            
+------------                                                                                                                                                                                            
+           1                                                                                                                                                                                            
+
+SQL> --WAQTD TOTAL SALARY NEEDED TO PAY EMPLOYEES WORKING AS CLERK
+SQL> SELECT COUNT(SAL)
+  2  FROM EMP
+  3  WHERE JOB='CLERK';
+
+COUNT(SAL)                                                                                                                                                                                              
+----------                                                                                                                                                                                              
+         4                                                                                                                                                                                              
+
+SQL> 
+SQL> --WAQTD AVERAGE SALARY NEEDED TO PAY ALL EMPLOYEES
+SQL> SELECT AVG(SAL)
+  2  FROM EMP;
+
+  AVG(SAL)                                                                                                                                                                                              
+----------                                                                                                                                                                                              
+2073.21429                                                                                                                                                                                              
+
+SQL> --WAQTD NUMBER OF EMPLOYEES HAVING 'A' AS THEIR FIRST CHARACTER
+SQL> SELECT COUNT(ENAME)
+  2  FROM EMP
+  3  WHERE ENAME LIKE 'A%';
+
+COUNT(ENAME)                                                                                                                                                                                            
+------------                                                                                                                                                                                            
+           2                                                                                                                                                                                            
+
+SQL> --WAQTD BUMBER OF EMPLOYEES WORKING AS CLERK OR MANAGER
+SQL> SELECT COUNT(ENAME)
+  2  FROM EMP
+  3  WHERE JOB IN('CLERK','MANAGER');
+
+COUNT(ENAME)                                                                                                                                                                                            
+------------                                                                                                                                                                                            
+           7                                                                                                                                                                                            
+
+SQL> --WAQTD TOTAL SALARY NEEDED TO PAY EMPLOYEES HIRED IN FEB
+SQL> SELECT COUNT(SAL)
+  2  FROM EMP
+  3  WHERE HIREDATE='__-FEB-__';
+WHERE HIREDATE='__-FEB-__'
+               *
+ERROR at line 3:
+ORA-01858: a non-numeric character was found where a numeric was expected 
+
+
+SQL> ED
+Wrote file afiedt.buf
+
+  1  SELECT COUNT(SAL)
+  2  FROM EMP
+  3* WHERE HIREDATE LIKE '__-FEB-__'
+SQL> /
+
+COUNT(SAL)                                                                                                                                                                                              
+----------                                                                                                                                                                                              
+         2                                                                                                                                                                                              
+
+SQL> --WAQTD NUMBER OF EMPLOYEES REPORTING TO 7839(MGR)
+SQL> SELECT COUNT(*)
+  2  FROM EMP
+  3  WHERE MGR=7839;
+
+  COUNT(*)                                                                                                                                                                                              
+----------                                                                                                                                                                                              
+         3                                                                                                                                                                                              
+
+SQL> --WAQTD NUMBER OF EMPLOYEE GETTING COMMISION IN DEPTNO 30
+SQL> SELECT COUNT(*)
+  2  FROM EMP
+  3  WHERE COMM IS NOT NULL AND DEPTNO=30;
+
+  COUNT(*)                                                                                                                                                                                              
+----------                                                                                                                                                                                              
+         4                                                                                                                                                                                              
+
+SQL> --WAQTD AVG SAL ,TOTAL SAL,NUMBER OF EMPLOYEES AND MAXIMUM SALARY GIVEN TO EMPLOYEES WORKING AS PRESIDENT
+SQL> SELECT AVG(SAL),SUM(SAL),COUNT(*),MAX(SAL)
+  2  FROM EMP
+  3  WHERE JOB='PRESIDENT';
+
+  AVG(SAL)   SUM(SAL)   COUNT(*)   MAX(SAL)                                                                                                                                                             
+---------- ---------- ---------- ----------                                                                                                                                                             
+      5000       5000          1       5000                                                                                                                                                             
+
+SQL> --WAQTD NUMBER OF EMPLOYEES HAVING 'A' IN THEIR NAME
+SQL> SELECT COUNT(*)
+  2  FROM EMP
+  3  WHERE ENAME LIKE '%A%';
+
+  COUNT(*)                                                                                                                                                                                              
+----------                                                                                                                                                                                              
+         7                                                                                                                                                                                              
+
+SQL> --WAQTD NUMBER OF EMPS AND TOTAL SALARY NEEDED TO PAY THE EMPLOYEES WHO HAVE 2 CONSECUTIVE L'S IN THEIR NAMES
+SQL> SELECT COUNT(*),SUM(SAL)
+  2  FROM EMP
+  3  WHERE ENAME LIKE '%LL%';
+
+  COUNT(*)   SUM(SAL)                                                                                                                                                                                   
+---------- ----------                                                                                                                                                                                   
+         2       2900                                                                                                                                                                                   
+
+SQL> --WAQTD NUMBER OF DEPARTMENT PRESENT IN EMPLOYEE TABLE
+SQL> SELECT COUNT(DNAME)
+  2  FROM EMP;
+SELECT COUNT(DNAME)
+             *
+ERROR at line 1:
+ORA-00904: "DNAME": invalid identifier 
+
+
+SQL> ED
+Wrote file afiedt.buf
+
+  1  SELECT COUNT(DNAME)
+  2* FROM DEPT
+SQL> /
+
+COUNT(DNAME)                                                                                                                                                                                            
+------------                                                                                                                                                                                            
+           4                                                                                                                                                                                            
+
+SQL> --WAQTD NUMBER OF EMPLOYEES HAVING CHARACTER 'Z' IN THEIR NAMES
+SQL> SELECT COUNT(*)
+  2  FROM EMP
+  3  WHERE ENAME LIKE '%Z%';
+
+  COUNT(*)                                                                                                                                                                                              
+----------                                                                                                                                                                                              
+         0                                                                                                                                                                                              
+
+SQL> --WAQTD NO. OF EMPLOYEES HAVING $ IN THEIR NAME;
+SQL> SELECT COUNT(*)
+  2  FROM EMP
+  3  WHERE ENAME LIKE '%$%';
+
+  COUNT(*)                                                                                                                                                                                              
+----------                                                                                                                                                                                              
+         0                                                                                                                                                                                              
+
+SQL> --WAQTD TOTAL SAL GIVEN TO EMPLOYEES WORKING AS CLERK IN DEPT 30
+SQL> SELECT SUM(SAL)
+  2  FROM EMP
+  3  WHERE JOB='CLERK' AND DEPTNO=30;
+
+  SUM(SAL)                                                                                                                                                                                              
+----------                                                                                                                                                                                              
+       950                                                                                                                                                                                              
+
+SQL> --WAQTD MAXIMUM SALARY GIVEN TO THE EMPLOYEES WORKING AS  ANALYST
+SQL> SELECT MAX(SAL)
+  2  FROM EMP
+  3  WHERE JOB='ANALYST';
+
+  MAX(SAL)                                                                                                                                                                                              
+----------                                                                                                                                                                                              
+      3000                                                                                                                                                                                              
+
+SQL> --WAQTD NUMBER OF DISTINCT SALARIES PRESENT IN EMPLOYEES TABLE
+SQL> SELECT COUNT(DISTINCT(SAL))
+  2  FROM EMP
+  3  ;
+
+COUNT(DISTINCT(SAL))                                                                                                                                                                                    
+--------------------                                                                                                                                                                                    
+                  12                                                                                                                                                                                    
+
+SQL> --WAQTD NUMBER OF JOBS PRESENT IN EMPLOYEE TABLE
+SQL> SELECT COUNT(JOB)
+  2  FROM EMP;
+
+COUNT(JOB)                                                                                                                                                                                              
+----------                                                                                                                                                                                              
+        14                                                                                                                                                                                              
+
+SQL> --WAQTD AVG SALARY GIVEN TO THE CLERK
+SQL> SELECT AVG(SAL)
+  2  FROM EMP
+  3  WHERE JOB='CLERK';
+
+  AVG(SAL)                                                                                                                                                                                              
+----------                                                                                                                                                                                              
+    1037.5                                                                                                                                                                                              
+
+SQL> --WAQTD MINIMUM SAL GIVEN TO THE EMPLOYEES WHO WORK IN DEPT 10 AS MANAGER OR A CLERK
+SQL> SELECT MIN(SAL)
+  2  FROM EMP
+  3  WHERE DEPTNO=10 AND JOB IN('MANAGER','CLERK');
+
+  MIN(SAL)                                                                                                                                                                                              
+----------                                                                                                                                                                                              
+      1300                                                                                                                                                                                              
+
+SQL> SPOOL OFF;
